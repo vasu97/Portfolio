@@ -6,11 +6,23 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 
 def svg(p, s=14):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+# Brand marks from Simple Icons (CC0, simpleicons.org): the real logos, drawn in the text colour.
+BRAND = {
+ 'figma': 'M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z',
+ 'claude': 'm4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z',
+ 'webflow': 'm24 4.515-7.658 14.97H9.149l3.205-6.204h-.144C9.566 16.713 5.621 18.973 0 19.485v-6.118s3.596-.213 5.71-2.435H0V4.515h6.417v5.278l.144-.001 2.622-5.277h4.854v5.244h.144l2.72-5.244H24Z',
+ 'framer': 'M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z',
+ 'jira': 'M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z',
+ 'adobeillustrator': 'M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z',
+ 'adobeaftereffects': 'M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z',
+ 'linkedin': 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+ 'github': 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
+}
+def brand(k, s=14):
+    return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{BRAND[k]}"/></svg>'
 I = {
- 'github': '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
  'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
  'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
- 'linkedin': '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
  'dribbble': '<circle cx="12" cy="12" r="10"/><path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"/><path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"/><path d="M8.56 2.75c4.37 6 6 9.42 8 17.72"/>',
  'file': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
  'mail': '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
@@ -54,27 +66,25 @@ def head(title, desc):
 </head>
 '''
 
+# Let's Talk goes to the Contact page; one component for the nav and the mobile menu.
+def lets_talk(size):
+    return f'<a class="btn {size}" href="contact.html">{svg(I["msg"])}Let\'s Talk</a>'
+
 def nav(cur):
     items = [('Home', 'index.html'), ('Info', 'info.html'), ('Work', 'work.html'), ('Contact', 'contact.html')]
-    dc = lambda h: ' data-contact' if h.startswith('mailto:') else ''
-    links = '<span class="sep" aria-hidden="true">/</span>'.join(f'<a href="{h}"{dc(h)}{" aria-current=page" if n == cur else ""}>{n}</a>' for n, h in items)
-    sheet = ''.join(f'<a href="{h}"{dc(h)}>{n}</a>' for n, h in items)
+    links = '<span class="sep" aria-hidden="true">/</span>'.join(f'<a href="{h}"{" aria-current=page" if n == cur else ""}>{n}</a>' for n, h in items)
+    sheet = ''.join(f'<a href="{h}">{n}</a>' for n, h in items)
     return f'''<header class="nav">
 <a class="logo" href="index.html"><img class="mark" src="assets/vasu-face.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
 <nav class="links" aria-label="Main">{links}</nav>
 <div class="nav-r"><span id="clock"></span><div class="tools">
 <button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun">{svg(I['sun'])}</span><span class="ico-moon">{svg(I['moon'])}</span></button>
-<a class="btn lt" href="mailto:{EMAIL}" data-contact>{svg(I['msg'])}Let's Talk</a>
+{lets_talk('lt')}
 <a class="btn p lt" href="{RESUME}" download>{svg(I['dl'])}Resume</a>
 <button class="btn ib menu-btn" aria-label="Menu" aria-expanded="false">{svg(I['menu'])}</button>
 </div></div>
 </header>
-<div class="sheet">{sheet}<div class="sheet-cta"><a class="btn sm" href="mailto:{EMAIL}" data-contact>{svg(I['msg'])}Let's Talk</a><a class="btn p sm" href="{RESUME}" download>{svg(I['dl'])}Resume</a></div></div>
-<dialog class="cdlg" aria-labelledby="cdlg-t"><div class="cdlg-h"><h2 id="cdlg-t">Say hello</h2><button class="btn ib" data-close aria-label="Close">{svg(I['x'])}</button></div>
-<p class="cdlg-s">Open to product design roles. Pick whichever is easiest.</p>
-<div class="crow"><span class="lbl">Email</span><b>{EMAIL}</b><button class="btn" data-copy="{EMAIL}">{svg(I['copy'])}<span>Copy</span></button></div>
-<div class="cdlg-f"><a class="btn sm" href="{LINKEDIN}" target="_blank" rel="noopener">{svg(I['linkedin'])}LinkedIn</a><a class="btn p sm" href="mailto:{EMAIL}">{svg(I['mail'])}Open mail app</a></div>
-</dialog>
+<div class="sheet">{sheet}<div class="sheet-cta">{lets_talk('sm')}<a class="btn p sm" href="{RESUME}" download>{svg(I['dl'])}Resume</a></div></div>
 '''
 
 def foot(marquee=True):
@@ -93,10 +103,12 @@ def logos():
     return (f'<section class="logos" aria-label="Companies I have worked with"><div class="mq">'
             f'<ul class="mq-t" role="list">{row(False)}</ul><ul class="mq-t" aria-hidden="true">{row(True)}</ul></div></section>')
 
-def socials(vertical=True):
-    return f'''<div class="soc">
-<a class="btn ib" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">{svg(I['linkedin'])}</a>
-<a class="btn ib" href="{GITHUB}" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">{svg(I['github'])}</a></div>'''
+# One component for the LinkedIn/GitHub buttons on every page: change it here and all pages follow.
+SOCIALS = [('linkedin', LINKEDIN, 'LinkedIn'), ('github', GITHUB, 'GitHub')]
+def socials(row=False):
+    btns = '\n'.join(f'<a class="btn ib" href="{h}" target="_blank" rel="noopener" aria-label="{n} (opens in a new tab)">{brand(k)}</a>' for k, h, n in SOCIALS)
+    return f'<div class="soc{" row" if row else ""}">\n{btns}</div>'
+
 
 def contact(extra=''):
     return f'''<div class="contact"><div><a class="em" href="mailto:{EMAIL}"><span>{EMAIL}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I['arrow-up-right']}</svg></a></div>{extra}</div>'''
@@ -205,9 +217,9 @@ SERV = [('Product Design', 'End-to-end flows and screens for web and mobile, fro
         ('Design Systems', 'Component libraries, tokens and documentation that keep many screens and many engineers consistent.'),
         ('Design in Code with AI', 'Building the designed UI in code with Claude Code, Claude Design and Figma MCP, then auditing what shipped.'),
         ('Research &amp; Review', 'User research, usability testing and design reviews, plus interviewing and mentoring designers.')]
-TOOLS = [('Figma', 'Variables, auto layout, prototyping'), ('Claude Code', 'Building designed UI in code'), ('Claude Design', 'Design exploration with AI'),
-         ('Figma MCP', 'Design-to-code handoff for AI agents'), ('Webflow', 'No-code websites'), ('Framer', 'No-code websites'),
-         ('FigJam', 'Workshops and flows'), ('Jira', 'Delivery with engineering'), ('Illustrator / Photoshop', 'Graphics and imagery'), ('After Effects / Spline', 'Motion and 3D')]
+TOOLS = [('Figma', 'Variables, auto layout, prototyping', ['figma']), ('Claude Code', 'Building designed UI in code', ['claude']), ('Claude Design', 'Design exploration with AI', ['claude']),
+         ('Figma MCP', 'Design-to-code handoff for AI agents', ['figma']), ('Webflow', 'No-code websites', ['webflow']), ('Framer', 'No-code websites', ['framer']),
+         ('FigJam', 'Workshops and flows', ['figma']), ('Jira', 'Delivery with engineering', ['jira']), ('Illustrator / Photoshop', 'Graphics and imagery', ['adobeillustrator']), ('After Effects / Spline', 'Motion and 3D', ['adobeaftereffects'])]
 EXP = [('Senior Product Designer', 'Ajmera Infotech Private Limited', 'Dec 2023 – Dec 2026', "Sole designer who shipped Ajmera's in-house AI-powered platform on web and mobile, then built the designs in code with AI agents, alongside 2 PMs and 20 engineers."),
        ('UI &amp; Webflow Designer', 'Thence: A Product Success Company', 'Mar 2022 – Dec 2023', 'Designed Angel One NXT 2.0, the whole Ventura Securities product and Avataar Capture; built thence.co in Webflow; mentored 3 junior designers.'),
        ('UI/UX Designer', 'Oneclick IT Consultancy', 'Dec 2020 – Feb 2022', 'Sole designer in cross-functional teams; redesigned the company website and started a weekly design review practice.'),
@@ -234,7 +246,7 @@ def aw_row(y, t, o, ps, link):
 PV = f'''<dialog class="pv" aria-label="Award poster"><figure><div class="pv-img" role="img"></div><figcaption><span class="pv-cap"></span><button class="btn ib" data-close aria-label="Close">{svg(I['x'])}</button></figcaption></figure></dialog>'''
 
 svc = ''.join(f'<div class="svc"><h3>{i+1}. {t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(SERV))
-tools = ''.join(f'<div class="tool"><div><b>{t}</b><small>{d}</small></div><span class="tile">{t[:2]}</span></div>' for t, d in TOOLS)
+tools = ''.join(f'<div class="tool"><div><b>{t}</b><small>{d}</small></div><span class="tile">{"".join(brand(i) for i in ics)}</span></div>' for t, d, ics in TOOLS)
 exp = ''.join(f'<div class="exp"><div><h3>{t}</h3><div class="meta">{c}<br><span>{d}</span></div></div><p>{x}</p></div>' for i, (t, c, d, x) in enumerate(EXP))
 aw = ''.join(aw_row(*r) for r in AW)
 info = head('Info · Vasu Gondaliya', 'About Vasu Gondaliya, product designer.') + '<body>\n' + nav('Info') + f'''
@@ -244,7 +256,7 @@ info = head('Info · Vasu Gondaliya', 'About Vasu Gondaliya, product designer.')
 <div class="grow"></div>
 <div class="me">{PHOTO}{IDENT}</div>
 <div class="grow"></div>
-{contact('<div style="display:flex;gap:6px">' + ''.join(f'<a class="btn ib" href="{h}" target="_blank" rel="noopener" aria-label="{n} (opens in a new tab)">{svg(I[k])}</a>' for k, h, n in [('linkedin', LINKEDIN, 'LinkedIn'), ('github', GITHUB, 'GitHub')]) + '</div>')}
+{contact(socials(row=True))}
 </aside>
 <section class="col-c">
 <div class="prose">
@@ -254,7 +266,7 @@ info = head('Info · Vasu Gondaliya', 'About Vasu Gondaliya, product designer.')
 <div class="ph" style="aspect-ratio:615/346;margin-top:40px"><span>Optional: 60-second video walkthrough, or a photo of you at work</span></div>
 <div class="block"><h2 class="h-sec">What I do</h2>{svc}</div>
 <div class="block"><h2 class="h-sec" style="margin-bottom:14px">Software Stack</h2><div class="tools-grid">{tools}</div></div>
-<div class="block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 class="h-sec" style="margin:0">Experience</h2><a class="btn" href="{RESUME}" download>{svg(I['dl'])}Download CV</a></div>{exp}</div>
+<div class="block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 class="h-sec" style="margin:0">Experience</h2><a class="btn" href="{RESUME}" download>{svg(I['dl'])}Resume</a></div>{exp}</div>
 <div style="height:48px"></div>
 </div>
 </section>
@@ -367,7 +379,7 @@ contact_pg = head('Contact · Vasu Gondaliya', 'Get in touch with Vasu Gondaliya
 <p class="ct-sub">Hiring for a product design role, or want to talk about a project? Send a note and I'll get back to you.</p></div>
 <div class="ct-direct">
 <div class="row"><span class="lbl">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a><button class="btn" type="button" data-copy="{EMAIL}">{svg(I['copy'])}<span>Copy</span></button></div>
-<div class="row"><span class="lbl">LinkedIn</span><a href="{LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/vasu97</a><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">{svg(I['linkedin'])}<span>Open</span></a></div>
+<div class="row"><span class="lbl">LinkedIn</span><a href="{LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/vasu97</a><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">{brand('linkedin')}<span>Open</span></a></div>
 </div>
 <form class="form" data-form data-endpoint="{FORM_ENDPOINT}" data-to="{EMAIL}" novalidate>
 {field('name', 'Name', ph='Your name', auto='name')}

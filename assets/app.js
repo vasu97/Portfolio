@@ -27,25 +27,14 @@
   });
   document.querySelectorAll('.sheet a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
 
-  /* ---------- contact dialog ---------- */
-  const dlg = document.querySelector('.cdlg');
-  if (dlg) {
-    document.addEventListener('click', e => {
-      const t = e.target.closest('[data-contact]');
-      if (!t || document.body.classList.contains('editing')) return;
-      e.preventDefault();
-      document.body.classList.remove('menu-open');
-      dlg.showModal();
-    });
-    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-      const label = b.querySelector('span');
-      try { await navigator.clipboard.writeText(b.dataset.copy); label.textContent = 'Copied'; }
-      catch { label.textContent = 'Select it'; }
-      b.classList.add('ok');
-      setTimeout(() => { label.textContent = 'Copy'; b.classList.remove('ok'); }, 1600);
-    }));
-  }
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const label = b.querySelector('span');
+    try { await navigator.clipboard.writeText(b.dataset.copy); label.textContent = 'Copied'; }
+    catch { label.textContent = 'Select it'; }
+    b.classList.add('ok');
+    setTimeout(() => { label.textContent = 'Copy'; b.classList.remove('ok'); }, 1600);
+  }));
 
   /* ---------- contact form ---------- */
   const form = document.querySelector('[data-form]');
