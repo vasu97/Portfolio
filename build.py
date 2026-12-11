@@ -61,6 +61,7 @@ def head(title, desc):
 <script>try{{var t=localStorage.getItem('vg-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
@@ -138,11 +139,13 @@ def card(p, pfx):
 <div class="proof">{''.join(p['chips'])}</div>
 </{tag}>'''
 
-TAIL = f'''<script src="assets/app.js?v={VER}"></script>
+TAIL = f'''<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/app.js?v={VER}"></script>
 </body></html>'''
 # Home and Info share one photo component: soft-lens reveal, click swaps the title under it.
 PHOTO = '''<div class="ph photo has-img lens" data-src="assets/vasu-photo.jpg" data-reveal="assets/vasu-stage.jpg?v=face" style="background-image:url(assets/vasu-photo.jpg)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''
 IDENT = '''<div class="ident"><span class="role"><span class="role-a">Product Designer</span><span class="role-b" aria-hidden="true">Natural Bodybuilder</span></span><br>Based in Ahmedabad, India<br><span class="mut">2026</span></div>'''
+COPYRIGHT = '<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.83 14.83a4 4 0 1 1 0-5.66"/></svg><span class="sr-only">Copyright </span>2026</span>'
 STATUS = '<span class="status"><span class="dot"></span><span>Open to work</span></span>'
 
 # ---------------- HOME ----------------
@@ -167,16 +170,19 @@ home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years
 <div class="r-top">{STATUS}{PHOTO}</div>
 {IDENT}
 <div class="grow"></div>
-{contact('<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.83 14.83a4 4 0 1 1 0-5.66"/></svg><span class="sr-only">Copyright </span>2026</span>')}
+{contact(COPYRIGHT)}
 </aside>
 </main>
 ''' + TAIL
 
-# ---------------- WORK ----------------
-# ---------------- WORK (shot gallery, option A: masonry + viewer) ----------------
+# ---------------- WORK (shot gallery, option B: editorial, same three columns as Home) ----------------
 # (key, aspect ratio, placeholder label, title, type). Replace placeholders with real shots:
-# put the file in assets/shots/ and set data-src (see the photo on Home), or upload in edit mode.
-SHOTS = [('s01', '16/10', 'Shot: web dashboard', 'Dashboard', 'Web'),
+# put the file in assets/shots/ and set the image on the .ph (see the photo on Home).
+# Real shots: (..., year, image in assets/shots/). Years are the Dribbble publish dates.
+SHOTS = [('d3', '4/3', '', 'Travel Portal Concept', 'Web', '2021', 'travel-portal-concept.webp'),
+         ('d2', '4/3', '', 'Travel Website UI: AirTrip', 'Web', '2021', 'airtrip-travel-website.webp'),
+         ('d1', '4/3', '', 'Employee Management System Landing Page', 'Web', '2021', 'employee-management-landing.webp'),
+         ('s01', '16/10', 'Shot: web dashboard', 'Dashboard', 'Web'),
          ('s02', '9/16', 'Shot: single mobile screen', 'Mobile screen', 'Mobile'),
          ('s03', '1/1', 'Shot: logo or brand mark', 'Brand mark', 'Branding'),
          ('s04', '4/3', 'Shot: mobile flow, 3 screens', 'Mobile flow', 'Mobile'),
@@ -190,17 +196,40 @@ SHOTS = [('s01', '16/10', 'Shot: web dashboard', 'Dashboard', 'Web'),
          ('s12', '4/3', 'Shot: visual exploration', 'Exploration', 'Visual')]
 EXPAND = '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>'
 CHEV_L, CHEV_R = '<path d="m15 18-6-6 6-6"/>', '<path d="m9 18 6-6-6-6"/>'
-def shot(i, k, ar, ph, t, m, y='Year'):   # y: year of the shot; 'Year' is a placeholder until filled in
-    return (f'<figure class="shot"><button class="shot-open" type="button" data-i="{i}" aria-label="Open {t} full size">'
-            f'<div class="ph shot-ph" style="aspect-ratio:{ar}"><span>{ph}</span></div>'
+
+SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first appearance in SHOTS
+def shot(i, k, ar, ph, t, m, y='Year', img=None):   # y: year ('Year' = placeholder); img: file in assets/shots/
+    w, h = (int(x) for x in ar.split('/'))
+    wide = ' wide' if w > h else ''
+    box = (f'<div class="ph shot-ph has-img" style="aspect-ratio:{ar};background-image:url(assets/shots/{img})"><span>{t}</span></div>' if img
+           else f'<div class="ph shot-ph" style="aspect-ratio:{ar}"><span>{ph}</span></div>')      # landscape shots take the full row, square and portrait ones pair up
+    return (f'<figure class="shot{wide}" data-type="{m}"><button class="shot-open" type="button" data-i="{i}" aria-label="Open {t} full size">'
+            f'{box}'
             f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>'
-            f'<figcaption><span class="shot-t">{t}</span><span class="shot-m"><span>{m}</span><span class="shot-dot" aria-hidden="true">·</span><span class="shot-y">{y}</span></span></figcaption></figure>')
-work = head('Work · Vasu Gondaliya', 'Design shots: UI, brand and visual work.') + '<body>\n' + nav('Work') + f"""
-<main class="work-wrap">
-<div class="shots-head"><div><h1 class="h-xl">My Work.</h1>
-<p class="shots-intro">Selected UI, brand and visual explorations. Project write-ups live on <a href="index.html">Home</a>.</p></div>
-<span class="lbl">{len(SHOTS)} shots</span></div>
+            f'<figcaption><span><span class="shot-i">{i + 1:02d}</span><span class="shot-t">{t}</span></span><span class="shot-m"><span>{m}</span><span class="shot-dot" aria-hidden="true">·</span><span class="shot-y">{y}</span></span></figcaption></figure>')
+def shot_filters():
+    rows = [('all', 'All', len(SHOTS))] + [(t, t, sum(1 for s in SHOTS if s[4] == t)) for t in SHOT_TYPES]
+    li = ''.join(f'<li><button type="button" data-f="{f}" aria-pressed="{"true" if f == "all" else "false"}"><span class="f-n">{n:02d}</span><span>{lab}</span><span class="f-k">{k:02d}</span></button></li>'
+                 for n, (f, lab, k) in enumerate(rows, 1))
+    return f'<div class="f-head"><span class="lbl">Filter</span><span class="lbl">Count</span></div><ul class="filters" aria-label="Filter shots">{li}</ul>'
+work = head('Work · Vasu Gondaliya', 'Design shots: UI, brand and visual work.') + '<body class="shots-pg">\n' + nav('Work') + f"""
+<main class="layout">
+<aside class="col-l">
+<h1 class="h-xl">Shots.</h1>
+<p class="shots-sub">Screens, systems and small things.</p>
+<div class="grow"></div>
+{shot_filters()}
+</aside>
+<section class="col-c">
+<div class="sec-head"><h2 class="lbl" style="margin:0" data-shots-title>All shots</h2><span class="lbl" data-shots-count>({len(SHOTS)})</span></div>
 <div class="shots">{''.join(shot(i, *s) for i, s in enumerate(SHOTS))}</div>
+</section>
+<div class="col-f">{foot()}</div>
+<aside class="col-r">
+<p class="shots-intro">A running collection of design work without the case study: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on <a href="index.html">Home</a>.</p>
+<div class="grow"></div>
+{contact(COPYRIGHT)}
+</aside>
 </main>
 <dialog class="lb" aria-label="Shot viewer">
 <div class="lb-top"><span class="lb-n" aria-live="polite"></span><div class="lb-r"><span class="lb-hint"><kbd>Esc</kbd> to close</span><button class="btn ib lb-close" type="button" aria-label="Close">{svg(I['x'], 16)}</button></div></div>
@@ -209,7 +238,6 @@ work = head('Work · Vasu Gondaliya', 'Design shots: UI, brand and visual work.'
 <button class="btn ib lb-nav" type="button" data-d="1" aria-label="Next shot">{svg(CHEV_R, 18)}</button></div>
 <div class="lb-foot lb-hint"><span class="lb-k"><kbd>&larr;</kbd><kbd>&rarr;</kbd> to browse</span><span class="lb-sw">Swipe to browse</span></div>
 </dialog>
-<div class="foot-wide">{foot().replace('class="foot"', 'class="foot" style="margin:0;border-top:0"')}</div>
 """ + TAIL
 
 # ---------------- INFO ----------------
@@ -346,7 +374,7 @@ def case_page(key):
 </div>
 </aside>
 <section class="col-c">
-<p class="h-lead" style="padding:var(--lead-top) 9px 0">{c['lead']}</p>
+<p class="h-lead" style="padding:var(--lead-top) var(--cx) 0">{c['lead']}</p>
 <div class="stack">
 {shots}
 </div>
@@ -368,8 +396,9 @@ def field(name, label, kind='input', req=True, ph='', typ='text', auto=''):
         tag = f'<textarea class="inp ta" id="f-{name}" name="{name}" rows="6" placeholder="{ph}"{need}></textarea>'
     else:
         tag = f'<input class="inp" id="f-{name}" name="{name}" type="{typ}" placeholder="{ph}" autocomplete="{auto}"{need}>'
-    hint = 'Required' if req else 'Optional'
-    return f'<div class="fld"><label for="f-{name}">{label} <i>{hint}</i></label>{tag}<p class="err" id="e-{name}" aria-live="polite"></p></div>'
+    # Supabase pattern: required fields are unmarked; only optional ones say so. Red appears only on error.
+    hint = '' if req else ' <i>Optional</i>'
+    return f'<div class="fld"><label for="f-{name}">{label}{hint}</label>{tag}<p class="err" id="e-{name}" aria-live="polite"></p></div>'
 
 contact_pg = head('Contact · Vasu Gondaliya', 'Get in touch with Vasu Gondaliya, product designer.') + '<body class="contact-pg">\n' + nav('Contact') + f'''
 <main class="layout">

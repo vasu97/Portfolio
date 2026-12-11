@@ -111,7 +111,8 @@
 (() => {
   const lb = document.querySelector('dialog.lb');
   if (!lb) return;
-  const shots = [...document.querySelectorAll('.shot')];
+  const all = [...document.querySelectorAll('.shot')];
+  let shots = all;   // the viewer browses only the shots the filter shows
   const img = lb.querySelector('.lb-img'), n = lb.querySelector('.lb-n');
   const t = lb.querySelector('.shot-t'), m = lb.querySelector('.shot-m');
   let cur = 0, opener = null;
@@ -123,7 +124,7 @@
     im.onload = () => { ph.style.aspectRatio = `${im.naturalWidth}/${im.naturalHeight}`; ph.dataset.ar = ph.style.aspectRatio; };
     im.src = u[1];
   };
-  shots.forEach(s => {
+  all.forEach(s => {
     const ph = s.querySelector('.ph');
     fit(ph);
     new MutationObserver(() => fit(ph)).observe(ph, { attributes: true, attributeFilter: ['style', 'class'] });
@@ -142,9 +143,19 @@
     m.textContent = [...s.querySelectorAll('.shot-m > span:not(.shot-dot)')].map(e => e.textContent.trim()).filter(Boolean).join(' · ');
     n.innerHTML = `<b>${cur + 1}</b> / ${shots.length}`;
   };
-  shots.forEach((s, i) => s.querySelector('.shot-open').addEventListener('click', e => {
-    if (document.body.classList.contains('editing')) return; // edit mode: the box uploads instead
-    opener = e.currentTarget; show(i); lb.showModal();
+  all.forEach(s => s.querySelector('.shot-open').addEventListener('click', e => {
+    shots = all.filter(x => !x.hidden);
+    opener = e.currentTarget; show(shots.indexOf(s)); lb.showModal();
+  }));
+  // filters (left column): show one type, update the heading and count
+  const title = document.querySelector('[data-shots-title]'), count = document.querySelector('[data-shots-count]');
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    all.forEach(s => { s.hidden = f !== 'all' && s.dataset.type !== f; });
+    const n = all.filter(s => !s.hidden).length;
+    if (title) title.textContent = f === 'all' ? 'All shots' : b.children[1].textContent;
+    if (count) count.textContent = `(${n})`;
   }));
   lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
   lb.querySelectorAll('.lb-nav').forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.d)));
@@ -301,4 +312,19 @@
     try{ same=r && new URL(r).origin===location.origin && new URL(r).pathname!==location.pathname; }catch(_){}
     if(same && history.length>1){ e.preventDefault(); history.back(); }
   });
+})();
+
+/* ---------- smooth scroll (Lenis 1.3.30, MIT, assets/vendor) ----------
+   One instance for every page. Off under reduced motion; paused while a dialog
+   (lightbox, poster) or the mobile menu is open so the page behind stays put. */
+(function(){
+  if (!window.Lenis || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var lenis = new Lenis({ autoRaf: true, anchors: true, lerp: 0.1 });
+  window.lenis = lenis;
+  function sync(){
+    var locked = document.body.classList.contains('menu-open') || !!document.querySelector('dialog[open]');
+    locked ? lenis.stop() : lenis.start();
+  }
+  new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open', 'class'] });
+  document.querySelectorAll('dialog').forEach(function(d){ d.setAttribute('data-lenis-prevent', ''); });
 })();
