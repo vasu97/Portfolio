@@ -107,7 +107,7 @@ def logos():
 SOCIALS = [('linkedin', LINKEDIN, 'LinkedIn'), ('github', GITHUB, 'GitHub')]
 def socials(row=False):
     btns = '\n'.join(f'<a class="btn ib" href="{h}" target="_blank" rel="noopener" aria-label="{n} (opens in a new tab)">{brand(k)}</a>' for k, h, n in SOCIALS)
-    return f'<div class="soc{" row" if row else ""}">\n{btns}</div>'
+    return f'<div class="soc{" soc-h" if row else ""}">\n{btns}</div>'
 
 
 def contact(extra=''):
