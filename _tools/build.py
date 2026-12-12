@@ -176,7 +176,7 @@ PROJECTS = [
       chips=['<span class="badge g">Live</span>', '<span class="badge">21,000+ partner brokers</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', img='/assets/shots/ventura/home-card.webp', alt='Ventura stock page for Reliance on a phone next to the same page in the web app', href='https://venturasecurities.com',
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
- dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', href=None,
+ dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', img='/assets/shots/thence/home-card.webp?v=2', alt='Thence homepage hero in a browser window over sections of the site', href='https://www.thence.digital',
       chips=['<span class="badge g">Live</span>', '<span class="badge">Webflow build</span>']),
  dict(key='ajmera', nda=True, t="Ajmera's AI-powered platform", d='Assets, service and spaces on web and mobile. Sole designer, then built it in code with AI agents.', y='2023–26', ph='Blurred or redrawn screens only (NDA)', href=None,
       chips=[f'<span class="badge">{svg(I["lock"], 11)}NDA</span>', '<span class="badge">Sole designer</span>', '<span class="badge">Coming soon</span>']),
@@ -200,7 +200,7 @@ def card(p, pfx):
         cover = (f'<i class="im" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></i>'
                  if p.get('img') else f'<i class="im" aria-hidden="true"></i><span>{p["ph"]}</span>')
         media = (f'<div class="ph ratio-43 ext{" has-img" if p.get("img") else ""}">{cover}'
-                 f'<span class="btn p sm live">View live{svg(I["ur"], 14)}<span class="sr-only">, opens {p["t"]}&#39;s website in a new tab</span></span></div>')
+                 f'<span class="btn p sm live">View live{svg(I["ur"], 14)}<span class="sr-only">, opens {p["t"].rstrip(":")}&#39;s website in a new tab</span></span></div>')
     return f'''<{tag} class="card"{href}>
 {media}
 <div class="cap"><div><b>{p['t']}</b>{go} <span class="d">• <span>{p['d']}</span></span></div><div class="y">{p['y']}</div></div>
