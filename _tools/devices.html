@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Preview · desktop + phone</title>
+<meta name="robots" content="noindex">
+<!-- Local only: GitHub Pages skips folders that start with "_", so this page never goes live.
+     Open http://localhost:5173/_tools/devices.html -->
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0c0d0c;color:#bcbdbc;font:13px/1.4 Inter,system-ui,sans-serif}
+  body{display:flex;flex-direction:column}
+  header{display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid #2a2c2b}
+  header b{color:#edefee;font-weight:600;margin-right:6px}
+  header button{background:#1e201f;color:#edefee;border:1px solid #333635;border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
+  header button.on{border-color:#4acd8b;color:#4acd8b}
+  header label{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .stage{flex:1;display:flex;gap:24px;padding:20px;min-height:0;align-items:flex-start;justify-content:center}
+  .dev{display:flex;flex-direction:column;gap:8px;min-height:0}
+  .dev .cap{font:12px "Source Code Pro",monospace;color:#989a99;letter-spacing:.04em}
+  .frame{position:relative;overflow:hidden;border:1px solid #2a2c2b;border-radius:10px;background:#131413}
+  .frame iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#131413}
+  .phone .frame{border-radius:28px;border:8px solid #252726}
+</style>
+</head>
+<body>
+<header>
+  <b>Preview</b>
+  <button data-p="/">Home</button><button data-p="/about">About</button><button data-p="/work">Work</button>
+  <button data-p="/contact">Contact</button><button data-p="/projects/angel-one">Angel One</button><button data-p="/xyz">404</button>
+  <label><input type="checkbox" id="sync" checked> Keep both on the same page</label>
+</header>
+<div class="stage">
+  <div class="dev desk"><div class="cap">DESKTOP · 1440 × 900</div><div class="frame"><iframe id="d" title="Desktop view"></iframe></div></div>
+  <div class="dev phone"><div class="cap">PHONE · 390 × 844</div><div class="frame"><iframe id="m" title="Phone view"></iframe></div></div>
+</div>
+<script>
+const D = document.getElementById('d'), M = document.getElementById('m');
+const SIZES = { d: [1440, 900], m: [390, 844] };
+function fit() {
+  const stage = document.querySelector('.stage');
+  const H = stage.clientHeight - 60, Wall = stage.clientWidth - 40 - 24 - 16;
+  // phone at up to 100%, desktop gets the rest of the width
+  const ms = Math.min(1, H / SIZES.m[1]);
+  const mw = SIZES.m[0] * ms;
+  const ds = Math.min((Wall - mw) / SIZES.d[0], H / SIZES.d[1]);
+  [[D, 'd', ds], [M, 'm', ms]].forEach(([f, k, s]) => {
+    const [w, h] = SIZES[k];
+    Object.assign(f.style, { width: w + 'px', height: h + 'px', transform: `scale(${s})` });
+    Object.assign(f.parentElement.style, { width: w * s + 'px', height: h * s + 'px' });
+    f.parentElement.previousElementSibling.textContent =
+      (k === 'd' ? 'DESKTOP' : 'PHONE') + ` · ${w} × ${h} · shown at ${Math.round(s * 100)}%`;
+  });
+}
+function load(p) {
+  D.src = p; M.src = p;
+  document.querySelectorAll('header button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+}
+document.querySelectorAll('header button').forEach(b => b.onclick = () => load(b.dataset.p));
+// When you click a link in one view, follow it in the other
+let busy = false;
+function follow(from, to) {
+  from.addEventListener('load', () => {
+    if (busy || !document.getElementById('sync').checked) return;
+    let p; try { p = from.contentWindow.location.pathname; } catch { return; }
+    let q; try { q = to.contentWindow.location.pathname; } catch {}
+    if (p && p !== q) { busy = true; to.src = p; to.addEventListener('load', () => busy = false, { once: true }); }
+  });
+}
+follow(D, M); follow(M, D);
+addEventListener('resize', fit); fit(); load('/');
+</script>
+</body>
+</html>

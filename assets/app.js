@@ -121,7 +121,7 @@
   const all = [...document.querySelectorAll('.shot')];
   let shots = all;   // the viewer browses only the shots the filter shows
   const img = lb.querySelector('.lb-img'), n = lb.querySelector('.lb-n');
-  const t = lb.querySelector('.shot-t'), m = lb.querySelector('.shot-m');
+  const t = lb.querySelector('.shot-t'), m = lb.querySelector('.shot-m'), b = lb.querySelector('.shot-b');
   let cur = 0, opener = null;
   // fit each shot's box to its real image once one is set (data-src or edit-mode upload)
   const fit = ph => {
@@ -147,6 +147,8 @@
     img.setAttribute('role', 'img');
     img.setAttribute('aria-label', s.querySelector('.shot-t').textContent);
     t.textContent = s.querySelector('.shot-t').textContent;
+    const sb = s.querySelector('.shot-b');   // optional badge, e.g. "Client project"
+    if (b) { b.textContent = sb ? sb.textContent : ''; b.hidden = !sb; }
     m.textContent = [...s.querySelectorAll('.shot-m > span:not(.shot-dot)')].map(e => e.textContent.trim()).filter(Boolean).join(' · ');
     n.innerHTML = `<b>${cur + 1}</b> / ${shots.length}`;
   };

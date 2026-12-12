@@ -200,7 +200,7 @@ home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Hello!<br>I'm Vasu.</h1>
-<span class="status m-only"><span class="dot"></span>Open to work · Ahmedabad, India</span>
+<span class="status m-only"><span class="dot"></span>Open to work</span>
 <div class="grow"></div>
 {socials()}
 <div class="grow"></div>
@@ -226,26 +226,16 @@ home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years
 # (key, aspect ratio, placeholder label, title, type). Replace placeholders with real shots:
 # put the file in assets/shots/ and set the image on the .ph (see the photo on Home).
 # Real shots: (..., year, image in assets/shots/). Years are the Dribbble publish dates.
-SHOTS = [('d3', '4/3', '', 'Travel Portal Concept', 'Web', '2021', 'travel-portal-concept.webp'),
-         ('d2', '4/3', '', 'Travel Website UI: AirTrip', 'Web', '2021', 'airtrip-travel-website.webp'),
-         ('d1', '4/3', '', 'Employee Management System Landing Page', 'Web', '2021', 'employee-management-landing.webp'),
-         ('s01', '16/10', 'Shot: web dashboard', 'Dashboard', 'Web'),
-         ('s02', '9/16', 'Shot: single mobile screen', 'Mobile screen', 'Mobile'),
-         ('s03', '1/1', 'Shot: logo or brand mark', 'Brand mark', 'Branding'),
-         ('s04', '4/3', 'Shot: mobile flow, 3 screens', 'Mobile flow', 'Mobile'),
-         ('s05', '16/10', 'Shot: design system components', 'Components', 'Design system'),
-         ('s06', '4/5', 'Shot: illustration', 'Illustration', 'Illustration'),
-         ('s07', '16/10', 'Shot: landing page', 'Landing page', 'Web'),
-         ('s08', '4/3', 'Shot: data table or form', 'Table and filters', 'Web'),
-         ('s09', '1/1', 'Shot: app icon studies', 'Icon studies', 'Branding'),
-         ('s10', '16/10', 'Shot: settings screens', 'Settings', 'Web'),
-         ('s11', '4/5', 'Shot: mobile checkout', 'Checkout', 'Mobile'),
-         ('s12', '4/3', 'Shot: visual exploration', 'Exploration', 'Visual')]
+SHOTS = [('d3', '4/3', '', 'Travel Portal Concept', 'Web', '2021', 'travel-portal-concept.webp', 'Concept'),
+         ('d2', '4/3', '', 'Travel Website UI: AirTrip', 'Web', '2021', 'airtrip-travel-website.webp', 'Concept'),
+         ('d1', '4/3', '', 'Employee Management System Landing Page', 'Web', '2021', 'employee-management-landing.webp', 'Concept'),
+         ('a1', '4/3', '', 'Assistant UI Kit', 'Mobile', '2019', 'assistant-ui-kit.webp', 'Client project'),   # made at Itechnotion for a client's assistant app
+         ('a2', '4/3', '', 'Gospel JA fm', 'Mobile', '2020', 'gospel-ja-fm.webp', 'Client project')]   # 8th field: optional badge shown after the name
 EXPAND = '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>'
 CHEV_L, CHEV_R = '<path d="m15 18-6-6 6-6"/>', '<path d="m9 18 6-6-6-6"/>'
 
 SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first appearance in SHOTS
-def shot(i, k, ar, ph, t, m, y='Year', img=None):   # y: year ('Year' = placeholder); img: file in assets/shots/
+def shot(i, k, ar, ph, t, m, y='Year', img=None, badge=None):   # y: year ('Year' = placeholder); img: file in assets/shots/; badge: e.g. 'Client project'
     w, h = (int(x) for x in ar.split('/'))
     wide = ' wide' if w > h else ''
     box = (f'<div class="ph shot-ph has-img" style="aspect-ratio:{ar};background-image:url(/assets/shots/{img})"><span>{t}</span></div>' if img
@@ -253,7 +243,7 @@ def shot(i, k, ar, ph, t, m, y='Year', img=None):   # y: year ('Year' = placehol
     return (f'<figure class="shot{wide}" data-type="{m}"><button class="shot-open" type="button" data-i="{i}" aria-label="Open {t} full size">'
             f'{box}'
             f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>'
-            f'<figcaption><span><span class="shot-i">{i + 1:02d}</span><span class="shot-t">{t}</span></span><span class="shot-m"><span>{m}</span><span class="shot-dot" aria-hidden="true">·</span><span class="shot-y">{y}</span></span></figcaption></figure>')
+            f'<figcaption><span><span class="shot-i">{i + 1:02d}</span><span class="shot-t">{t}</span>{f'<span class="badge shot-b">{badge}</span>' if badge else ''}</span><span class="shot-m"><span>{m}</span><span class="shot-dot" aria-hidden="true">·</span><span class="shot-y">{y}</span></span></figcaption></figure>')
 def shot_filters():
     rows = [('all', 'All', len(SHOTS))] + [(t, t, sum(1 for s in SHOTS if s[4] == t)) for t in SHOT_TYPES]
     li = ''.join(f'<li><button type="button" data-f="{f}" aria-pressed="{"true" if f == "all" else "false"}"><span class="f-n">{n:02d}</span><span>{lab}</span><span class="f-k">{k:02d}</span></button></li>'
@@ -281,7 +271,7 @@ work = head('Work · Vasu Gondaliya', 'A running collection of design work by Va
 <dialog class="lb" aria-label="Shot viewer">
 <div class="lb-top"><span class="lb-n" aria-live="polite"></span><div class="lb-r"><span class="lb-hint"><kbd>Esc</kbd> to close</span><button class="btn ib lb-close" type="button" aria-label="Close">{svg(I['x'], 16)}</button></div></div>
 <div class="lb-stage"><button class="btn ib lb-nav" type="button" data-d="-1" aria-label="Previous shot">{svg(CHEV_L, 18)}</button>
-<figure class="lb-fig"><div class="ph lb-img"><span></span></div><figcaption><span class="shot-t"></span><span class="shot-m"></span></figcaption></figure>
+<figure class="lb-fig"><div class="ph lb-img"><span></span></div><figcaption><span><span class="shot-t"></span><span class="badge shot-b" hidden></span></span><span class="shot-m"></span></figcaption></figure>
 <button class="btn ib lb-nav" type="button" data-d="1" aria-label="Next shot">{svg(CHEV_R, 18)}</button></div>
 <div class="lb-foot lb-hint"><span class="lb-k"><kbd>&larr;</kbd><kbd>&rarr;</kbd> to browse</span><span class="lb-sw">Swipe to browse</span></div>
 </dialog>
@@ -500,7 +490,7 @@ not_found = head('Page not found · Vasu Gondaliya', 'This page does not exist o
 </div>
 </section>
 <div class="col-f">{foot(marquee=False)}</div>
-<aside class="col-r"><div class="grow"></div>{contact(COPYRIGHT)}</aside>
+<aside class="col-r"><div class="grow"></div><div class="contact"><div></div>{COPYRIGHT}</div></aside>
 </main>
 ''' + TAIL
 

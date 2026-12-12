@@ -338,6 +338,8 @@ a.card:hover .go{color:var(--pr)}
 .shot-open:hover .shot-x,.shot-open:focus-visible .shot-x{opacity:1}
 .shot figcaption,.lb-fig figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:400 13px/18px var(--fb)}
 .shot-t{color:var(--fgl)}
+.shot-b{margin-left:8px;vertical-align:1px}
+.shot-b[hidden]{display:none}
 .shot:hover .shot-t{color:var(--fg)}
 .shot-m{color:var(--fgx);font:400 12px/18px var(--fm);letter-spacing:.02em;white-space:nowrap}
 /* viewer */
