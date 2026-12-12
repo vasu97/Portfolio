@@ -173,7 +173,7 @@ PROJECTS = [
       chips=['<span class="badge g">Live · nutrihq.app</span>', '<span class="badge">Designer &amp; developer</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href=None,
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
- dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to track their clients and their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', href='/projects/angel-one',
+ dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to track their clients and their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', img='/assets/shots/angel/home-card.webp', alt='NXT 2.0 dashboard on desktop next to the same app on a phone', href='/projects/angel-one',
       chips=['<span class="badge g">Live</span>', '<span class="badge">10,000+ partner brokers</span>']),
  dict(key='avataar', t='Avataar Capture', d='A mobile app that turns a real object into a 3D model with a phone.', y='2022–23', ph='Screenshot: capture flow on three phones', href=None,
       chips=['<span class="badge">Complete mobile app</span>', '<span class="badge">Avataar: 3.5x conversion in AR</span>']),
