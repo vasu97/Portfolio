@@ -8,12 +8,14 @@
   --wa:#f2af48;--wabg:rgba(242,175,72,.1);--wabd:rgba(242,175,72,.3);--btn:rgba(242,243,242,.033);
   --fh:Manrope,Inter,system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--fm:"Source Code Pro",Menlo,monospace;
   --nav:44px;
+  --frame:#292a29;   /* Supabase dark surface-300, site tint: lifts dark screenshots off the page */
   color-scheme:dark;
 }
 [data-theme=light]{
   --bg:#fdfdfd;--s100:#fff;--s200:#f8f8f8;--s300:#fff;--fg:#1c1c1c;--fgl:#464646;--fgx:#696969;
   --bd:#eaeaea;--bds:#dadada;--bdx:#d0d0d0;--pr:#0e7e4e;--ps:#0e7e4e;--psf:#fafcfb;--prb:rgba(48,186,121,.35);--prbg:rgba(48,186,121,.1);
   --wa:#ac5800;--wabg:rgba(172,88,0,.07);--wabd:rgba(172,88,0,.25);--btn:#fff;
+  --frame:#f3f3f3;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -56,7 +58,7 @@ svg{flex:none}
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:27.6fr 43.8fr 28.6fr;align-items:center;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px/1 var(--fb)}
 .logo{display:flex;align-items:center;gap:8px;padding-left:20px;font:700 14px/1 var(--fh);letter-spacing:-0.2px}
-.mark{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--bd)}
+.mark{width:auto;height:24px;flex:none;display:block}
 .links{padding-left:17px;color:var(--fgx)}
 .links a:hover{color:var(--fg)}
 .links a[aria-current=page]{color:var(--fg)}
@@ -149,6 +151,7 @@ a.card:hover .go{color:var(--pr)}
 
 /* ---------- case page ---------- */
 .case-l .thumb{width:130px;aspect-ratio:4/3;padding:4px;font-size:9px}
+.case-l .thumb.has-img{background-color:var(--frame);background-size:86% auto;border-color:var(--bds);border-radius:8px}
 .case-l .short{font-size:12px;line-height:16px;max-width:220px;margin-top:10px}
 .meta-list{font-size:12px;margin-top:24px}
 .meta-list div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--bd)}
@@ -157,6 +160,26 @@ a.card:hover .go{color:var(--pr)}
 .story h3{margin:0 0 6px}
 .story p{margin:0 0 24px;color:var(--fgl);line-height:1.45}
 .pn{display:flex;justify-content:space-between;gap:12px}
+.story p a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--bdx);text-underline-offset:2px}
+.story p a:hover{text-decoration-color:var(--fg)}
+/* case study screenshots: framed on a lighter panel, click opens the shared viewer */
+.cs-figs{display:flex;flex-direction:column;gap:40px;padding-top:24px;margin:0 var(--cx)}
+.cs-fig{margin:0}
+.cs-rows{display:flex;flex-direction:column;gap:8px}
+.cs-row.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cs-open{all:unset;box-sizing:border-box;display:block;position:relative;cursor:zoom-in;padding:22px;background:var(--frame);border:1px solid var(--bds);border-radius:12px;transition:border-color .2s}
+.cs-row.two .cs-open{padding:14px;border-radius:10px}
+.cs-open img{width:100%;height:auto;border:1px solid var(--bd);border-radius:6px}
+.cs-open .badge{position:absolute;left:32px;top:32px;background:var(--bg)}
+.cs-row.two .cs-open .badge{left:24px;top:24px}
+.cs-open .shot-x{top:32px;right:32px}
+.cs-row.two .cs-open .shot-x{top:24px;right:24px}
+.cs-open:hover{border-color:var(--bdx)}
+.cs-open:hover .shot-x,.cs-open:focus-visible .shot-x{opacity:1}
+.cs-open:focus-visible{outline:2px solid var(--pr);outline-offset:3px}
+.cs-fig figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;font:400 13px/18px var(--fb);color:var(--fgl)}
+.cs-fig figcaption .m{flex:none;font:400 11px/16px var(--fm);letter-spacing:.06em;color:var(--fgx)}
+@media (max-width:767px){.cs-open{padding:10px;border-radius:10px}.cs-row.two .cs-open{padding:8px}.cs-open .badge{left:16px;top:16px}.cs-row.two .cs-open .badge{left:12px;top:12px}.cs-figs{gap:32px}}
 .stack{display:flex;flex-direction:column;gap:8px;padding-top:24px;margin:0 var(--cx)}
 .stack .ph{min-height:260px}
 .stack .tall{aspect-ratio:615/520}

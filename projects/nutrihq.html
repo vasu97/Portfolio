@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>/* Landing intro: any load that is not a page change on this site (first visit, reload, typed or shared link)
+   plays the page-change column cascade (transitions.css, html.intro). Decided in pagereveal, just before the
+   first frame, so it never runs out before a slow page appears; page changes have a view transition and skip it. */
+(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function end(){d.classList.remove('intro')}
+function go(){d.classList.add('intro');setTimeout(end,1500)}
+if('onpagereveal' in window)addEventListener('pagereveal',function(e){if(!e.viewTransition)go()});else go();
+addEventListener('animationend',function(e){if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NutriHQ case study · Vasu Gondaliya</title>
+<meta name="description" content="Case study: NutriHQ, the web app dietitians, nutritionists and coaches use to run their client work in one place. Designed and built solo by Vasu Gondaliya, 2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vasu Gondaliya">
+<meta property="og:title" content="NutriHQ case study · Vasu Gondaliya">
+<meta property="og:description" content="Case study: NutriHQ, the web app dietitians, nutritionists and coaches use to run their client work in one place. Designed and built solo by Vasu Gondaliya, 2026.">
+<meta property="og:url" content="https://vasu97.site/projects/nutrihq">
+<meta property="og:image" content="https://vasu97.site/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. vasu97.site">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('vg-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://vasu97.site/projects/nutrihq">
+<link rel="stylesheet" href="/assets/vendor/lenis.css">
+<link rel="stylesheet" href="/assets/styles.css?v=a0b99a10">
+<link rel="stylesheet" href="/assets/transitions.css?v=7093b568">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+</head>
+<body class="case">
+<header class="nav">
+<a class="logo" href="/"><img class="mark" src="/assets/vasu-head.png" width="19" height="24" alt="">Vasu Gondaliya.</a>
+<nav class="links" aria-label="Main"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/about">About</a><span class="sep" aria-hidden="true">/</span><a href="/work">Work</a><span class="sep" aria-hidden="true">/</span><a href="/contact">Contact</a></nav>
+<div class="nav-r"><span id="clock"></span><div class="tools">
+<button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="ico-moon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+<a class="btn lt" href="/contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a>
+<a class="btn p lt" href="/assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a>
+<button class="btn ib menu-btn" aria-label="Menu" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+</div></div>
+</header>
+<div class="sheet"><a href="/">Home</a><a href="/about">About</a><a href="/work">Work</a><a href="/contact">Contact</a><div class="sheet-cta"><a class="btn sm" href="/contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a><a class="btn p sm" href="/assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a></div></div>
+
+<main class="layout">
+<aside class="col-l case-l">
+<a class="tl back" href="/" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back</a>
+<h1 class="h-xl">NutriHQ</h1>
+<div class="grow"></div>
+<div class="ph thumb has-img" style="background-image:url(/assets/shots/nutrihq/dashboard-thumb.webp)" role="img" aria-label="NutriHQ screenshot"><span>Thumb</span></div>
+<p class="short">The web app dietitians, nutritionists and coaches use to run their client work in one place.</p>
+<div class="grow"></div>
+<div class="meta-list">
+<div><span class="mut">Year</span><span>2026</span></div>
+<div><span class="mut">Client</span><span>NutriHQ (my own product)</span></div>
+<div><span class="mut">Role</span><span>Designer &amp; developer</span></div>
+<div><span class="mut">Service</span><span>Product Design, Design System, Web App, Website</span></div>
+</div>
+</aside>
+<section class="col-c">
+<p class="h-lead" style="padding:var(--lead-top) var(--cx) 0">One app where nutrition and fitness professionals build diet plans and workouts, check in with clients and run their practice, with a free app for their clients.</p>
+<div class="cs-figs">
+<figure class="cs-fig"><div class="cs-rows"><div class="cs-row"><button class="cs-open" type="button" data-full="/assets/shots/nutrihq/dashboard.webp" data-t="The coach’s day at a glance: who checked in, who needs a nudge and who is booked." data-m="Dashboard" data-b="" aria-label="Open NutriHQ dashboard with check-ins to review, clients who need attention and today's sessions full size"><img src="/assets/shots/nutrihq/dashboard.webp" width="1920" height="1248" alt="NutriHQ dashboard with check-ins to review, clients who need attention and today's sessions" loading="lazy" decoding="async"><span class="shot-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button></div></div><figcaption><span class="t">The coach’s day at a glance: who checked in, who needs a nudge and who is booked.</span><span class="m">Dashboard</span></figcaption></figure>
+<figure class="cs-fig"><div class="cs-rows"><div class="cs-row"><button class="cs-open" type="button" data-full="/assets/shots/nutrihq/plan-builder.webp" data-t="Plans are built from the coach’s own food library, so calories, macros and cost add up as they type." data-m="Plan builder" data-b="" aria-label="Open Diet plan builder with macro totals and a meal table full size"><img src="/assets/shots/nutrihq/plan-builder.webp" width="1920" height="1248" alt="Diet plan builder with macro totals and a meal table" loading="lazy" decoding="async"><span class="shot-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button></div></div><figcaption><span class="t">Plans are built from the coach’s own food library, so calories, macros and cost add up as they type.</span><span class="m">Plan builder</span></figcaption></figure>
+<figure class="cs-fig"><div class="cs-rows"><div class="cs-row"><button class="cs-open" type="button" data-full="/assets/shots/nutrihq/client-overview.webp" data-t="Everything about one client on one page, from intake to the latest weigh-in." data-m="Client profile" data-b="Overview" aria-label="Open Client profile overview full size"><img src="/assets/shots/nutrihq/client-overview.webp" width="1920" height="1248" alt="Client profile overview" loading="lazy" decoding="async"><span class="badge">Overview</span><span class="shot-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button></div><div class="cs-row two"><button class="cs-open" type="button" data-full="/assets/shots/nutrihq/client-progress.webp" data-t="Everything about one client on one page, from intake to the latest weigh-in." data-m="Client profile" data-b="Progress" aria-label="Open Client progress charts full size"><img src="/assets/shots/nutrihq/client-progress.webp" width="1920" height="1248" alt="Client progress charts" loading="lazy" decoding="async"><span class="badge">Progress</span><span class="shot-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><button class="cs-open" type="button" data-full="/assets/shots/nutrihq/client-check-ins.webp" data-t="Everything about one client on one page, from intake to the latest weigh-in." data-m="Client profile" data-b="Check-in" aria-label="Open Client check-ins full size"><img src="/assets/shots/nutrihq/client-check-ins.webp" width="1920" height="1248" alt="Client check-ins" loading="lazy" decoding="async"><span class="badge">Check-in</span><span class="shot-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button></div></div><figcaption><span class="t">Everything about one client on one page, from intake to the latest weigh-in.</span><span class="m">Client profile</span></figcaption></figure>
+<figure class="cs-fig"><div class="cs-rows"><div class="cs-row two"><button class="cs-open" type="button" data-full="/assets/shots/nutrihq/exercises.webp" data-t="Training lives next to nutrition, built the same way as diet plans, so coaches learn one pattern." data-m="Workouts" data-b="Exercises" aria-label="Open Exercise library full size"><img src="/assets/shots/nutrihq/exercises.webp" width="1920" height="1248" alt="Exercise library" loading="lazy" decoding="async"><span class="badge">Exercises</span><span class="shot-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button><button class="cs-open" type="button" data-full="/assets/shots/nutrihq/workout-template.webp" data-t="Training lives next to nutrition, built the same way as diet plans, so coaches learn one pattern." data-m="Workouts" data-b="Workout template" aria-label="Open Workout template with days, sets, reps and rest full size"><img src="/assets/shots/nutrihq/workout-template.webp" width="1920" height="1248" alt="Workout template with days, sets, reps and rest" loading="lazy" decoding="async"><span class="badge">Workout template</span><span class="shot-x" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span></button></div></div><figcaption><span class="t">Training lives next to nutrition, built the same way as diet plans, so coaches learn one pattern.</span><span class="m">Workouts</span></figcaption></figure>
+</div>
+<div style="height:48px"></div>
+</section>
+<div class="col-f"><footer class="foot"><a href="/contact" aria-label="Contact Vasu"><div class="marq" aria-hidden="true"><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span></div></a>
+<div class="fl"><span>Crafted by <b>Vasu</b> using <b>Claude Code</b>, <span style="white-space:nowrap">pixel by pixel</span></span><span>Thanks for visiting · Happy <b data-day>Friday</b>!</span></div></footer></div>
+<aside class="col-r story">
+<h3 class="lbl">Challenge</h3><p>Nutrition professionals often run their work across spreadsheets, PDFs, chat apps and a calendar. Tools built for them tend to cover either diet or training, not both, and few show what a plan costs the client. I started with a personal diet and cost planner and had to turn it into a product a professional could run a practice on.</p>
+<h3 class="lbl">Solution</h3><p>I built NutriHQ from scratch around the professional and their clients. Coaches build diet plans from their own food library, with nutrition and prices, and assign workouts from an exercise library in the same pattern. Check-ins, messages, session booking, notes and progress charts sit on each client’s profile, and clients get their own app area with today’s plan, progress and check-ins.</p>
+<h3 class="lbl">Outcome</h3><p>Live at <a class="ilink" href="https://nutrihq.app" target="_blank" rel="noopener">nutrihq.app</a>, with the app, a client app area and a website with free calculators and guides, shipped solo in about two months. 9 professionals signed up in the first 6 weeks (25 Oct – 7 Dec 2026), with no launch and no marketing.</p>
+<h3 class="lbl">My role</h3><p>I owned the product end to end: research, product decisions, UX and visual design, the design system, front-end build, the client app, the website and its content. I designed in code, using AI (Claude Code) as my build partner, and shipped every change myself.</p>
+<div class="grow"></div>
+<nav class="pn" aria-label="More case studies"><span></span><a class="tl-b end" href="/"><span class="tl">Next<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><small>Ventura Securities</small></a></nav>
+</aside>
+</main>
+<dialog class="lb" aria-label="Shot viewer">
+<div class="lb-top"><span class="lb-n" aria-live="polite"></span><div class="lb-r"><span class="lb-hint"><kbd>Esc</kbd> to close</span><button class="btn ib lb-close" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>
+<div class="lb-stage"><button class="btn ib lb-nav" type="button" data-d="-1" aria-label="Previous shot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<figure class="lb-fig"><div class="ph lb-img"><span></span></div><figcaption><span><span class="shot-t"></span><span class="badge shot-b" hidden></span></span><span class="shot-m"></span></figcaption></figure>
+<button class="btn ib lb-nav" type="button" data-d="1" aria-label="Next shot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+<div class="lb-foot lb-hint"><span class="lb-k"><kbd>&larr;</kbd><kbd>&rarr;</kbd> to browse</span><span class="lb-sw">Swipe to browse</span></div>
+</dialog>
+<script src="/assets/vendor/lenis.min.js"></script>
+<script src="/assets/app.js?v=a0b99a10"></script>
+</body></html>

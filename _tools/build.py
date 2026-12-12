@@ -109,8 +109,8 @@ addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">
 <link rel="stylesheet" href="{TRANS}">
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 </head>
 '''
 
@@ -123,7 +123,7 @@ def nav(cur):
     links = '<span class="sep" aria-hidden="true">/</span>'.join(f'<a href="{h}"{" aria-current=page" if n == cur else ""}>{n}</a>' for n, h in items)
     sheet = ''.join(f'<a href="{h}">{n}</a>' for n, h in items)
     return f'''<header class="nav">
-<a class="logo" href="{URL['home']}"><img class="mark" src="/assets/vasu-face.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
+<a class="logo" href="{URL['home']}"><img class="mark" src="/assets/vasu-head.png" width="19" height="24" alt="">Vasu Gondaliya.</a>
 <nav class="links" aria-label="Main">{links}</nav>
 <div class="nav-r"><span id="clock"></span><div class="tools">
 <button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun">{svg(I['sun'])}</span><span class="ico-moon">{svg(I['moon'])}</span></button>
@@ -162,7 +162,7 @@ def contact(extra=''):
     return f'''<div class="contact"><div><a class="em" href="mailto:{EMAIL}"><span>{EMAIL}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I['arrow-up-right']}</svg></a></div>{extra}</div>'''
 
 PROJECTS = [
- dict(key='nutrihq', t='NutriHQ', d='A free diet-planning web app for dietitians and coaches, designed and built end to end with AI agents.', y='2026', ph='Screenshot: NutriHQ meal plan builder', href='https://nutrihq.app',
+ dict(key='nutrihq', t='NutriHQ', d='A free diet-planning web app for dietitians and coaches, designed and built end to end with AI agents.', y='2026', ph='Screenshot: NutriHQ meal plan builder', href='/projects/nutrihq',
       chips=['<span class="badge g">Live · nutrihq.app</span>', '<span class="badge">Designer &amp; developer</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href=None,
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
@@ -235,6 +235,15 @@ SHOTS = [('d3', '4/3', '', 'Travel Portal Concept', 'Web', '2021', 'travel-porta
 EXPAND = '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>'
 CHEV_L, CHEV_R = '<path d="m15 18-6-6 6-6"/>', '<path d="m9 18 6-6-6-6"/>'
 
+# Full-size image viewer, shared by the Work page and case studies (assets/app.js drives it).
+LB = f'''<dialog class="lb" aria-label="Shot viewer">
+<div class="lb-top"><span class="lb-n" aria-live="polite"></span><div class="lb-r"><span class="lb-hint"><kbd>Esc</kbd> to close</span><button class="btn ib lb-close" type="button" aria-label="Close">{svg(I['x'], 16)}</button></div></div>
+<div class="lb-stage"><button class="btn ib lb-nav" type="button" data-d="-1" aria-label="Previous shot">{svg(CHEV_L, 18)}</button>
+<figure class="lb-fig"><div class="ph lb-img"><span></span></div><figcaption><span><span class="shot-t"></span><span class="badge shot-b" hidden></span></span><span class="shot-m"></span></figcaption></figure>
+<button class="btn ib lb-nav" type="button" data-d="1" aria-label="Next shot">{svg(CHEV_R, 18)}</button></div>
+<div class="lb-foot lb-hint"><span class="lb-k"><kbd>&larr;</kbd><kbd>&rarr;</kbd> to browse</span><span class="lb-sw">Swipe to browse</span></div>
+</dialog>'''
+
 SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first appearance in SHOTS
 def shot(i, k, ar, ph, t, m, y='Year', img=None, badge=None):   # y: year ('Year' = placeholder); img: file in assets/shots/; badge: e.g. 'Client project'
     w, h = (int(x) for x in ar.split('/'))
@@ -269,13 +278,7 @@ work = head('Work · Vasu Gondaliya', 'A running collection of design work by Va
 {contact(COPYRIGHT)}
 </aside>
 </main>
-<dialog class="lb" aria-label="Shot viewer">
-<div class="lb-top"><span class="lb-n" aria-live="polite"></span><div class="lb-r"><span class="lb-hint"><kbd>Esc</kbd> to close</span><button class="btn ib lb-close" type="button" aria-label="Close">{svg(I['x'], 16)}</button></div></div>
-<div class="lb-stage"><button class="btn ib lb-nav" type="button" data-d="-1" aria-label="Previous shot">{svg(CHEV_L, 18)}</button>
-<figure class="lb-fig"><div class="ph lb-img"><span></span></div><figcaption><span><span class="shot-t"></span><span class="badge shot-b" hidden></span></span><span class="shot-m"></span></figcaption></figure>
-<button class="btn ib lb-nav" type="button" data-d="1" aria-label="Next shot">{svg(CHEV_R, 18)}</button></div>
-<div class="lb-foot lb-hint"><span class="lb-k"><kbd>&larr;</kbd><kbd>&rarr;</kbd> to browse</span><span class="lb-sw">Swipe to browse</span></div>
-</dialog>
+{LB}
 """ + TAIL
 
 # ---------------- INFO ----------------
@@ -359,6 +362,31 @@ def tlink(label, href=URL['home'], icon=None, after=False, cls='', attrs='', sub
 # Case studies, in the same order as the Home list. Previous / Next follow PROJECTS order and point at a
 # project's case study when it has one, otherwise at Home. Add a case study by adding an entry here.
 CASES = {
+ 'nutrihq': dict(
+    file='projects/nutrihq.html', url='/projects/nutrihq',
+    title='NutriHQ case study · Vasu Gondaliya',
+    desc='Case study: NutriHQ, the web app dietitians, nutritionists and coaches use to run their client work in one place. Designed and built solo by Vasu Gondaliya, 2026.',
+    h1='NutriHQ',
+    thumb='/assets/shots/nutrihq/dashboard-thumb.webp',
+    short='The web app dietitians, nutritionists and coaches use to run their client work in one place.',
+    meta=[('Year', 'year', '2026'), ('Client', 'client', 'NutriHQ (my own product)'),
+          ('Role', 'role', 'Designer &amp; developer'), ('Service', 'service', 'Product Design, Design System, Web App, Website')],
+    lead='One app where nutrition and fitness professionals build diet plans and workouts, check in with clients and run their practice, with a free app for their clients.',
+    # figures: rows of (file in assets/shots/nutrihq, alt text, badge); caption; label
+    figs=[([[('dashboard', "NutriHQ dashboard with check-ins to review, clients who need attention and today's sessions", '')]],
+           'The coach’s day at a glance: who checked in, who needs a nudge and who is booked.', 'Dashboard'),
+          ([[('plan-builder', 'Diet plan builder with macro totals and a meal table', '')]],
+           'Plans are built from the coach’s own food library, so calories, macros and cost add up as they type.', 'Plan builder'),
+          ([[('client-overview', 'Client profile overview', 'Overview')],
+            [('client-progress', 'Client progress charts', 'Progress'), ('client-check-ins', 'Client check-ins', 'Check-in')]],
+           'Everything about one client on one page, from intake to the latest weigh-in.', 'Client profile'),
+          ([[('exercises', 'Exercise library', 'Exercises'), ('workout-template', 'Workout template with days, sets, reps and rest', 'Workout template')]],
+           'Training lives next to nutrition, built the same way as diet plans, so coaches learn one pattern.', 'Workouts')],
+    story=[('Challenge', 'ch', 'Nutrition professionals often run their work across spreadsheets, PDFs, chat apps and a calendar. Tools built for them tend to cover either diet or training, not both, and few show what a plan costs the client. I started with a personal diet and cost planner and had to turn it into a product a professional could run a practice on.'),
+           ('Solution', 'so', 'I built NutriHQ from scratch around the professional and their clients. Coaches build diet plans from their own food library, with nutrition and prices, and assign workouts from an exercise library in the same pattern. Check-ins, messages, session booking, notes and progress charts sit on each client’s profile, and clients get their own app area with today’s plan, progress and check-ins.'),
+           ('Outcome', 'ou', 'Live at <a class="ilink" href="https://nutrihq.app" target="_blank" rel="noopener">nutrihq.app</a>, with the app, a client app area and a website with free calculators and guides, shipped solo in about two months. 9 professionals signed up in the first 6 weeks (25 Oct – 7 Dec 2026), with no launch and no marketing.'),
+           ('My role', 'ro', 'I owned the product end to end: research, product decisions, UX and visual design, the design system, front-end build, the client app, the website and its content. I designed in code, using AI (Claude Code) as my build partner, and shipped every change myself.')],
+ ),
  'angel': dict(
     file='projects/angel-one.html', url='/projects/angel-one',
     old='case-angel-one.html',   # earlier address: build writes a redirect stub there
@@ -394,10 +422,23 @@ def prev_next(key):
     r = tlink('Next', case_link(nxt), 'right', after=True, cls='end', sub=nxt['t']) if nxt else ''
     return f'<nav class="pn" aria-label="More case studies">{l}{r}</nav>'
 
+def cs_figs(key, figs):   # case study screenshots: each opens full size in the shared viewer
+    def one(f, alt, badge, cap, lab):
+        src = f'/assets/shots/{key}/{f}.webp'
+        b = f'<span class="badge">{badge}</span>' if badge else ''
+        return (f'<button class="cs-open" type="button" data-full="{src}" data-t="{cap}" data-m="{lab}" data-b="{badge}" aria-label="Open {alt} full size">'
+                f'<img src="{src}" width="1920" height="1248" alt="{alt}" loading="lazy" decoding="async">{b}'
+                f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>')
+    out = []
+    for rows, cap, lab in figs:
+        rr = ''.join(f'<div class="cs-row{" two" if len(r) > 1 else ""}">' + ''.join(one(*im, cap, lab) for im in r) + '</div>' for r in rows)
+        out.append(f'<figure class="cs-fig"><div class="cs-rows">{rr}</div><figcaption><span class="t">{cap}</span><span class="m">{lab}</span></figcaption></figure>')
+    return '<div class="cs-figs">\n' + '\n'.join(out) + '\n</div>'
+
 def case_page(key):
     c = CASES[key]
     meta = '\n'.join(f'<div><span class="mut">{k}</span><span>{v}</span></div>' for k, e, v in c['meta'])
-    shots = '\n'.join(f'<div class="ph {sz}"><span>{t}</span></div>' for sz, im, t in c['shots'])
+    shots = cs_figs(key, c['figs']) if c.get('figs') else '<div class="stack">\n' + '\n'.join(f'<div class="ph {sz}"><span>{t}</span></div>' for sz, im, t in c['shots']) + '\n</div>'
     story = ''.join(f'<h3 class="lbl">{h}</h3><p>{v}</p>\n' for h, e, v in c['story'])
     return head(c['title'], c['desc'], c['url']) + '<body class="case">\n' + nav('') + f'''
 <main class="layout">
@@ -405,7 +446,7 @@ def case_page(key):
 {tlink('Back', URL['home'], 'left', cls='back', attrs=' data-back')}
 <h1 class="h-xl">{c['h1']}</h1>
 <div class="grow"></div>
-<div class="ph thumb"><span>Thumb</span></div>
+{f'<div class="ph thumb has-img" style="background-image:url({c["thumb"]})" role="img" aria-label="{c["h1"]} screenshot"><span>Thumb</span></div>' if c.get('thumb') else '<div class="ph thumb"><span>Thumb</span></div>'}
 <p class="short">{c['short']}</p>
 <div class="grow"></div>
 <div class="meta-list">
@@ -414,9 +455,7 @@ def case_page(key):
 </aside>
 <section class="col-c">
 <p class="h-lead" style="padding:var(--lead-top) var(--cx) 0">{c['lead']}</p>
-<div class="stack">
 {shots}
-</div>
 <div style="height:48px"></div>
 </section>
 <div class="col-f">{foot()}</div>
@@ -425,6 +464,7 @@ def case_page(key):
 {prev_next(key)}
 </aside>
 </main>
+{LB if c.get('figs') else ''}
 ''' + TAIL
 
 

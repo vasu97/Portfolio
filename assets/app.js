@@ -117,7 +117,7 @@
 /* Work page: shot gallery viewer (native <dialog>: focus trap + Esc built in) */
 (() => {
   const lb = document.querySelector('dialog.lb');
-  if (!lb) return;
+  if (!lb || !document.querySelector('.shot-open')) return;   // case studies drive the same viewer below
   const all = [...document.querySelectorAll('.shot')];
   let shots = all;   // the viewer browses only the shots the filter shows
   const img = lb.querySelector('.lb-img'), n = lb.querySelector('.lb-n');
@@ -168,6 +168,44 @@
   }));
   lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
   lb.querySelectorAll('.lb-nav').forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.d)));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+  });
+  let x0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+  lb.addEventListener('close', () => { if (opener) opener.focus(); });
+})();
+
+/* Case studies: click a screenshot to open it full size in the shared viewer; arrows, keys and swipe browse the page's shots */
+(() => {
+  const lb = document.querySelector('dialog.lb');
+  const opens = [...document.querySelectorAll('.cs-open')];
+  if (!lb || !opens.length) return;
+  const img = lb.querySelector('.lb-img'), n = lb.querySelector('.lb-n');
+  const t = lb.querySelector('.shot-t'), m = lb.querySelector('.shot-m'), b = lb.querySelector('.shot-b');
+  let cur = 0, opener = null;
+  const show = i => {
+    cur = (i + opens.length) % opens.length;
+    const o = opens[cur], im = o.querySelector('img');
+    img.classList.add('has-img');
+    img.style.backgroundImage = `url("${o.dataset.full}")`;
+    img.style.setProperty('--ar', `${im.getAttribute('width')}/${im.getAttribute('height')}`);
+    img.setAttribute('role', 'img');
+    img.setAttribute('aria-label', im.alt);
+    t.textContent = o.dataset.t || im.alt;
+    if (b) { b.textContent = o.dataset.b || ''; b.hidden = !o.dataset.b; }
+    m.textContent = o.dataset.m || '';
+    n.innerHTML = `<b>${cur + 1}</b> / ${opens.length}`;
+  };
+  opens.forEach((o, i) => o.addEventListener('click', () => { opener = o; show(i); lb.showModal(); }));
+  lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+  lb.querySelectorAll('.lb-nav').forEach(x => x.addEventListener('click', () => show(cur + +x.dataset.d)));
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
   lb.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
