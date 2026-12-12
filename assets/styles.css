@@ -118,9 +118,16 @@ a.card:hover .ph{border-color:var(--bdx)}
 .cap .go{display:inline-flex;vertical-align:-2px;color:var(--fgx);margin-left:2px}
 a.card:hover .go{color:var(--pr)}
 .proof{display:flex;flex-wrap:wrap;gap:6px;padding:8px 1px 0}
+/* Card for work under NDA: cover always blurred, "Under NDA" pill on top */
+.ph.nda{background:none;--pill:rgba(19,20,19,.78)}
+[data-theme=light] .ph.nda{--pill:rgba(255,253,249,.88)}
+.ph.nda .im{visibility:visible;position:absolute;inset:-24px;background-color:var(--s100);background-image:radial-gradient(var(--bds) 1px,transparent 1px);background-size:16px 16px;filter:blur(14px) saturate(.9)}
+.ph.nda.has-img .im{background-size:cover;background-position:center;background-repeat:no-repeat}
+.ph.nda .nda-pill{visibility:visible;position:relative;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:99px;background:var(--pill);border:1px solid var(--bds);color:var(--fg);font:500 13px/1 var(--fb);letter-spacing:0;text-transform:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ph.nda .nda-pill svg{color:var(--fgl)}
 /* Card that opens the client's live site: cover blurs, primary "View live" button fades in */
 .ph.ext{background:none}
-.ph.ext .im{position:absolute;inset:-12px;background-color:var(--s100);background-image:radial-gradient(var(--bds) 1px,transparent 1px);background-size:16px 16px;transition:filter .35s ease}
+.ph.ext .im{visibility:visible;position:absolute;inset:-12px;background-color:var(--s100);background-image:radial-gradient(var(--bds) 1px,transparent 1px);background-size:16px 16px;transition:filter .35s ease}
 .ph.ext.has-img .im{background-size:cover;background-position:center;background-repeat:no-repeat}
 .ph.ext>span:not(.live){position:relative;transition:filter .35s ease}
 .ph.ext>.live{visibility:visible;font:500 13px/1 var(--fb);letter-spacing:0;text-transform:none;position:absolute;left:50%;top:50%;translate:-50% -40%;opacity:0;pointer-events:none;box-shadow:0 6px 20px -6px rgba(0,0,0,.45);transition:opacity .25s ease,translate .3s cubic-bezier(.22,1,.36,1)}

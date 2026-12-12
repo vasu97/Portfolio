@@ -173,11 +173,11 @@ PROJECTS = [
       chips=['<span class="badge g">Live · nutrihq.app</span>', '<span class="badge">Designer &amp; developer</span>']),
  dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to track their clients and their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', img='/assets/shots/angel/home-card.webp', alt='NXT 2.0 dashboard on desktop next to the same app on a phone', href='/projects/angel-one',
       chips=['<span class="badge g">Live</span>', '<span class="badge">10,000+ partner brokers</span>']),
- dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href='https://venturasecurities.com',
+ dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', img='/assets/shots/ventura/home-card.webp', alt='Ventura stock page for Reliance on a phone next to the same page in the web app', href='https://venturasecurities.com',
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
  dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', href=None,
       chips=['<span class="badge g">Live</span>', '<span class="badge">Webflow build</span>']),
- dict(key='ajmera', t="Ajmera's AI-powered platform", d='Assets, service and spaces on web and mobile. Sole designer, then built it in code with AI agents.', y='2023–26', ph='Blurred or redrawn screens only (NDA)', href=None,
+ dict(key='ajmera', nda=True, t="Ajmera's AI-powered platform", d='Assets, service and spaces on web and mobile. Sole designer, then built it in code with AI agents.', y='2023–26', ph='Blurred or redrawn screens only (NDA)', href=None,
       chips=[f'<span class="badge">{svg(I["lock"], 11)}NDA</span>', '<span class="badge">Sole designer</span>', '<span class="badge">Coming soon</span>']),
 ]
 
@@ -188,6 +188,12 @@ def card(p, pfx):
     # A real cover image when the project has one, otherwise the labelled placeholder
     media = (f'<div class="ph ratio-43 has-img" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></div>'
              if p.get('img') else f'<div class="ph ratio-43"><span>{p["ph"]}</span></div>')
+    # Work under NDA: the cover stays blurred with an "Under NDA" pill on it (Ajmera)
+    if p.get('nda'):
+        cover = (f'<i class="im" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></i>'
+                 if p.get('img') else '<i class="im" aria-hidden="true"></i>')
+        media = (f'<div class="ph ratio-43 nda{" has-img" if p.get("img") else ""}">{cover}'
+                 f'<span class="nda-pill">{svg(I["lock"], 13)}Under NDA</span></div>')
     # A card that links to the client's own live site: on hover the cover blurs and a primary "View live" button shows
     if p['href'] and p['href'].startswith('http'):
         cover = (f'<i class="im" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></i>'
