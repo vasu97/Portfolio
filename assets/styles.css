@@ -68,7 +68,7 @@ svg{flex:none}
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:27.6fr 43.8fr 28.6fr;align-items:center;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px/1 var(--fb)}
 .logo{display:flex;align-items:center;gap:8px;padding-left:20px;font:700 14px/1 var(--fh);letter-spacing:-0.2px}
-.mark{width:auto;height:24px;flex:none;display:block}
+.mark{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;display:block;box-shadow:0 0 0 1px var(--bd)}
 .links{padding-left:17px;color:var(--fgx)}
 .links a:hover{color:var(--fg)}
 .links a[aria-current=page]{color:var(--fg)}

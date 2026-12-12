@@ -116,8 +116,9 @@ addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">
 <link rel="stylesheet" href="{TRANS}">
-<link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 </head>
 '''
 
@@ -130,7 +131,7 @@ def nav(cur):
     links = '<span class="sep" aria-hidden="true">/</span>'.join(f'<a href="{h}"{" aria-current=page" if n == cur else ""}>{n}</a>' for n, h in items)
     sheet = ''.join(f'<a href="{h}">{n}</a>' for n, h in items)
     return f'''<header class="nav">
-<a class="logo" href="{URL['home']}"><img class="mark" src="/assets/vasu-head.png" width="19" height="24" alt="">Vasu Gondaliya.</a>
+<a class="logo" href="{URL['home']}"><img class="mark" src="/assets/vasu-face.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
 <nav class="links" aria-label="Main">{links}</nav>
 <div class="nav-r"><span id="clock"></span><div class="tools">
 <button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun">{svg(I['sun'])}</span><span class="ico-moon">{svg(I['moon'])}</span></button>
@@ -171,8 +172,8 @@ def contact(extra=''):
 PROJECTS = [
  dict(key='nutrihq', t='NutriHQ', d='A free diet-planning web app for dietitians and coaches, designed and built end to end with AI agents.', y='2026', ph='Screenshot: NutriHQ meal plan builder', img='/assets/shots/nutrihq/home-card.webp', alt='NutriHQ client app on a phone in front of the coach dashboard', href='/projects/nutrihq',
       chips=['<span class="badge g">Live · nutrihq.app</span>', '<span class="badge">Designer &amp; developer</span>']),
- dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to track their clients and their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', img='/assets/shots/angel/home-card.webp', alt='NXT 2.0 dashboard on desktop next to the same app on a phone', href='/projects/angel-one',
-      chips=['<span class="badge g">Live</span>', '<span class="badge">10,000+ partner brokers</span>']),
+ dict(key='angel', t='Angel One NXT 2.0', d="The web app used by Angel One's network of 21,000+ partner brokers to track their clients and their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', img='/assets/shots/angel/home-card.webp', alt='NXT 2.0 dashboard on desktop next to the same app on a phone', href='/projects/angel-one',
+      chips=['<span class="badge g">Live</span>', '<span class="badge">21,000+ partner brokers</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', img='/assets/shots/ventura/home-card.webp', alt='Ventura stock page for Reliance on a phone next to the same page in the web app', href='https://venturasecurities.com',
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
  dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', href=None,
@@ -355,7 +356,7 @@ info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, wi
 <div class="prose">
 <p class="h-lead" style="color:var(--fg)">I'm Vasu, a product designer in Ahmedabad. I studied computer engineering, began my career designing mobile apps and brand identities, and grew into product design.</p>
 <p class="h-lead" style="color:var(--fg)">Since then I've kept landing in new domains, from trading apps to enterprise platforms, and learning each one fast. Off screen, I've stood on stage at a natural bodybuilding show, and won on my debut.</p>
-<p>Over 7 years I have designed the web app 10,000+ Angel One partner brokers use every day, the whole Ventura Securities product for 100,000+ active customers, and Ajmera's in-house AI-powered platform as its sole designer.</p>
+<p>Over 7 years I have designed the web app used by Angel One's network of 21,000+ partner brokers, the whole Ventura Securities product for 100,000+ active customers, and Ajmera's in-house AI-powered platform as its sole designer.</p>
 <div class="ph" style="aspect-ratio:615/346;margin-top:40px"><span>Optional: 60-second video walkthrough, or a photo of you at work</span></div>
 <div class="block"><h2 class="h-sec">What I do</h2>{svc}</div>
 <div class="block"><h2 class="h-sec" style="margin-bottom:14px">Software Stack</h2><div class="tools-grid">{tools}</div></div>
@@ -443,7 +444,7 @@ CASES = {
            'The same app on a phone: market and business overviews, and everything about one client on one screen, so an AP can check the numbers between client visits.', 'Mobile view')],
     story=[('Challenge', 'ch', 'Authorised Persons, formerly called sub-brokers, run their Angel One business on NXT: leads, client onboarding, reports and revenue. In NXT 1.0 that business was shown as tables. Reports were slow to load, could not be customised and had to be waited on, so many APs exported data to spreadsheets to answer everyday questions: which leads are stuck, which clients stopped trading, what they earned this month.'),
            ('Solution', 'so', 'NXT 2.0 was redesigned around those questions. Every dashboard card now switches between a chart and a table. Client reports let the AP choose columns, filter, sort and download in the background. Business Opportunities, Client Status and Business Metrics show where revenue comes from, and IPOs, mutual funds and research reports to share with clients sit in the same app, on desktop and mobile.'),
-           ('Outcome', 'ou', 'Angel One reported the launch to investors in January 2023 as a next-gen partner tool, with a revamped reporting module and dashboard, and a relaunched client search and one-client view. By June 2023 the platform served over 21,000 Authorised Persons, the largest such network in India.'),
+           ('Outcome', 'ou', 'Angel One reported the launch to investors in January 2023 as a next-gen partner tool, with a revamped reporting module and dashboard, and a relaunched client search and one-client view. By June 2023 Angel One&#39;s partner network had grown past 21,000 Authorised Persons, the largest in India.'),
            ('My role', 'ro', 'I built NXT 2.0’s component library and design system at Thence, and used it to design most of the web app myself: the dashboard, client reports and downloads, and the mobile views.')],
  ),
 }
