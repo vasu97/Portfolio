@@ -256,6 +256,14 @@ a.card:hover .go{color:var(--pr)}
 .send{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .send .note{font-size:12.5px;color:var(--fgx)}
 .btn.md{height:38px;padding:0 16px;font-size:14px}
+/* 404 page: centred in the centre column, the rest of the layout is the shared one */
+.nf{min-height:calc(100svh - var(--nav) - 72px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 16px}
+.nf-code{font:500 160px/1 var(--fm);letter-spacing:-.02em;color:var(--s300);-webkit-text-stroke:1px var(--bdx)}
+.nf .lbl{margin-top:24px}
+.nf .h-xl{margin-top:16px}
+.nf p{margin:20px 0 0;max-width:420px;font-size:16px;line-height:1.5;color:var(--fgl)}
+.nf-go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
+@media (max-width:767px){.nf{min-height:0;padding:64px 0 48px}.nf-code{font-size:112px}}
 .btn[disabled]{opacity:.6;cursor:progress}
 .sent{margin:32px var(--cx) 0;padding:24px;border:1px solid var(--prb);border-radius:8px;background:var(--prbg);display:grid;gap:10px;justify-items:start}
 .sent:focus{outline:none}
@@ -372,6 +380,10 @@ a.card:hover .go{color:var(--pr)}
 .photo.lens:focus-visible::after{content:"";position:absolute;inset:0;border:2px solid var(--pr);border-radius:8px;pointer-events:none}
 .photo.lens>.lens-hint{visibility:visible;position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:rgba(18,18,18,.72);border:1px solid rgba(255,255,255,.14);color:#e8ece9;transition:opacity .4s ease,scale .4s ease;pointer-events:none}
 .photo.lens.was-seen>.lens-hint{opacity:0;scale:.8}
+/* True magnifier: the loupe is the pointer over the photo; pinned, the normal pointer comes back */
+@media (hover:hover) and (pointer:fine){.photo.lens{cursor:none}.photo.lens.pinned{cursor:pointer}}
+.lens-glass{position:absolute;pointer-events:none;z-index:2}
+.layout{overflow-x:clip}   /* the glass handle may reach past the window edge; clip, not hidden, so the sticky columns still stick */
 
 /* title under the photo swaps with the click reveal */
 .role{display:inline-grid;justify-items:end}

@@ -1,8 +1,14 @@
-"""Builds the portfolio pages. Edit content here, then run: python build.py"""
+"""Builds the portfolio pages. Edit content here, then run: python _tools/build.py
+Lives in _tools/ so GitHub Pages (Jekyll) never publishes it; writes the pages to the repo root."""
 import os, hashlib
-OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-VER = hashlib.sha1(b''.join(open(os.path.join(OUT_DIR, 'assets', f), 'rb').read() for f in ('styles.css', 'app.js'))).hexdigest()[:8]
-OUT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repo root, whatever the cwd
+VER = hashlib.sha1(b''.join(open(os.path.join(OUT, 'assets', f), 'rb').read() for f in ('styles.css', 'app.js'))).hexdigest()[:8]
+# Page transitions (separate file). Cache-busted the same way once it exists; plain link until then.
+_T = os.path.join(OUT, 'assets', 'transitions.css')
+TRANS = '/assets/transitions.css' + (f'?v={hashlib.sha1(open(_T, "rb").read()).hexdigest()[:8]}' if os.path.exists(_T) else '')
+SITE = 'https://vasu97.site'
+# Clean, root-absolute URLs for every page (GitHub Pages serves /about from about.html; serve.py does the same).
+URL = dict(home='/', about='/about', work='/work', contact='/contact')
 
 def svg(p, s=14):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
@@ -42,41 +48,82 @@ I = {
  'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  'reset': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 }
-EMAIL = 'gondaliya.vasu97@gmail.com'
+# The contact email lives in your Windows user environment variable VG_EMAIL, not in this file,
+# so Claude can run the build without handling the address. Set it once (PowerShell):
+#   setx VG_EMAIL "you@example.com"
+def _email():
+    v = os.environ.get('VG_EMAIL')
+    if not v and os.name == 'nt':   # setx writes it for new windows; read it directly so an already-open shell works too
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as k:
+                v = winreg.QueryValueEx(k, 'VG_EMAIL')[0]
+        except OSError:
+            v = None
+    if not v:
+        raise SystemExit('Set your contact email once first:  setx VG_EMAIL "you@example.com"  (then run the build again)')
+    return v
+EMAIL = _email()
 LINKEDIN = 'https://linkedin.com/in/vasu97'
 GITHUB = 'https://github.com/vasu97'
-# Paste a form service address here (for example https://formspree.io/f/xxxxxxx) to deliver messages to your inbox.
-# Left empty, the form opens the visitor's mail app with the message filled in.
-FORM_ENDPOINT = ''
-RESUME = 'assets/Vasu-Gondaliya-Resume.pdf'
+# Contact form delivery: Web3Forms (web3forms.com) emails every message to the address the key was made for.
+# The access key is public by design (it only lets people send you messages), so it can live in the site.
+# Left empty, the form falls back to opening the visitor's mail app with the message filled in.
+WEB3FORMS_KEY = 'eb40252a-b483-4c8a-99f1-cb79a5887897'
+FORM_ENDPOINT = 'https://api.web3forms.com/submit' if WEB3FORMS_KEY else ''
+RESUME = '/assets/Vasu-Gondaliya-Resume.pdf'
 
-def head(title, desc):
+# Share preview (cover option 1 on the canvas): the same image for every page.
+OG_IMAGE = '/assets/og-cover.png'
+def head(title, desc, path, index=True):   # index=False: a page search engines should skip (the 404)
     return f'''<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<style>@view-transition{{navigation:auto}}@media (prefers-reduced-motion:reduce){{@view-transition{{navigation:none}}}}</style>
+<script>/* Landing intro: any load that is not a page change on this site (first visit, reload, typed or shared link)
+   plays the page-change column cascade (transitions.css, html.intro). Decided in pagereveal, just before the
+   first frame, so it never runs out before a slow page appears; page changes have a view transition and skip it. */
+(function(){{var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function end(){{d.classList.remove('intro')}}
+function go(){{d.classList.add('intro');setTimeout(end,1500)}}
+if('onpagereveal' in window)addEventListener('pagereveal',function(e){{if(!e.viewTransition)go()}});else go();
+addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()}})}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vasu Gondaliya">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+{f'<meta property="og:url" content="{SITE}{path}">' if index else ''}
+<meta property="og:image" content="{SITE}{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. vasu97.site">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{{var t=localStorage.getItem('vg-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="assets/styles.css?v={VER}">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+{f'<link rel="canonical" href="{SITE}{path}">' if index else '<meta name="robots" content="noindex">'}
+<link rel="stylesheet" href="/assets/vendor/lenis.css">
+<link rel="stylesheet" href="/assets/styles.css?v={VER}">
+<link rel="stylesheet" href="{TRANS}">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 '''
 
 # Let's Talk goes to the Contact page; one component for the nav and the mobile menu.
 def lets_talk(size):
-    return f'<a class="btn {size}" href="contact.html">{svg(I["msg"])}Let\'s Talk</a>'
+    return f'<a class="btn {size}" href="{URL["contact"]}">{svg(I["msg"])}Let\'s Talk</a>'
 
 def nav(cur):
-    items = [('Home', 'index.html'), ('Info', 'info.html'), ('Work', 'work.html'), ('Contact', 'contact.html')]
+    items = [('Home', URL['home']), ('About', URL['about']), ('Work', URL['work']), ('Contact', URL['contact'])]
     links = '<span class="sep" aria-hidden="true">/</span>'.join(f'<a href="{h}"{" aria-current=page" if n == cur else ""}>{n}</a>' for n, h in items)
     sheet = ''.join(f'<a href="{h}">{n}</a>' for n, h in items)
     return f'''<header class="nav">
-<a class="logo" href="index.html"><img class="mark" src="assets/vasu-face.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
+<a class="logo" href="{URL['home']}"><img class="mark" src="/assets/vasu-face.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
 <nav class="links" aria-label="Main">{links}</nav>
 <div class="nav-r"><span id="clock"></span><div class="tools">
 <button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun">{svg(I['sun'])}</span><span class="ico-moon">{svg(I['moon'])}</span></button>
@@ -90,7 +137,7 @@ def nav(cur):
 
 def foot(marquee=True):
     unit = "<span>Say Hello<i></i></span>"
-    return f'''<footer class="foot{"" if marquee else " no-marq"}">{f'<a href="contact.html" aria-label="Contact Vasu"><div class="marq" aria-hidden="true">{unit * 8}</div></a>' if marquee else ""}
+    return f'''<footer class="foot{"" if marquee else " no-marq"}">{f'<a href="{URL["contact"]}" aria-label="Contact Vasu"><div class="marq" aria-hidden="true">{unit * 8}</div></a>' if marquee else ""}
 <div class="fl"><span>Crafted by <b>Vasu</b> using <b>Claude Code</b>, <span style="white-space:nowrap">pixel by pixel</span></span><span>Thanks for visiting · Happy <b data-day>Friday</b>!</span></div></footer>'''
 
 
@@ -100,7 +147,7 @@ LOGOS = [('Angel One','angelone.svg',24,''),('Ventura Securities','ventura-mono.
 def logos():
     def row(hidden):
         alt = (lambda n: '') if hidden else (lambda n: n)
-        return ''.join(f'<li><img class="lg{" keep" if k else ""}" src="assets/logos/{f}" alt="{alt(n)}" style="--h:{h}px" decoding="async"></li>' for n,f,h,k in LOGOS)
+        return ''.join(f'<li><img class="lg{" keep" if k else ""}" src="/assets/logos/{f}" alt="{alt(n)}" style="--h:{h}px" decoding="async"></li>' for n,f,h,k in LOGOS)
     return (f'<section class="logos" aria-label="Companies I have worked with"><div class="mq">'
             f'<ul class="mq-t" role="list">{row(False)}</ul><ul class="mq-t" aria-hidden="true">{row(True)}</ul></div></section>')
 
@@ -119,7 +166,7 @@ PROJECTS = [
       chips=['<span class="badge g">Live · nutrihq.app</span>', '<span class="badge">Designer &amp; developer</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href=None,
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
- dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to onboard clients and track their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', href='case-angel-one.html',
+ dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to onboard clients and track their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', href='/projects/angel-one',
       chips=['<span class="badge g">Live</span>', '<span class="badge">10,000+ partner brokers</span>']),
  dict(key='avataar', t='Avataar Capture', d='A mobile app that turns a real object into a 3D model with a phone.', y='2022–23', ph='Screenshot: capture flow on three phones', href=None,
       chips=['<span class="badge">Complete mobile app</span>', '<span class="badge">Avataar: 3.5x conversion in AR</span>']),
@@ -139,17 +186,17 @@ def card(p, pfx):
 <div class="proof">{''.join(p['chips'])}</div>
 </{tag}>'''
 
-TAIL = f'''<script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/app.js?v={VER}"></script>
+TAIL = f'''<script src="/assets/vendor/lenis.min.js"></script>
+<script src="/assets/app.js?v={VER}"></script>
 </body></html>'''
 # Home and Info share one photo component: soft-lens reveal, click swaps the title under it.
-PHOTO = '''<div class="ph photo has-img lens" data-src="assets/vasu-photo.jpg" data-reveal="assets/vasu-stage.jpg?v=face" style="background-image:url(assets/vasu-photo.jpg)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''
+PHOTO = '''<div class="ph photo has-img lens" data-src="/assets/vasu-photo.jpg" data-reveal="/assets/vasu-stage.jpg?v=face" style="background-image:url(/assets/vasu-photo.jpg)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''
 IDENT = '''<div class="ident"><span class="role"><span class="role-a">Product Designer</span><span class="role-b" aria-hidden="true">Natural Bodybuilder</span></span><br>Based in Ahmedabad, India<br><span class="mut">2026</span></div>'''
 COPYRIGHT = '<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.83 14.83a4 4 0 1 1 0-5.66"/></svg><span class="sr-only">Copyright </span>2026</span>'
 STATUS = '<span class="status"><span class="dot"></span><span>Open to work</span></span>'
 
 # ---------------- HOME ----------------
-home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years in fintech and enterprise products.') + '<body>\n' + nav('Home') + f'''
+home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years in fintech and enterprise products. Selected work: Angel One NXT 2.0, Ventura Securities, Avataar Capture and NutriHQ.', URL['home']) + '<body>\n' + nav('Home') + f'''
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Hello!<br>I'm Vasu.</h1>
@@ -201,7 +248,7 @@ SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first a
 def shot(i, k, ar, ph, t, m, y='Year', img=None):   # y: year ('Year' = placeholder); img: file in assets/shots/
     w, h = (int(x) for x in ar.split('/'))
     wide = ' wide' if w > h else ''
-    box = (f'<div class="ph shot-ph has-img" style="aspect-ratio:{ar};background-image:url(assets/shots/{img})"><span>{t}</span></div>' if img
+    box = (f'<div class="ph shot-ph has-img" style="aspect-ratio:{ar};background-image:url(/assets/shots/{img})"><span>{t}</span></div>' if img
            else f'<div class="ph shot-ph" style="aspect-ratio:{ar}"><span>{ph}</span></div>')      # landscape shots take the full row, square and portrait ones pair up
     return (f'<figure class="shot{wide}" data-type="{m}"><button class="shot-open" type="button" data-i="{i}" aria-label="Open {t} full size">'
             f'{box}'
@@ -212,7 +259,7 @@ def shot_filters():
     li = ''.join(f'<li><button type="button" data-f="{f}" aria-pressed="{"true" if f == "all" else "false"}"><span class="f-n">{n:02d}</span><span>{lab}</span><span class="f-k">{k:02d}</span></button></li>'
                  for n, (f, lab, k) in enumerate(rows, 1))
     return f'<div class="f-head"><span class="lbl">Filter</span><span class="lbl">Count</span></div><ul class="filters" aria-label="Filter shots">{li}</ul>'
-work = head('Work · Vasu Gondaliya', 'Design shots: UI, brand and visual work.') + '<body class="shots-pg">\n' + nav('Work') + f"""
+work = head('Work · Vasu Gondaliya', 'A running collection of design work by Vasu Gondaliya: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on Home.', URL['work']) + '<body class="shots-pg">\n' + nav('Work') + f"""
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Shots.</h1>
@@ -226,7 +273,7 @@ work = head('Work · Vasu Gondaliya', 'Design shots: UI, brand and visual work.'
 </section>
 <div class="col-f">{foot()}</div>
 <aside class="col-r">
-<p class="shots-intro">A running collection of design work without the case study: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on <a href="index.html">Home</a>.</p>
+<p class="shots-intro">A running collection of design work without the case study: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on <a href="{URL['home']}">Home</a>.</p>
 <div class="grow"></div>
 {contact(COPYRIGHT)}
 </aside>
@@ -263,7 +310,7 @@ def aw_row(y, t, o, ps, link):
     head = f'<span class="yr">{y}</span><div><b>{t}</b><span class="mut">{o}</span>'
     if not ps:
         return f'<div class="aw">{head}</div></div>'
-    th = ''.join(f'<button type="button" class="aw-th" data-full="assets/awards/{k}.jpg" data-cap="{c}" style="aspect-ratio:{r};background-image:url(assets/awards/{k}-thumb.jpg)" aria-label="View poster: {c}"></button>' for k, c, r in ps)
+    th = ''.join(f'<button type="button" class="aw-th" data-full="/assets/awards/{k}.jpg" data-cap="{c}" style="aspect-ratio:{r};background-image:url(/assets/awards/{k}-thumb.jpg)" aria-label="View poster: {c}"></button>' for k, c, r in ps)
     lk = (f'<a class="aw-lk" href="{link}" target="_blank" rel="noopener">LinkedIn post{svg(I["arrow-up-right"], 12)}<span class="sr-only"> (opens in a new tab)</span></a>' if link else '')
     n = len(ps)
     # The thumbnails open ABOVE the title: the empty space above the list absorbs the growth, so the
@@ -277,7 +324,7 @@ svc = ''.join(f'<div class="svc"><h3>{i+1}. {t}</h3><p>{d}</p></div>' for i, (t,
 tools = ''.join(f'<div class="tool"><div><b>{t}</b><small>{d}</small></div><span class="tile">{"".join(brand(i) for i in ics)}</span></div>' for t, d, ics in TOOLS)
 exp = ''.join(f'<div class="exp"><div><h3>{t}</h3><div class="meta">{c}<br><span>{d}</span></div></div><p>{x}</p></div>' for i, (t, c, d, x) in enumerate(EXP))
 aw = ''.join(aw_row(*r) for r in AW)
-info = head('Info · Vasu Gondaliya', 'About Vasu Gondaliya, product designer.') + '<body>\n' + nav('Info') + f'''
+info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, with 7 years in fintech and enterprise products. Experience, skills, tools and awards, and how he designs in code with AI.', URL['about']) + '<body>\n' + nav('About') + f'''
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">About Me.</h1>
@@ -311,7 +358,7 @@ info = head('Info · Vasu Gondaliya', 'About Vasu Gondaliya, product designer.')
 
 # ---------------- CASE STUDIES ----------------
 # Text link: the one quiet link style (after supabase.com's "Back" link). Used for Back, Previous and Next.
-def tlink(label, href='index.html', icon=None, after=False, cls='', attrs='', sub=''):
+def tlink(label, href=URL['home'], icon=None, after=False, cls='', attrs='', sub=''):
     ic = svg(I[icon], 16).replace('stroke-width="1.5"', 'stroke-width="2"') if icon else ''
     body = f'{label}{ic}' if after else f'{ic}{label}'
     if sub:  # label row plus a muted line under it (Previous / Next)
@@ -322,9 +369,10 @@ def tlink(label, href='index.html', icon=None, after=False, cls='', attrs='', su
 # project's case study when it has one, otherwise at Home. Add a case study by adding an entry here.
 CASES = {
  'angel': dict(
-    file='case-angel-one.html',
-    title='Angel One NXT 2.0 · Vasu Gondaliya',
-    desc='Case study: the web app Angel One partner brokers use to run their business.',
+    file='projects/angel-one.html', url='/projects/angel-one',
+    old='case-angel-one.html',   # earlier address: build writes a redirect stub there
+    title='Angel One NXT 2.0 case study · Vasu Gondaliya',
+    desc='Case study: Angel One NXT 2.0, the web app 10,000+ partner brokers use to onboard clients, manage portfolios and track their business. Designed at Thence, 2022–23.',
     h1='Angel One<br>NXT 2.0',
     short="The web app Angel One's partner brokers use to run their business.",
     meta=[('Year', 'year', '2022–23'), ('Client', 'client', 'Angel One (via Thence)'),
@@ -344,7 +392,7 @@ CASES = {
 
 def case_link(p):
     c = CASES.get(p['key'])
-    return c['file'] if c else 'index.html'
+    return c['url'] if c else URL['home']
 
 def prev_next(key):
     order = [p for p in PROJECTS if not (p['href'] or '').startswith('http')]  # live sites open outside, not case studies
@@ -360,10 +408,10 @@ def case_page(key):
     meta = '\n'.join(f'<div><span class="mut">{k}</span><span>{v}</span></div>' for k, e, v in c['meta'])
     shots = '\n'.join(f'<div class="ph {sz}"><span>{t}</span></div>' for sz, im, t in c['shots'])
     story = ''.join(f'<h3 class="lbl">{h}</h3><p>{v}</p>\n' for h, e, v in c['story'])
-    return head(c['title'], c['desc']) + '<body class="case">\n' + nav('') + f'''
+    return head(c['title'], c['desc'], c['url']) + '<body class="case">\n' + nav('') + f'''
 <main class="layout">
 <aside class="col-l case-l">
-{tlink('Back', 'index.html', 'left', cls='back', attrs=' data-back')}
+{tlink('Back', URL['home'], 'left', cls='back', attrs=' data-back')}
 <h1 class="h-xl">{c['h1']}</h1>
 <div class="grow"></div>
 <div class="ph thumb"><span>Thumb</span></div>
@@ -400,7 +448,7 @@ def field(name, label, kind='input', req=True, ph='', typ='text', auto=''):
     hint = '' if req else ' <i>Optional</i>'
     return f'<div class="fld"><label for="f-{name}">{label}{hint}</label>{tag}<p class="err" id="e-{name}" aria-live="polite"></p></div>'
 
-contact_pg = head('Contact · Vasu Gondaliya', 'Get in touch with Vasu Gondaliya, product designer.') + '<body class="contact-pg">\n' + nav('Contact') + f'''
+contact_pg = head('Contact · Vasu Gondaliya', 'Hiring for a product design role, or want to talk about a project? Send Vasu Gondaliya a note by email, LinkedIn or the form, and he will get back to you.', URL['contact']) + '<body class="contact-pg">\n' + nav('Contact') + f'''
 <main class="layout">
 <aside class="col-l" aria-hidden="true"></aside>
 <section class="col-c">
@@ -415,7 +463,8 @@ contact_pg = head('Contact · Vasu Gondaliya', 'Get in touch with Vasu Gondaliya
 {field('email', 'Email', ph='you@company.com', typ='email', auto='email')}
 {field('phone', 'Phone', req=False, ph='+91 00000 00000', typ='tel', auto='tel')}
 {field('message', 'Message', kind='ta', ph='Tell me about the role or project…')}
-<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+{f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}"><input type="hidden" name="from_name" value="vasu97.site contact form">' if WEB3FORMS_KEY else ''}
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err form-err" aria-live="polite"></p>
 <div class="send"><span class="note">Goes straight to my inbox.</span><button class="btn p md" type="submit">{svg(I['send'])}<span>Send message</span></button></div>
 </form>
@@ -432,7 +481,55 @@ contact_pg = head('Contact · Vasu Gondaliya', 'Get in touch with Vasu Gondaliya
 </main>
 ''' + TAIL
 
-pages = [('index.html', home), ('work.html', work), ('info.html', info), ('contact.html', contact_pg)] + [(c['file'], case_page(k)) for k, c in CASES.items()]
-for fn, html in pages:
-    open(os.path.join(OUT, fn), 'w', encoding='utf-8').write(html)
+# ---------------- 404 (GitHub Pages serves /404.html for any missing address; option B v2 on the canvas) ----------------
+not_found = head('Page not found · Vasu Gondaliya', 'This page does not exist on vasu97.site.', '/404', index=False) + '<body class="nf-pg">\n' + nav('') + f'''
+<main class="layout">
+<aside class="col-l" aria-hidden="true"></aside>
+<section class="col-c">
+<div class="nf">
+<span class="nf-code" aria-hidden="true">404</span>
+<span class="lbl">Page not found</span>
+<h1 class="h-xl">Lost?</h1>
+<p>This page doesn't exist. It may have moved, or the link has a typo. Here's the way back.</p>
+<div class="nf-go">
+<a class="btn p md" href="{URL['home']}">{svg(I['arrow-left'])}Back to Home</a>
+<a class="btn md" href="{URL['work']}">Work</a>
+<a class="btn md" href="{URL['about']}">About</a>
+<a class="btn md" href="{URL['contact']}">Contact</a>
+</div>
+</div>
+</section>
+<div class="col-f">{foot(marquee=False)}</div>
+<aside class="col-r"><div class="grow"></div>{contact(COPYRIGHT)}</aside>
+</main>
+''' + TAIL
+
+# Old address of a moved page: a tiny page that sends visitors (and search engines) to the new URL.
+def redirect_stub(url):
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moved</title>
+<meta http-equiv="refresh" content="0; url={url}">
+<link rel="canonical" href="{SITE}{url}">
+<meta name="robots" content="noindex">
+<script>location.replace('{url}' + location.search + location.hash)</script>
+</head><body><p>This page has moved to <a href="{url}">{SITE}{url}</a>.</p></body></html>
+'''
+
+pages = [('index.html', URL['home'], home), ('work.html', URL['work'], work), ('about.html', URL['about'], info), ('contact.html', URL['contact'], contact_pg)] + [(c['file'], c['url'], case_page(k)) for k, c in CASES.items()]
+def write(fn, text):
+    path = os.path.join(OUT, fn)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w', encoding='utf-8').write(text)
+for fn, url, html in pages:
+    write(fn, html)
+for c in CASES.values():
+    if c.get('old'):
+        write(c['old'], redirect_stub(c['url']))
+write('info.html', redirect_stub(URL['about']))   # Info was renamed About: the old address forwards
+write('404.html', not_found)   # not in `pages`: it stays out of the sitemap
+# Search engines: every canonical URL, and where to find the list.
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + ''.join(f'<url><loc>{SITE}{url}</loc></url>\n' for fn, url, html in pages) + '</urlset>\n')
+write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 print(f'built {len(pages)} pages')

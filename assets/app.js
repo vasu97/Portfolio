@@ -26,6 +26,10 @@
     menuBtn.setAttribute('aria-expanded', open);
   });
   document.querySelectorAll('.sheet a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+  document.addEventListener('keydown', e => {   // Esc closes the menu and returns focus to its button
+    if (e.key !== 'Escape' || !document.body.classList.contains('menu-open')) return;
+    document.body.classList.remove('menu-open'); menuBtn && (menuBtn.setAttribute('aria-expanded', 'false'), menuBtn.focus());
+  });
 
   /* ---------- copy buttons ---------- */
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
@@ -73,7 +77,8 @@
       const bad = [...form.querySelectorAll('.inp')].filter(el => !check(el));
       if (bad.length) { bad[0].focus(); return; }
       const data = new FormData(form);
-      if (data.get('_gotcha')) return;
+      if (data.get('botcheck')) return;   // honeypot: only bots tick it
+      data.delete('botcheck');
       const name = data.get('name').trim(), email = data.get('email').trim();
       const safe = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const endpoint = form.dataset.endpoint;
@@ -86,8 +91,10 @@
       }
       btn.disabled = true; btn.querySelector('span').textContent = 'Sending…';
       try {
+        data.set('subject', `Portfolio enquiry from ${name}`);
         const r = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!r.ok) throw new Error(r.status);
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok || res.success === false) throw new Error(res.message || r.status);
         done(`Thanks, ${name.split(' ')[0]}! Your message is on its way.`, `I’ll reply to <b>${safe(email)}</b>.`);
         form.reset();
       } catch {
@@ -173,9 +180,11 @@
   lb.addEventListener('close', () => { if (opener) opener.focus(); });
 })();
 
-/* Home photo: soft-lens reveal. A soft-edged window follows the cursor on a spring and shows the
-   second photo (data-reveal) through it. Click / tap / Enter pins the full reveal.
-   Frame-rate independent; draws only while moving; instant swap under reduced motion. */
+/* Home photo: true magnifier (canvas option E). Over the photo the cursor is hidden and a loupe follows it
+   on a spring; inside the glass the second photo (data-reveal) is shown 1.35x larger, centred on the glass,
+   with a darker rim. Ring and handle sit on an overlay canvas beside the photo, so the handle can reach past
+   the card. Click / tap / Enter pins the full, unmagnified reveal and brings the normal pointer back.
+   Frame-rate independent; draws only while moving; instant under reduced motion. */
 (() => {
   const root = document.querySelector('.photo.lens');
   if (!root) return;
@@ -186,7 +195,16 @@
   const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));   // at least 2x so the revealed photo stays sharp
   const editing = () => document.body.classList.contains('editing');
   const PAD = 4;   // CSS px the canvas extends past the card on each side; clip-path trims it, so its soft scaled edge is never visible
+  const CSSPAD = 5;   // the canvas's CSS inset (styles.css: inset -5px)
+  const Z = 1.35;     // magnification inside the glass
   let W = 1, H = 1, D = 1, raf = 0, last = 0;
+  // Glass layer: a sibling of the photo (the photo's clip-path would cut the handle off at the card edge)
+  const host = root.parentElement;
+  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  const gl = document.createElement('canvas'); gl.className = 'lens-glass'; gl.setAttribute('aria-hidden', 'true');
+  root.after(gl);
+  const gc = gl.getContext('2d');
+  let M = 0, cw = 1, ch = 1;   // M: CSS px the glass layer reaches past the card; cw/ch: card size in CSS px
   // The main photo stays as the element's own CSS background, at full quality; the canvas only paints the second photo on top.
   const B = new Image(); B.onload = () => kick(); B.src = root.dataset.reveal;
   const p = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0 };
@@ -198,13 +216,47 @@
     W = Math.max(1, Math.round((root.offsetWidth + 2 * PAD) * dpr)); H = Math.max(1, Math.round((root.offsetHeight + 2 * PAD) * dpr)); D = Math.hypot(W, H);
     [cv, mask, tmp].forEach(c => { c.width = W; c.height = H; });
     [ctx, tc].forEach(c => { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; });
+    cw = root.offsetWidth; ch = root.offsetHeight; M = Math.ceil(cw * .42);
+    gl.width = Math.round((cw + 2 * M) * dpr); gl.height = Math.round((ch + 2 * M) * dpr);
+    Object.assign(gl.style, { left: (root.offsetLeft - M) + 'px', top: (root.offsetTop - M) + 'px', width: (cw + 2 * M) + 'px', height: (ch + 2 * M) + 'px' });
   }
-  function cover(c, img, z) {
+  function cover(c, img, z, cx, cy) {   // cover-fit; z > 1 scales it about (cx, cy)
     if (!img.naturalWidth) return;
     // Bleed 3 device px past every edge: a scaled image's outermost pixels are half-transparent, which let the main photo show as a hairline.
     const bw = W + 6, bh = H + 6;
-    const r = Math.max(bw / img.naturalWidth, bh / img.naturalHeight) * (z || 1), w = img.naturalWidth * r, h = img.naturalHeight * r;
+    const r = Math.max(bw / img.naturalWidth, bh / img.naturalHeight), w = img.naturalWidth * r, h = img.naturalHeight * r;
+    c.save();
+    if (z && z !== 1) { c.translate(cx, cy); c.scale(z, z); c.translate(-cx, -cy); }
     c.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    c.restore();
+  }
+  // lens-canvas device px -> glass-canvas device px (the lens canvas is drawn at card+2*PAD, shown at card+2*CSSPAD)
+  const gx = v => ((v / dpr) * (cw + 2 * CSSPAD) / (cw + 2 * PAD) - CSSPAD + M) * dpr;
+  const gy = v => ((v / dpr) * (ch + 2 * CSSPAD) / (ch + 2 * PAD) - CSSPAD + M) * dpr;
+  function glass(x, y, R, a) {   // rim, glint and handle, in glass-canvas device px
+    const u = cw / 169 * dpr, rim = 1.8 * u;
+    gc.save(); gc.globalAlpha = a;
+    // handle first, so the rim sits on top of its collar
+    const ang = Math.PI / 4;
+    gc.translate(x, y); gc.rotate(ang);
+    const r0 = R + rim * .5, cl = .16 * R, g0 = r0 + cl, g1 = g0 + .58 * R, cwid = .15 * R, hw = .13 * R;
+    gc.fillStyle = 'rgba(0,0,0,.45)';
+    gc.beginPath(); gc.roundRect(r0 - u * .5, -cwid / 2 - u, cl + u, cwid + 2 * u, u); gc.fill();
+    gc.beginPath(); gc.roundRect(g0 - u * .5, -hw / 2 - u, g1 - g0 + 2 * u, hw + 2 * u, hw / 2 + u); gc.fill();
+    gc.fillStyle = '#c9cdca'; gc.beginPath(); gc.roundRect(r0, -cwid / 2, cl, cwid, u * .6); gc.fill();          // collar
+    gc.fillStyle = '#edefee'; gc.beginPath(); gc.roundRect(g0, -hw / 2, g1 - g0, hw, hw / 2); gc.fill();          // grip
+    gc.fillStyle = 'rgba(0,0,0,.12)'; gc.beginPath(); gc.roundRect(g0, 0, g1 - g0, hw / 2, [0, 0, hw / 2, hw / 2]); gc.fill();
+    gc.rotate(-ang); gc.translate(-x, -y);
+    // rim: dark hairline outside, light band, so it reads on light and dark parts of the photo
+    gc.lineWidth = rim + 1.2 * u; gc.strokeStyle = 'rgba(0,0,0,.42)'; gc.beginPath(); gc.arc(x, y, R, 0, 7); gc.stroke();
+    gc.lineWidth = rim; gc.strokeStyle = 'rgba(237,239,238,.95)'; gc.beginPath(); gc.arc(x, y, R, 0, 7); gc.stroke();
+    // glint on the glass, upper left, kept to the photo so it never floats over the page
+    gc.beginPath(); gc.roundRect(M * dpr, M * dpr, cw * dpr, ch * dpr, 8 * dpr); gc.clip();
+    gc.lineCap = 'round'; gc.lineWidth = 1.6 * u; gc.strokeStyle = 'rgba(255,255,255,.38)';
+    gc.beginPath(); gc.arc(x, y, R * .8, Math.PI * 1.08, Math.PI * 1.36); gc.stroke();
+    gc.lineWidth = 1.2 * u; gc.strokeStyle = 'rgba(255,255,255,.22)';
+    gc.beginPath(); gc.arc(x, y, R * .8, Math.PI * 1.43, Math.PI * 1.5); gc.stroke();
+    gc.restore();
   }
   function soft(c, x, y, r, edge) {
     if (r <= .5) return;
@@ -227,17 +279,22 @@
       p.x += p.vx * dt; p.y += p.vy * dt;
     }
     const moving = Math.abs(show - showTo) > .001 || Math.abs(full - fullTo) > .001 || Math.hypot(p.vx, p.vy) > 2 || Math.hypot(p.tx - p.x, p.ty - p.y) > .5;
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(0, 0, W, H); gc.clearRect(0, 0, gl.width, gl.height);
+    const a = show * (1 - full);   // the glass fades out as the full reveal comes in
     if (full === 1) { cover(ctx, B, 1); }
     else if (show > 0 || full > 0) {
       if (full > 0) { ctx.globalAlpha = full; cover(ctx, B, 1); ctx.globalAlpha = 1; }   // uniform fade over the whole card: no edge at any point
-      mc.clearRect(0, 0, W, H);
-      const st = 1 + Math.min(Math.hypot(p.vx, p.vy) / dpr / 1600, .22);
-      mc.save(); mc.translate(p.x, p.y); mc.rotate(Math.atan2(p.vy, p.vx)); mc.scale(st, 1 / st);
-      soft(mc, 0, 0, R * root.offsetWidth * dpr * ease(show) * (1 - full), .32); mc.restore();
-      tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, W, H); cover(tc, B, 1.03);
-      tc.globalCompositeOperation = 'destination-in'; tc.drawImage(mask, 0, 0); tc.globalCompositeOperation = 'source-over';
-      ctx.drawImage(tmp, 0, 0);
+      if (a > .002) {
+        const r = R * root.offsetWidth * dpr * (reduce ? 1 : .86 + .14 * ease(show));   // settles from 86% to full size as it appears
+        mc.clearRect(0, 0, W, H); mc.globalAlpha = a; soft(mc, p.x, p.y, r, .05); mc.globalAlpha = 1;
+        tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, W, H); cover(tc, B, Z, p.x, p.y);
+        tc.globalCompositeOperation = 'destination-in'; tc.drawImage(mask, 0, 0); tc.globalCompositeOperation = 'source-over';
+        ctx.drawImage(tmp, 0, 0);
+        const v = ctx.createRadialGradient(p.x, p.y, r * .55, p.x, p.y, r);   // edge darkening toward the rim
+        v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(.82, `rgba(0,0,0,${.16 * a})`); v.addColorStop(1, `rgba(0,0,0,${.34 * a})`);
+        ctx.fillStyle = v; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+        glass(gx(p.x), gy(p.y), r * (cw + 2 * CSSPAD) / (cw + 2 * PAD), a);
+      }
     }
     if (moving) kick();
   }
@@ -250,7 +307,7 @@
     if (a && b) { a.setAttribute('aria-hidden', String(v)); b.setAttribute('aria-hidden', String(!v)); }
   }
   function setPinned(v, x, y) {
-    pinned = v; root.setAttribute('aria-pressed', String(v)); root.classList.add('was-seen');
+    pinned = v; root.setAttribute('aria-pressed', String(v)); root.classList.add('was-seen'); root.classList.toggle('pinned', v);
     role(v);
     fx0 = x ?? W / 2; fy0 = y ?? H / 2; fullTo = v ? 1 : 0; kick();
   }

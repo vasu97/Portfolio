@@ -1,0 +1,93 @@
+/* Page transition: "column cascade" (cross-document View Transitions, CSS only).
+   Old columns fade out together with a slight upward drift; new columns
+   rise in left -> centre -> right. The nav never animates. Browsers without
+   cross-document view transitions (e.g. Firefox) simply navigate normally. */
+
+/* The opt-in itself is also inlined at the top of every page's <head> (build.py head()):
+   Chrome reads it as the new page starts, and if this file is still being rechecked
+   with the server at that moment the transition is silently skipped. */
+@view-transition { navigation: auto; }
+
+/* Named parts (one of each per page) */
+.nav   { view-transition-name: vt-nav; }
+.col-l { view-transition-name: vt-col-l; }
+.col-c { view-transition-name: vt-col-c; }
+.col-r { view-transition-name: vt-col-r; }
+.col-f { view-transition-name: vt-col-f; }
+
+/* No root crossfade: the page background swaps instantly underneath */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+::view-transition-old(root) { display: none; }
+
+/* No geometry morph between pages of different heights: groups snap to the
+   new page's box, so nothing stretches or squashes */
+::view-transition-group(*) { animation: none; }
+::view-transition-image-pair(*) { isolation: auto; }
+::view-transition-old(*),
+::view-transition-new(*) { mix-blend-mode: normal; }
+
+/* Nav: completely static, show only the new snapshot, always on top
+   (columns scrolled under the bar must not paint over it) */
+::view-transition-group(vt-nav) { z-index: 10; }
+::view-transition-old(vt-nav) { display: none; }
+::view-transition-new(vt-nav) { animation: none; }
+
+@keyframes vt-col-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-col-in-o { from { opacity: 0; } }
+@keyframes vt-col-in-t { from { transform: translateY(22px); } }
+
+::view-transition-old(vt-col-l),
+::view-transition-old(vt-col-c),
+::view-transition-old(vt-col-r),
+::view-transition-old(vt-col-f),
+::view-transition-old(vt-page) {
+  animation: vt-col-out 150ms cubic-bezier(.4, 0, 1, 1) both;
+}
+
+::view-transition-new(vt-col-l),
+::view-transition-new(vt-col-c),
+::view-transition-new(vt-col-r),
+::view-transition-new(vt-col-f),
+::view-transition-new(vt-page) {
+  animation:
+    vt-col-in-o 360ms cubic-bezier(.22, 1, .36, 1) 110ms both,
+    vt-col-in-t 440ms cubic-bezier(.22, 1, .36, 1) 110ms both;
+}
+/* stagger: centre +70ms, right +140ms */
+::view-transition-new(vt-col-c),
+::view-transition-new(vt-col-f) { animation-delay: 180ms; }
+::view-transition-new(vt-col-r) { animation-delay: 250ms; }
+
+/* Landing: the same entrance whenever a page loads without a page change on this site
+   (first visit, reload, typed or shared link). build.py's head script adds html.intro in
+   pagereveal; page changes have a view transition and use the rules above instead. */
+html.intro .col-l, html.intro .col-c, html.intro .col-r, html.intro .col-f {
+  animation:
+    vt-col-in-o 360ms cubic-bezier(.22, 1, .36, 1) 110ms both,
+    vt-col-in-t 440ms cubic-bezier(.22, 1, .36, 1) 110ms both;
+}
+html.intro .col-c, html.intro .col-f { animation-delay: 180ms; }
+html.intro .col-r { animation-delay: 250ms; }
+@media (max-width: 767px) {
+  html.intro .col-l, html.intro .col-c, html.intro .col-r, html.intro .col-f { animation: none; }
+  html.intro main.layout {
+    animation:
+      vt-col-in-o 360ms cubic-bezier(.22, 1, .36, 1) 110ms both,
+      vt-col-in-t 440ms cubic-bezier(.22, 1, .36, 1) 110ms both;
+  }
+}
+
+/* Mobile: columns stack, so the whole main area does one fade-and-rise */
+@media (max-width: 767px) {
+  .col-l, .col-c, .col-r, .col-f { view-transition-name: none; }
+  main.layout { view-transition-name: vt-page; }
+}
+
+/* Reduced motion: plain navigation */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

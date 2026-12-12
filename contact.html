@@ -2,28 +2,50 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>/* Landing intro: any load that is not a page change on this site (first visit, reload, typed or shared link)
+   plays the page-change column cascade (transitions.css, html.intro). Decided in pagereveal, just before the
+   first frame, so it never runs out before a slow page appears; page changes have a view transition and skip it. */
+(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function end(){d.classList.remove('intro')}
+function go(){d.classList.add('intro');setTimeout(end,1500)}
+if('onpagereveal' in window)addEventListener('pagereveal',function(e){if(!e.viewTransition)go()});else go();
+addEventListener('animationend',function(e){if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()})})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact · Vasu Gondaliya</title>
-<meta name="description" content="Get in touch with Vasu Gondaliya, product designer.">
+<meta name="description" content="Hiring for a product design role, or want to talk about a project? Send Vasu Gondaliya a note by email, LinkedIn or the form, and he will get back to you.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vasu Gondaliya">
+<meta property="og:title" content="Contact · Vasu Gondaliya">
+<meta property="og:description" content="Hiring for a product design role, or want to talk about a project? Send Vasu Gondaliya a note by email, LinkedIn or the form, and he will get back to you.">
+<meta property="og:url" content="https://vasu97.site/contact">
+<meta property="og:image" content="https://vasu97.site/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. vasu97.site">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('vg-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/vendor/lenis.css">
-<link rel="stylesheet" href="assets/styles.css?v=69dd2a8b">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="canonical" href="https://vasu97.site/contact">
+<link rel="stylesheet" href="/assets/vendor/lenis.css">
+<link rel="stylesheet" href="/assets/styles.css?v=b18f1473">
+<link rel="stylesheet" href="/assets/transitions.css?v=7093b568">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 <body class="contact-pg">
 <header class="nav">
-<a class="logo" href="index.html"><img class="mark" src="assets/vasu-face.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
-<nav class="links" aria-label="Main"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><a href="info.html">Info</a><span class="sep" aria-hidden="true">/</span><a href="work.html">Work</a><span class="sep" aria-hidden="true">/</span><a href="contact.html" aria-current=page>Contact</a></nav>
+<a class="logo" href="/"><img class="mark" src="/assets/vasu-face.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
+<nav class="links" aria-label="Main"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/about">About</a><span class="sep" aria-hidden="true">/</span><a href="/work">Work</a><span class="sep" aria-hidden="true">/</span><a href="/contact" aria-current=page>Contact</a></nav>
 <div class="nav-r"><span id="clock"></span><div class="tools">
 <button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="ico-moon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
-<a class="btn lt" href="contact.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a>
-<a class="btn p lt" href="assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a>
+<a class="btn lt" href="/contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a>
+<a class="btn p lt" href="/assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a>
 <button class="btn ib menu-btn" aria-label="Menu" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
 </div></div>
 </header>
-<div class="sheet"><a href="index.html">Home</a><a href="info.html">Info</a><a href="work.html">Work</a><a href="contact.html">Contact</a><div class="sheet-cta"><a class="btn sm" href="contact.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a><a class="btn p sm" href="assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a></div></div>
+<div class="sheet"><a href="/">Home</a><a href="/about">About</a><a href="/work">Work</a><a href="/contact">Contact</a><div class="sheet-cta"><a class="btn sm" href="/contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a><a class="btn p sm" href="/assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a></div></div>
 
 <main class="layout">
 <aside class="col-l" aria-hidden="true"></aside>
@@ -34,12 +56,13 @@
 <div class="row"><span class="lbl">Email</span><a href="mailto:gondaliya.vasu97@gmail.com">gondaliya.vasu97@gmail.com</a><button class="btn" type="button" data-copy="gondaliya.vasu97@gmail.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span></button></div>
 <div class="row"><span class="lbl">LinkedIn</span><a href="https://linkedin.com/in/vasu97" target="_blank" rel="noopener">linkedin.com/in/vasu97</a><a class="btn" href="https://linkedin.com/in/vasu97" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>Open</span></a></div>
 </div>
-<form class="form" data-form data-endpoint="" data-to="gondaliya.vasu97@gmail.com" novalidate>
+<form class="form" data-form data-endpoint="https://api.web3forms.com/submit" data-to="gondaliya.vasu97@gmail.com" novalidate>
 <div class="fld"><label for="f-name">Name</label><input class="inp" id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required><p class="err" id="e-name" aria-live="polite"></p></div>
 <div class="fld"><label for="f-email">Email</label><input class="inp" id="f-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required><p class="err" id="e-email" aria-live="polite"></p></div>
 <div class="fld"><label for="f-phone">Phone <i>Optional</i></label><input class="inp" id="f-phone" name="phone" type="tel" placeholder="+91 00000 00000" autocomplete="tel"><p class="err" id="e-phone" aria-live="polite"></p></div>
 <div class="fld"><label for="f-message">Message</label><textarea class="inp ta" id="f-message" name="message" rows="6" placeholder="Tell me about the role or project…" required></textarea><p class="err" id="e-message" aria-live="polite"></p></div>
-<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="access_key" value="eb40252a-b483-4c8a-99f1-cb79a5887897"><input type="hidden" name="from_name" value="vasu97.site contact form">
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err form-err" aria-live="polite"></p>
 <div class="send"><span class="note">Goes straight to my inbox.</span><button class="btn p md" type="submit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg><span>Send message</span></button></div>
 </form>
@@ -55,6 +78,6 @@
 <div class="fl"><span>Crafted by <b>Vasu</b> using <b>Claude Code</b>, <span style="white-space:nowrap">pixel by pixel</span></span><span>Thanks for visiting · Happy <b data-day>Friday</b>!</span></div></footer></div>
 <aside class="col-r" aria-hidden="true"></aside>
 </main>
-<script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/app.js?v=69dd2a8b"></script>
+<script src="/assets/vendor/lenis.min.js"></script>
+<script src="/assets/app.js?v=b18f1473"></script>
 </body></html>
