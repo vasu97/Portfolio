@@ -171,10 +171,10 @@ def contact(extra=''):
 PROJECTS = [
  dict(key='nutrihq', t='NutriHQ', d='A free diet-planning web app for dietitians and coaches, designed and built end to end with AI agents.', y='2026', ph='Screenshot: NutriHQ meal plan builder', img='/assets/shots/nutrihq/home-card.webp', alt='NutriHQ client app on a phone in front of the coach dashboard', href='/projects/nutrihq',
       chips=['<span class="badge g">Live · nutrihq.app</span>', '<span class="badge">Designer &amp; developer</span>']),
- dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href=None,
-      chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
  dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to track their clients and their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', img='/assets/shots/angel/home-card.webp', alt='NXT 2.0 dashboard on desktop next to the same app on a phone', href='/projects/angel-one',
       chips=['<span class="badge g">Live</span>', '<span class="badge">10,000+ partner brokers</span>']),
+ dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href='https://venturasecurities.com',
+      chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
  dict(key='avataar', t='Avataar Capture', d='A mobile app that turns a real object into a 3D model with a phone.', y='2022–23', ph='Screenshot: capture flow on three phones', href=None,
       chips=['<span class="badge">Complete mobile app</span>', '<span class="badge">Avataar: 3.5x conversion in AR</span>']),
  dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', href=None,
@@ -190,6 +190,12 @@ def card(p, pfx):
     # A real cover image when the project has one, otherwise the labelled placeholder
     media = (f'<div class="ph ratio-43 has-img" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></div>'
              if p.get('img') else f'<div class="ph ratio-43"><span>{p["ph"]}</span></div>')
+    # A card that links to the client's own live site: on hover the cover blurs and a primary "View live" button shows
+    if p['href'] and p['href'].startswith('http'):
+        cover = (f'<i class="im" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></i>'
+                 if p.get('img') else f'<i class="im" aria-hidden="true"></i><span>{p["ph"]}</span>')
+        media = (f'<div class="ph ratio-43 ext{" has-img" if p.get("img") else ""}">{cover}'
+                 f'<span class="btn p sm live">View live{svg(I["ur"], 14)}<span class="sr-only">, opens {p["t"]}&#39;s website in a new tab</span></span></div>')
     return f'''<{tag} class="card"{href}>
 {media}
 <div class="cap"><div><b>{p['t']}</b>{go} <span class="d">• <span>{p['d']}</span></span></div><div class="y">{p['y']}</div></div>
@@ -241,6 +247,7 @@ SHOTS = [('d3', '4/3', '', 'Travel Portal Concept', 'Web', '2021', 'travel-porta
          ('d1', '4/3', '', 'Employee Management System Landing Page', 'Web', '2021', 'employee-management-landing.webp', 'Concept'),
          ('a1', '4/3', '', 'Assistant UI Kit', 'Mobile', '2019', 'assistant-ui-kit.webp', 'Client project'),   # made at Itechnotion for a client's assistant app
          ('a2', '4/3', '', 'Gospel JA fm', 'Mobile', '2020', 'gospel-ja-fm.webp', 'Client project'),
+         ('a3', '4/3', '', 'Blackk & One Sports Foundation App', 'Mobile', '2021', 'blackk-one-sports-app.webp', 'Client project'),
          ('o1', '4/5', '', 'Oneclick 3D Logo', 'Branding', '2021', 'oneclick-3d-logo.webp')]   # 2D logo turned 3D for Oneclick's website redesign   # 8th field: optional badge shown after the name
 EXPAND = '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>'
 CHEV_L, CHEV_R = '<path d="m15 18-6-6 6-6"/>', '<path d="m9 18 6-6-6-6"/>'

@@ -118,6 +118,17 @@ a.card:hover .ph{border-color:var(--bdx)}
 .cap .go{display:inline-flex;vertical-align:-2px;color:var(--fgx);margin-left:2px}
 a.card:hover .go{color:var(--pr)}
 .proof{display:flex;flex-wrap:wrap;gap:6px;padding:8px 1px 0}
+/* Card that opens the client's live site: cover blurs, primary "View live" button fades in */
+.ph.ext{background:none}
+.ph.ext .im{position:absolute;inset:-12px;background-color:var(--s100);background-image:radial-gradient(var(--bds) 1px,transparent 1px);background-size:16px 16px;transition:filter .35s ease}
+.ph.ext.has-img .im{background-size:cover;background-position:center;background-repeat:no-repeat}
+.ph.ext>span:not(.live){position:relative;transition:filter .35s ease}
+.ph.ext>.live{visibility:visible;font:500 13px/1 var(--fb);letter-spacing:0;text-transform:none;position:absolute;left:50%;top:50%;translate:-50% -40%;opacity:0;pointer-events:none;box-shadow:0 6px 20px -6px rgba(0,0,0,.45);transition:opacity .25s ease,translate .3s cubic-bezier(.22,1,.36,1)}
+a.card:hover .ph.ext>.live,a.card:focus-visible .ph.ext>.live{opacity:1;translate:-50% -50%}
+a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter:blur(8px) brightness(.8)}
+[data-theme=light] a.card:hover .ph.ext>:not(.live),[data-theme=light] a.card:focus-visible .ph.ext>:not(.live){filter:blur(8px) brightness(.97) saturate(.9)}
+@media (hover:none){.ph.ext>.live{opacity:1;translate:-50% -50%}}
+@media (prefers-reduced-motion:reduce){.ph.ext .im,.ph.ext>*{transition:none}}
 
 /* ---------- footer ---------- */
 .foot{border-top:1px solid var(--bd);margin:0 -8px;overflow:hidden}
