@@ -176,6 +176,8 @@ PROJECTS = [
       chips=['<span class="badge g">Live</span>', '<span class="badge">21,000+ partner brokers</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', img='/assets/shots/ventura/home-card.webp?v=2', alt='Ventura stock page for Reliance on a phone next to the same page in the web app', href='https://venturasecurities.com',
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
+ dict(key='asepsis', t='Asepsis Cleaning Excellence', d='The tablet app on every cleaning trolley and the dashboard supervisors use to see each room&#39;s clean live, in Australian aged care homes.', y='2020', ph='Screenshot: supervisor site snapshot + cleaner tablet', img='/assets/shots/asepsis/home-card.webp?v=2', alt='Asepsis supervisor web dashboard showing the site snapshot: a floor plan with every room coloured by clean type and a cleaner&#39;s live location', href='/projects/asepsis-cleaning-excellence',
+      chips=['<span class="badge g">Live</span>', '<span class="badge">50% more efficient cleaning</span>']),
  dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', img='/assets/shots/thence/home-card.webp?v=3', alt='Collage of thence.co pages: homepage hero, case study, careers and footer', href='https://www.thence.digital',
       chips=['<span class="badge g">Live</span>', '<span class="badge">Webflow build</span>']),
  dict(key='ajmera', nda=True, t="Ajmera's AI-powered platform", d='Assets, service and spaces on web and mobile. Sole designer, then built it in code with AI agents.', y='2023–26', ph='Blurred or redrawn screens only (NDA)', href=None,
@@ -447,6 +449,56 @@ CASES = {
            ('Outcome', 'ou', 'Angel One reported the launch to investors in January 2023 as a next-gen partner tool, with a revamped reporting module and dashboard, and a relaunched client search and one-client view. By June 2023 Angel One&#39;s partner network had grown past 21,000 Authorised Persons, the largest in India.'),
            ('My role', 'ro', 'I built NXT 2.0’s component library and design system at Thence, and used it to design most of the web app myself: the dashboard, client reports and downloads, and the mobile views.')],
  ),
+ 'asepsis': dict(
+    file='projects/asepsis-cleaning-excellence.html', url='/projects/asepsis-cleaning-excellence',
+    title='Asepsis Cleaning Excellence case study · Vasu Gondaliya',
+    desc='Case study: Asepsis Cleaning Excellence, the tablet app on every cleaning trolley and the dashboard supervisors use to see every room’s clean live, in Australian aged care homes. Designed end to end by Vasu Gondaliya, 2020.',
+    h1='Asepsis<br>Cleaning<br>Excellence',
+    short='The tablet app on every cleaning trolley, and the dashboard supervisors use to see every room’s clean live, in Australian aged care homes.',
+    meta=[('Year', 'year', '2020'), ('Client', 'client', 'Asepsis, Australia'),
+          ('Role', 'role', 'UI/UX Designer'), ('Service', 'service', 'Research, IA, Wireframes, UI, Design System')],
+    lead='Cleaning in aged care, made visible: a tablet on every trolley tells cleaners which room is next and how to clean it, and a live floor plan shows supervisors every room’s status, so a home can prove its cleaning to auditors.',
+    # figures: rows of (file in assets/shots/asepsis, alt text, badge); caption; label
+    figs=['How it was designed',
+          ([[('requirements', 'Requirements table listing the web tasks, from dashboard and reports to facility setup and onboarding, with the role columns blurred', 'Requirements')]],
+           'It started with Asepsis’s requirements: every task the web dashboard and the tablet app had to support, and which roles could do each one.', 'Requirements'),
+          ([[('ia-web', 'Information architecture of the supervisor web dashboard: login, dashboard, group and site management, facility setup in five steps, progress, reports, materials, observations, messages and extra tasks', 'Supervisor web')],
+            [('ia-tablet', 'Information architecture of the supervisor tablet app', 'Supervisor tablet')]],
+           'Before any screen, I mapped every page and how you get to it: for the supervisor web dashboard, facility setup alone is five steps, from importing locations to planning each cleaner’s path.', 'Information architecture'),
+          ([[('wf-cleaning-room', 'Wireframe of the cleaner tablet while cleaning a room: actual and scheduled time, current and upcoming room, maintenance, unable to clean and finish', 'Wireframe · Cleaning a room')]],
+           'Every flow was wireframed for all three apps, cleaner tablet, supervisor tablet and supervisor web, and approved by Asepsis before visual design began.', 'Wireframes'),
+          ([[('moodboard', 'Mood board with three visual directions: primary colour focused, clean and simple, and colourful styling', 'Mood board')]],
+           'Three visual directions on a mood board: primary colour focused, clean and simple, and colourful. The final UI took the primary colour direction, in Asepsis’s purple.', 'Mood board'),
+          ([[('components', 'Component library in three layers: master parts such as page headers, inputs, date pickers and progress steps; essentials such as buttons in every state, icon buttons, inputs, tags, avatars, toggles and status icons; and organisms such as file upload, side navigation and page headers', 'Components')]],
+           'The full component library, in three layers: master parts, essentials and organisms. Buttons, inputs, tables, date pickers, file upload, page headers and navigation for tablet and web, so later modules were built from the same parts.', 'Components'),
+          'The product',
+          ([[('wf-floor-plan', 'Wireframe of the cleaner tablet dashboard: floor plan, side menu, clock and start shift', 'Wireframe · Cleaner dashboard'),
+             ('floor-plan', 'Cleaner tablet: floor plan of the home with rooms coloured by clean type, the current room card, Finish shift and Jump to', 'Final · Floor plan')]],
+           'A cleaner’s shift starts on the floor plan. Every room is coloured by what it needs today, service, detail, infectious or vacate, so the cleaner sees the whole round before pushing the trolley out.', 'Floor plan · wireframe to final'),
+          ([[('jump-area', 'Cleaner tablet: rooms of one section as a grid of tiles, each marked with its clean type', 'Jump area'),
+             ('cleaning-room', 'Cleaner tablet: cleaning one room, with the cleaning order checklist, actual against scheduled time, Skip for now, Raise maintenance, Unable to clean and Finish', 'Cleaning a room')]],
+           'Rooms are cleaned one by one, with a checklist and the time taken against the time planned. A room that can’t be cleaned, or needs a repair, is flagged from the same screen instead of being written down for later.', 'Cleaning a room'),
+          ([[('training-videos', 'Cleaner tablet: training videos on how to clean different surfaces', 'Training videos'),
+             ('order-consumables', 'Cleaner tablet: ordering consumables such as mops and buckets, with quantity steppers and Confirm order', 'Order consumables')]],
+           'Training videos, cleaning procedures, safety data sheets and chemical risks live on the trolley tablet, and running out of supplies is an order, not a trip to the store room.', 'Resources'),
+          ([[('site-snapshot', 'Supervisor web: site snapshot with the floor plan, the room each cleaner is in and every room’s status', 'Supervisor · Site snapshot')]],
+           'Beacons in the rooms tell the dashboard where each trolley is, so a supervisor sees who is where and which rooms are done without walking the floor or calling over the loudspeaker.', 'Site snapshot'),
+          ([[('cleaning-schedule', 'Supervisor tablet: cleaning schedule with a month calendar and every room’s clean type for the day, changed from a menu', 'Supervisor · Cleaning schedule')]],
+           'Supervisors set every room’s clean for each day, detail, infectious, vacate or offline, and repeat the schedule or assign extra tasks when the day changes.', 'Schedule'),
+          ([[('wf-site-summary', 'Wireframe of the supervisor site summary: percent cleaned, cleaner progress, clean type and site breakdown', 'Wireframe · Site summary'),
+             ('site-summary', 'Supervisor tablet: site summary with percent completed, scheduled and cleaning time, observations raised and resolved, progress per cleaner, cleans by type and site breakdown', 'Final · Site summary')]],
+           'The day in numbers: how much of the schedule is done, how long cleaning took against plan, and what was raised and resolved. The record a home shows its auditors.', 'Site summary · wireframe to final'),
+          ([[('messages', 'Supervisor tablet: messages with cleaners, a conversation list and a chat', 'Supervisor · Messages')]],
+           'Supervisors message a cleaner directly, so a spill or an urgent room reaches the right person at once.', 'Messages'),
+          ([[('wf-site-mapping', 'Wireframe of facility setup step 2, site mapping: buildings, floors, sections and areas', 'Wireframe · Site mapping'),
+             ('site-mapping', 'Supervisor web: facility setup, step 2 of 5, site mapping: buildings, floors, sections and areas with rooms placed on the floor plan', 'Final · Site mapping')]],
+           'Setting up a new home is five steps: import locations, map buildings, floors and rooms onto the floor plan, set the cleaning scope, build the schedule and plan each cleaner’s path.', 'Facility setup · wireframe to final')],
+    story=[('Challenge', 'ch', 'Aged care homes in Australia have to show that every room is cleaned to standard and on time, and infectious rooms need special cleans. Cleaning was tracked by hand: no live view of which rooms were done, little record of who cleaned what, and supervisors calling cleaners over the loudspeaker to deal with spills.'),
+           ('Solution', 'so', 'Asepsis put Bluetooth beacons in the rooms and an Android tablet on each cleaning trolley. Cleaners follow their shift on a floor plan, room by room, with a timer, and flag rooms they can’t clean or that need repairs. Training videos, procedures and safety data sheets travel with them. Supervisors plan every room’s schedule, see cleaners live on the floor plan, message them directly and get a summary of the day.'),
+           ('Outcome', 'ou', 'Asepsis saw a 50% improvement in cleaning efficiency from the streamlined workflow. Asepsis sells Cleaning Excellence to aged care providers as a service.',
+            ('The system has provided us with a good surveillance of our cleaning compliance. As a manager, it was helpful for me to know when the rooms were detail cleaned, especially when I receive complaints.', 'Facility Manager, NSW · via Asepsis')),
+           ('My role', 'ro', 'I designed Cleaning Excellence end to end, from scratch: the cleaner’s tablet app, the supervisor’s tablet app and the supervisor web dashboard. I gathered requirements from Asepsis’s stakeholders, mapped the information architecture and wireframed every flow. Once those were approved, I set the visual direction with a mood board, designed the key screens, and built the components and design system the rest of the modules grew from.')],
+ ),
 }
 
 def case_link(p):
@@ -471,7 +523,11 @@ def cs_figs(key, figs):   # case study screenshots: each opens full size in the 
                 f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">{b}'
                 f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>')
     out = []
-    for rows, cap, lab in figs:
+    for f in figs:
+        if isinstance(f, str):   # a plain string starts a new section of the figures, e.g. 'How it was designed'
+            out.append(f'<p class="lbl cs-sec">{f}</p>')
+            continue
+        rows, cap, lab = f
         def row(r):   # one shot full width; two or more side by side (--n sets the column count past two)
             cls = ' two' if len(r) > 1 else ''
             n = f' style="--n:{len(r)}"' if len(r) > 2 else ''
@@ -485,7 +541,9 @@ def case_page(key):
     pj = next(p for p in PROJECTS if p['key'] == key)   # the thumbnail is the project's Home card image
     meta = '\n'.join(f'<div><span class="mut">{k}</span><span>{v}</span></div>' for k, e, v in c['meta'])
     shots = cs_figs(key, c['figs']) if c.get('figs') else '<div class="stack">\n' + '\n'.join(f'<div class="ph {sz}"><span>{t}</span></div>' for sz, im, t in c['shots']) + '\n</div>'
-    story = ''.join(f'<h3 class="lbl">{h}</h3><p>{v}</p>\n' for h, e, v in c['story'])
+    def quote(q):   # optional (quote, who) after a story section's text
+        return f'<blockquote class="cs-quote"><p>&#8220;{q[0]}&#8221;</p><cite>{q[1]}</cite></blockquote>\n' if q else ''
+    story = ''.join(f'<h3 class="lbl">{s[0]}</h3><p>{s[2]}</p>\n' + quote(s[3] if len(s) > 3 else None) for s in c['story'])
     return head(c['title'], c['desc'], c['url']) + '<body class="case">\n' + nav('') + f'''
 <main class="layout">
 <aside class="col-l case-l">

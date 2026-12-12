@@ -191,9 +191,14 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .pn{display:flex;justify-content:space-between;gap:12px}
 .story p a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--bdx);text-underline-offset:2px}
 .story p a:hover{text-decoration-color:var(--fg)}
+.cs-quote{margin:-8px 0 24px;padding-left:14px;border-left:2px solid var(--brand)}
+.story .cs-quote p{margin:0;color:var(--fg);font-weight:500}
+.cs-quote cite{display:block;margin-top:6px;font:400 12px/16px var(--fm);font-style:normal;text-transform:uppercase;letter-spacing:.08em;color:var(--fgx)}
 /* case study screenshots: framed on a lighter panel, click opens the shared viewer */
 .cs-figs{display:flex;flex-direction:column;gap:40px;padding-top:24px;margin:0 var(--cx)}
 .cs-fig{margin:0}
+.cs-sec{margin:0 0 -24px;color:var(--fgx)}
+.cs-sec:not(:first-child){margin-top:24px}
 .cs-rows{display:flex;flex-direction:column;gap:8px}
 .cs-row.two{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
 .cs-open{all:unset;box-sizing:border-box;display:block;position:relative;cursor:zoom-in;padding:22px;background:var(--frame);border:1px solid transparent;border-radius:12px;transition:background-color .2s}
