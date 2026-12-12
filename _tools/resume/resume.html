@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vasu Gondaliya – Resume</title>
+<meta name="author" content="Vasu Gondaliya">
+<meta name="description" content="Resume of Vasu Gondaliya, Product Designer">
+<!-- Static (non-variable) Inter: Chrome embeds these as real fonts; a variable font would be drawn as shapes. -->
+<style>
+@font-face { font-family: Inter; font-weight: 400; font-style: normal; font-display: block;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-style: normal; font-display: block;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.woff2) format("woff2"); }
+</style>
+<!--
+  Source for /assets/Vasu-Gondaliya-Resume.pdf. Matches the Figma resume
+  (SemiPixler, Resume pages 1-2). Units are pt so 1 Figma px = 1 PDF pt on A4.
+  Rebuild the PDF:  python -I _tools/resume/make_pdf.py
+-->
+<style>
+@page { size: 595pt 842pt; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body {
+  font-family: Inter, sans-serif;
+  font-optical-sizing: none;
+  font-size: 10pt; line-height: 14.5pt; color: #344054;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  text-rendering: geometricPrecision;
+}
+a { color: inherit; text-decoration: none; }
+b, .b { font-weight: 600; color: #101828; }
+
+.page {
+  width: 595pt; height: 842pt; overflow: hidden;
+  padding: 32pt 40pt;
+  display: flex; flex-direction: column; gap: 16pt;
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+
+.head { display: flex; flex-direction: column; gap: 4pt; }
+.name { font-size: 22.5pt; line-height: 28.5pt; color: #101828; font-weight: 400; }
+.role { font-size: 11pt; line-height: 16pt; font-weight: 600; color: #101828; }
+.portfolio { color: #027A48; font-weight: 600; text-decoration: underline; text-underline-offset: 1.5pt; text-decoration-thickness: .75pt; }
+
+.rule { height: .75pt; background: #E4E7EC; flex: none; }
+
+section { display: flex; flex-direction: column; gap: 12pt; }
+h2 { font-size: 12pt; line-height: 18pt; font-weight: 600; color: #027A48; }
+
+.job { display: flex; flex-direction: column; gap: 4pt; }
+.job.tight { gap: 2pt; }
+.row { display: flex; gap: 12pt; align-items: baseline; }
+.row > :first-child { flex: 1 1 0; min-width: 0; }
+.row .t { font-size: 11pt; font-weight: 600; color: #101828; }
+.row .dk { color: #101828; }
+.row .when { white-space: nowrap; }
+
+ul { list-style: disc; }
+li { margin-left: 15pt; }
+/* Nudges so line positions match the Figma export (Figma snaps text boxes to whole points). */
+.page { padding-top: 31.25pt; }
+.role { margin-top: 2pt; }
+.head p:last-child { margin-top: .5pt; }
+.job + .job { margin-top: .75pt; }
+section + .rule { margin-top: .75pt; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="head">
+    <h1 class="name">Vasu Gondaliya</h1>
+    <p class="role">Product Designer</p>
+    <p><b>Email:</b> <a href="mailto:gondaliya.vasu97@gmail.com">gondaliya.vasu97@gmail.com</a> | <b>LinkedIn:</b> <a href="https://linkedin.com/in/vasu97">linkedin.com/in/vasu97</a> | <b>Location:</b> Ahmedabad, India</p>
+    <p><b>Portfolio:</b> <a class="portfolio" href="https://vasu97.site/">vasu97.site</a></p>
+  </header>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>Summary</h2>
+    <p>Product designer with 7 years across fintech, enterprise, health and AI products. Often the only designer on the team, I own the work from first sketch to shipped UI, and now build it in code with AI agents.</p>
+  </section>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="row"><p><span class="t">Senior Product Designer</span> | <span class="dk">Ajmera Infotech Private Limited</span></p><p class="when">Dec 2023 – Dec 2026</p></div>
+      <ul>
+        <li>Sole designer who shipped Ajmera's in-house AI-powered platform for managing assets, service and spaces, on web and mobile: designed everything from user flows and screens to the design system the whole product is built on, then built those designs in code with AI agents (Claude Code, Claude Design, Figma MCP), alongside 2 PMs and 20 engineers.</li>
+        <li>Automated repetitive design work with AI agent skills and design rules, keeping audits, component rebuilds and AI-written code consistent with the design system as the product scaled; audited the live product regularly so what shipped matched the design.</li>
+        <li>Improved the forgot-password and reset-password flows for a $1B+ US medical-device company's web app (about 500K patients worldwide), iterating through multiple design options.</li>
+        <li>Interviewed design candidates, reviewed other designers' work, and led research and stakeholder sign-off for each release.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><p><span class="t">UI &amp; Webflow Designer</span> | Thence: A Product Success Company</p><p class="when">Mar 2022 – Dec 2023</p></div>
+      <ul>
+        <li>Designed the Angel One NXT 2.0 web app from scratch: the platform Angel One's 10,000+ Authorised Persons (partner brokers) use to onboard clients, manage their portfolios and track their business. Live and in daily use.</li>
+        <li>Designed the entire Ventura Securities product (website, trading web app and mobile app) and owned its design system; all three are live for Ventura's 100,000+ active customers, with the app rated 4.4 on Google Play.</li>
+        <li>Designed the complete mobile app for Avataar Capture, which turns a real object into a 3D model with a phone; Avataar, a 2022 Auggie Award winner, reports 3.5x conversion for products viewed in AR.</li>
+        <li>Led Webflow development for the thence.co redesign: built and launched the whole site in Webflow, letting the marketing team update pages and case studies without developers.</li>
+        <li>Established Thence's design-system documentation process and scaled design systems across 5 client projects; ran UI Process maturity Figma workshops for fellow designers and mentored 3 junior designers.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><p><span class="t">UI/UX Designer</span> | Oneclick IT Consultancy</p><p class="when">Dec 2020 – Feb 2022</p></div>
+      <ul>
+        <li>As the sole designer in cross-functional teams, redesigned the company website and led in-house and client projects end to end, using research and usability studies to drive design decisions.</li>
+        <li>Started a weekly design review and feedback practice, and taught the team motion prototyping in Figma and Adobe XD for smoother developer handoffs.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="row"><p><span class="t">UI/UX &amp; Graphic Designer</span> | Itechnotion Private Limited</p><p class="when">Oct 2019 – Oct 2020</p></div>
+      <ul>
+        <li>Designed and delivered a total of 10+ B2B and B2C mobile applications. Also worked on graphics design projects, logo design, print design, social media marketing campaigns, and branding.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="page">
+  <p>Vasu Gondaliya | Product Designer | Page 2</p>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="job tight">
+      <div class="row"><p><span class="t">Designer &amp; Developer</span> | <span class="dk">NutriHQ (independent product) | <a href="https://nutrihq.app">nutrihq.app</a></span></p><p class="when">2026</p></div>
+      <ul>
+        <li>Designed and built a free diet-planning web app for dietitians, nutritionists, coaches and clinics, end to end with AI agents. Live.</li>
+        <li>Covers client profiles and assessments, meal plans with macro totals and templates, check-ins, messaging, bookings, team logins and a client-facing web app.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>Awards</h2>
+    <ul>
+      <li><b>Superman Award</b>, 4 times (2022–23), Thence: for on-time, high-quality delivery.</li>
+      <li><b>Good Samaritan Award</b> (Apr 2022), Thence: for helping other teams.</li>
+      <li><b>Winner, UIX Hack 2.0 and DSGN Dash</b>, as part of a Thence team.</li>
+      <li><b>Growth Booster of the Year</b> (Oct 2021) and <b>Brainiac of the Month</b> (nominated 6 times, won once), Oneclick IT Consultancy.</li>
+    </ul>
+  </section>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>Skills</h2>
+    <p><b>Design:</b> product and UI design, design systems, interaction and motion design, prototyping, wireframing, design review</p>
+    <p><b>Research:</b> user research, usability testing, A/B testing</p>
+    <p><b>Tools:</b> Figma (variables, auto layout), Claude Code, Claude Design, Figma MCP, Webflow, Framer, FigJam, Jira, Illustrator, Photoshop, After Effects, Spline</p>
+    <p><b>Code:</b> HTML, CSS and React (reading and reviewing AI-written front-end code)</p>
+  </section>
+
+  <div class="rule"></div>
+
+  <section>
+    <h2>Education</h2>
+    <div class="row"><p><span class="t">B.E. Computer Engineering</span> | <span class="dk">Gujarat Technological University</span></p><p class="when">2015 – 2019</p></div>
+    <div class="row"><p><span class="t">Google UX Design Professional Certificate</span> | <span class="dk">Coursera</span></p><p class="when">2022</p></div>
+  </section>
+</div>
+
+</body>
+</html>
