@@ -62,7 +62,7 @@ svg{flex:none}
 .links a[aria-current=page]{color:var(--fg)}
 .links .sep{margin:0 8px;color:var(--fgx);opacity:.55}
 .nav-r{display:flex;justify-content:space-between;align-items:center;padding:0 20px 0 31px;gap:12px}
-.nav-r .tools{display:flex;gap:8px;align-items:center}
+.nav-r .tools{display:flex;gap:8px;align-items:center;margin-left:auto}
 #clock{font:400 12px/1 var(--fm);text-transform:uppercase;letter-spacing:.08em;color:var(--fgx);white-space:nowrap}
 @media (max-width:1359px){#clock{display:none}}
 .menu-btn{display:none}
