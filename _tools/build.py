@@ -141,8 +141,8 @@ def foot(marquee=True):
 <div class="fl"><span>Crafted by <b>Vasu</b> using <b>Claude Code</b>, <span style="white-space:nowrap">pixel by pixel</span></span><span>Thanks for visiting · Happy <b data-day>Friday</b>!</span></div></footer>'''
 
 
-LOGOS = [('Angel One','angelone.svg',24,''),('Ventura Securities','ventura-mono.svg',20,''),('entomo','entomo.svg',24,''),('Tandem Diabetes Care','tandem.svg',24,''),('Asepsis','asepsis.svg',28,''),('Avataar','avataar.png',23,''),('Ajmera Infotech','ajmera.svg',21,''),
-         ('Thence Digital','thence.svg',29,''),('OneClick IT Consultancy','oneclick-white.svg',25,''),('iTechNotion','itechnotion.svg',21,'')]
+LOGOS = [('NutriHQ','nutrihq.svg',32,''),('Angel One','angelone.svg',24,''),('Ventura Securities','ventura-mono.svg',20,''),('entomo','entomo.svg',24,''),('Tandem Diabetes Care','tandem.svg',24,''),('Asepsis','asepsis.svg',28,''),('Avataar','avataar.png',23,''),('Ajmera Infotech','ajmera.svg',21,''),
+         ('Thence Digital','thence.svg',29,''),('OneClick IT Consultancy','oneclick-white.svg',25,''),('iTechNotion','itechnotion.svg',23,'')]
 
 def logos():
     def row(hidden):
@@ -162,7 +162,7 @@ def contact(extra=''):
     return f'''<div class="contact"><div><a class="em" href="mailto:{EMAIL}"><span>{EMAIL}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I['arrow-up-right']}</svg></a></div>{extra}</div>'''
 
 PROJECTS = [
- dict(key='nutrihq', t='NutriHQ', d='A free diet-planning web app for dietitians and coaches, designed and built end to end with AI agents.', y='2026', ph='Screenshot: NutriHQ meal plan builder', href='/projects/nutrihq',
+ dict(key='nutrihq', t='NutriHQ', d='A free diet-planning web app for dietitians and coaches, designed and built end to end with AI agents.', y='2026', ph='Screenshot: NutriHQ meal plan builder', img='/assets/shots/nutrihq/home-card.webp', alt='NutriHQ client app on a phone in front of the coach dashboard', href='/projects/nutrihq',
       chips=['<span class="badge g">Live · nutrihq.app</span>', '<span class="badge">Designer &amp; developer</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href=None,
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
@@ -180,8 +180,11 @@ def card(p, pfx):
     tag = 'a' if p['href'] else 'div'
     href = f' href="{p["href"]}"' + (' target="_blank" rel="noopener"' if p['href'] and p['href'].startswith('http') else '') if p['href'] else ''
     go = f'<span class="go">{svg(I["ur"], 13)}</span>' if p['href'] else ''
+    # A real cover image when the project has one, otherwise the labelled placeholder
+    media = (f'<div class="ph ratio-43 has-img" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></div>'
+             if p.get('img') else f'<div class="ph ratio-43"><span>{p["ph"]}</span></div>')
     return f'''<{tag} class="card"{href}>
-<div class="ph ratio-43"><span>{p['ph']}</span></div>
+{media}
 <div class="cap"><div><b>{p['t']}</b>{go} <span class="d">• <span>{p['d']}</span></span></div><div class="y">{p['y']}</div></div>
 <div class="proof">{''.join(p['chips'])}</div>
 </{tag}>'''
@@ -295,7 +298,7 @@ EXP = [('Senior Product Designer', 'Ajmera Infotech Private Limited', 'Dec 2023 
        ('UI/UX &amp; Graphic Designer', 'Itechnotion Private Limited', 'Oct 2019 – Oct 2020', 'Designed and delivered 10+ B2B and B2C mobile apps, plus logo, print and branding work.')]
 # Awards. Rows with posters open on hover/focus/tap to show thumbnails; a thumbnail opens the poster full size.
 # poster tuples: (file stem in assets/awards, caption, width/height ratio). link: optional proof link.
-AW = [('2022–23', 'Superman Award, 4 times', 'Thence', [('superman-2022-05', 'The Superman · May 2022', '9/16'), ('superman-2023-01', 'The Superman · Jan 2023', '9/16'), ('superman-2023-07', 'The Superman · Jul 2023', '9/16')], None),
+AW = [('2022–23', 'Superman Award, 4 times', 'Thence', [('superman-2022-05', 'The Superman · May 2022', '9/16'), ('superman-2022-10', 'The Superman · Oct 2022', '2000/1413'), ('superman-2023-01', 'The Superman · Jan 2023', '9/16'), ('superman-2023-07', 'The Superman · Jul 2023', '9/16')], None),
       ('Apr 2022', 'Good Samaritan Award', 'Thence', [('good-samaritan-2022-04', 'The Good Samaritan · Apr 2022', '9/16')], None),
       ('2023', 'Winner, UIX Hack 2.0 and DSGN Dash', 'with a Thence team', [], None),
       ('Oct 2021', 'Growth Booster of the Year', 'Oneclick IT Consultancy', [], None),
@@ -331,7 +334,7 @@ info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, wi
 <div class="prose">
 <p class="h-lead" style="color:var(--fg)">I'm Vasu, a product designer in Ahmedabad. I studied computer engineering, began my career designing mobile apps and brand identities, and grew into product design.</p>
 <p class="h-lead" style="color:var(--fg)">Since then I've kept landing in new domains, from trading apps to enterprise platforms, and learning each one fast. Off screen, I've stood on stage at a natural bodybuilding show, and won on my debut.</p>
-<p>Over 7 years I have designed the web app 10,000+ Angel One partner brokers use every day, the whole Ventura Securities product for 100,000+ active customers, and Ajmera's in-house AI-powered platform as its sole designer. <span class="fill">fill: one line on how you work with PMs and engineers</span></p>
+<p>Over 7 years I have designed the web app 10,000+ Angel One partner brokers use every day, the whole Ventura Securities product for 100,000+ active customers, and Ajmera's in-house AI-powered platform as its sole designer.</p>
 <div class="ph" style="aspect-ratio:615/346;margin-top:40px"><span>Optional: 60-second video walkthrough, or a photo of you at work</span></div>
 <div class="block"><h2 class="h-sec">What I do</h2>{svc}</div>
 <div class="block"><h2 class="h-sec" style="margin-bottom:14px">Software Stack</h2><div class="tools-grid">{tools}</div></div>
@@ -367,7 +370,6 @@ CASES = {
     title='NutriHQ case study · Vasu Gondaliya',
     desc='Case study: NutriHQ, the web app dietitians, nutritionists and coaches use to run their client work in one place. Designed and built solo by Vasu Gondaliya, 2026.',
     h1='NutriHQ',
-    thumb='/assets/shots/nutrihq/dashboard-thumb.webp',
     short='The web app dietitians, nutritionists and coaches use to run their client work in one place.',
     meta=[('Year', 'year', '2026'), ('Client', 'client', 'NutriHQ (my own product)'),
           ('Role', 'role', 'Designer &amp; developer'), ('Service', 'service', 'Product Design, Design System, Web App, Website')],
@@ -437,6 +439,7 @@ def cs_figs(key, figs):   # case study screenshots: each opens full size in the 
 
 def case_page(key):
     c = CASES[key]
+    pj = next(p for p in PROJECTS if p['key'] == key)   # the thumbnail is the project's Home card image
     meta = '\n'.join(f'<div><span class="mut">{k}</span><span>{v}</span></div>' for k, e, v in c['meta'])
     shots = cs_figs(key, c['figs']) if c.get('figs') else '<div class="stack">\n' + '\n'.join(f'<div class="ph {sz}"><span>{t}</span></div>' for sz, im, t in c['shots']) + '\n</div>'
     story = ''.join(f'<h3 class="lbl">{h}</h3><p>{v}</p>\n' for h, e, v in c['story'])
@@ -446,7 +449,7 @@ def case_page(key):
 {tlink('Back', URL['home'], 'left', cls='back', attrs=' data-back')}
 <h1 class="h-xl">{c['h1']}</h1>
 <div class="grow"></div>
-{f'<div class="ph thumb has-img" style="background-image:url({c["thumb"]})" role="img" aria-label="{c["h1"]} screenshot"><span>Thumb</span></div>' if c.get('thumb') else '<div class="ph thumb"><span>Thumb</span></div>'}
+{f'<img class="thumb thumb-cover" src="{pj["img"]}" alt="{pj["alt"]}" width="1280" height="960" decoding="async">' if pj.get('img') else '<div class="ph thumb"><span>Thumb</span></div>'}
 <p class="short">{c['short']}</p>
 <div class="grow"></div>
 <div class="meta-list">
