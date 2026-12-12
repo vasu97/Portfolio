@@ -10,6 +10,13 @@ SITE = 'https://vasu97.site'
 # Clean, root-absolute URLs for every page (GitHub Pages serves /about from about.html; serve.py does the same).
 URL = dict(home='/', about='/about', work='/work', contact='/contact')
 
+def webp_size(path):   # width and height from a .webp header (lossy, lossless or extended), no image library needed
+    d = open(path, 'rb').read(30)
+    if d[12:16] == b'VP8X': return 1 + int.from_bytes(d[24:27], 'little'), 1 + int.from_bytes(d[27:30], 'little')
+    if d[12:16] == b'VP8L':
+        n = int.from_bytes(d[21:25], 'little'); return 1 + (n & 0x3FFF), 1 + ((n >> 14) & 0x3FFF)
+    return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
+
 def svg(p, s=14):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 # Brand marks from Simple Icons (CC0, simpleicons.org): the real logos, drawn in the text colour.
@@ -166,7 +173,7 @@ PROJECTS = [
       chips=['<span class="badge g">Live · nutrihq.app</span>', '<span class="badge">Designer &amp; developer</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href=None,
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
- dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to onboard clients and track their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', href='/projects/angel-one',
+ dict(key='angel', t='Angel One NXT 2.0', d="The web app Angel One's 10,000+ partner brokers use to track their clients and their business.", y='2022–23', ph='Screenshot: NXT 2.0 dashboard', href='/projects/angel-one',
       chips=['<span class="badge g">Live</span>', '<span class="badge">10,000+ partner brokers</span>']),
  dict(key='avataar', t='Avataar Capture', d='A mobile app that turns a real object into a 3D model with a phone.', y='2022–23', ph='Screenshot: capture flow on three phones', href=None,
       chips=['<span class="badge">Complete mobile app</span>', '<span class="badge">Avataar: 3.5x conversion in AR</span>']),
@@ -239,12 +246,15 @@ EXPAND = '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d
 CHEV_L, CHEV_R = '<path d="m15 18-6-6 6-6"/>', '<path d="m9 18 6-6-6-6"/>'
 
 # Full-size image viewer, shared by the Work page and case studies (assets/app.js drives it).
+# Shared viewer zoom: a magnifier with a plus, and with a minus to zoom back out (lucide zoom-in / zoom-out)
+ZOOM_IN = '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/>'
+ZOOM_OUT = '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6"/>'
 LB = f'''<dialog class="lb" aria-label="Shot viewer">
-<div class="lb-top"><span class="lb-n" aria-live="polite"></span><div class="lb-r"><span class="lb-hint"><kbd>Esc</kbd> to close</span><button class="btn ib lb-close" type="button" aria-label="Close">{svg(I['x'], 16)}</button></div></div>
+<div class="lb-top"><span class="lb-n" aria-live="polite"></span><div class="lb-r"><span class="lb-hint"><kbd>Esc</kbd> to close</span><button class="btn ib lb-zoom" type="button" aria-pressed="false" aria-label="Zoom in">{svg(ZOOM_IN, 16)}{svg(ZOOM_OUT, 16)}</button><button class="btn ib lb-close" type="button" aria-label="Close">{svg(I['x'], 16)}</button></div></div>
 <div class="lb-stage"><button class="btn ib lb-nav" type="button" data-d="-1" aria-label="Previous shot">{svg(CHEV_L, 18)}</button>
-<figure class="lb-fig"><div class="ph lb-img"><span></span></div><figcaption><span><span class="shot-t"></span><span class="badge shot-b" hidden></span></span><span class="shot-m"></span></figcaption></figure>
+<figure class="lb-fig"><div class="lb-view"><div class="ph lb-img"><span></span></div></div><figcaption><span><span class="shot-t"></span><span class="badge shot-b" hidden></span></span><span class="shot-m"></span></figcaption></figure>
 <button class="btn ib lb-nav" type="button" data-d="1" aria-label="Next shot">{svg(CHEV_R, 18)}</button></div>
-<div class="lb-foot lb-hint"><span class="lb-k"><kbd>&larr;</kbd><kbd>&rarr;</kbd> to browse</span><span class="lb-sw">Swipe to browse</span></div>
+<div class="lb-foot lb-hint"><span class="lb-k"><kbd>&larr;</kbd><kbd>&rarr;</kbd> to browse</span><span class="lb-k"><kbd>Z</kbd> or click to zoom</span><span class="lb-sw">Swipe to browse · Tap to zoom</span></div>
 </dialog>'''
 
 SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first appearance in SHOTS
@@ -393,21 +403,37 @@ CASES = {
     file='projects/angel-one.html', url='/projects/angel-one',
     old='case-angel-one.html',   # earlier address: build writes a redirect stub there
     title='Angel One NXT 2.0 case study · Vasu Gondaliya',
-    desc='Case study: Angel One NXT 2.0, the web app 10,000+ partner brokers use to onboard clients, manage portfolios and track their business. Designed at Thence, 2022–23.',
+    desc='Case study: Angel One NXT 2.0, the web app Angel One’s Authorised Persons use to track their clients, find business and see their revenue. UI design by Vasu Gondaliya at Thence, 2022–23.',
     h1='Angel One<br>NXT 2.0',
-    short="The web app Angel One's partner brokers use to run their business.",
+    short='The web app Angel One’s Authorised Persons use to track their clients, find business and see their revenue.',
     meta=[('Year', 'year', '2022–23'), ('Client', 'client', 'Angel One (via Thence)'),
-          ('Role', 'role', 'UI &amp; Webflow Designer · <span class="fill">team size</span>'), ('Service', 'service', 'Product Design, Web App')],
-    lead='The web app 10,000+ Authorised Persons use to onboard clients, manage portfolios and track their business.',
-    shots=[('mid', 'angel', 'Hero: NXT 2.0 dashboard (or a 60-second walkthrough video)'),
-           ('tall', 'angel-s1', 'Client onboarding flow: 3 screens with a short label'),
-           ('tall', 'angel-s2', 'Portfolio view: before and after'),
-           ('tall', 'angel-s3', 'Business tracking: dashboard and components'),
-           ('mid', 'angel-s4', 'Design system slice: type, colour, key components')],
-    story=[('Challenge', 'ch', '<span class="fill">fill: what partner brokers struggled with before NXT 2.0, in 2–3 sentences</span>'),
-           ('Solution', 'so', 'A new web app, designed from scratch, where Authorised Persons onboard clients, manage their portfolios and track their business in one place.'),
-           ('Outcome', 'ou', "Live and in daily use by Angel One's 10,000+ partner brokers. <span class=\"fill\">fill: any adoption, speed or support numbers</span>"),
-           ('My role', 'ro', '<span class="fill">fill: what you owned vs the team, and 3 key decisions</span>')],
+          ('Role', 'role', 'UI Designer'), ('Service', 'service', 'Product Design, Web App')],
+    lead='The platform Angel One’s Authorised Persons run their business on, rebuilt from tables into a dashboard: track clients, spot the next opportunity and see this month’s revenue at a glance.',
+    # figures: rows of (file in assets/shots/angel, alt text, badge[, 'phone' to show the top of a tall phone screen]); caption; label
+    figs=[([[('dash-table', 'NXT 2.0 dashboard in table view: client shortage, business opportunities and portfolio as tables', 'Table view'),
+              ('dash-chart', 'NXT 2.0 dashboard in chart view: reason summary bars, client and opportunity donut charts, top gainers', 'Chart view')]],
+           'Every card on the dashboard switches between a table and a chart: the chart for a read at a glance, the table for the rows behind it.', 'Dashboard'),
+          ([[('reports', 'Client reports: report type menu, search, customise table, download and filters over a wide client table', 'Client reports')],
+            [('downloads', 'Downloads page: reports grouped by date, each with its filters, status and an action such as retry or download again', 'Downloads')]],
+           'APs pick the columns they care about, filter and sort, instead of exporting to a spreadsheet. Reports build in the background and wait in Downloads, each with a clear state: ready, failed and retry, or deleted and download again.', 'Client reports'),
+          ([[('opportunities', 'Business Opportunities card in table view: clients with their ledger, opportunity such as Platinum Advisory or Mandate Rejected, revenue and date', ''),
+              ('client-status', 'Client Status card: total clients with new clients today, active, inactive and not traded counts, MF bought and ARQ enrolled clients', '')]],
+           'Where the next rupee is: which clients have an opportunity waiting, such as advisory or a rejected mandate, and how many are active, inactive or have never traded.', 'Opportunities'),
+          ([[('business-dashboard', 'Business Dashboard card: T-1 turnover, MF AUM, YTD and MTD revenue, active and registered clients, each with its change', '')],
+            [('portfolio-summary', 'Portfolio Summary card for one client: allocation donut by asset class, invested amount, market value, overall gain and today’s loss', '')]],
+           'Turnover, MF AUM, revenue and active clients for this month and this year, each with its change, and for each client a portfolio summary by asset class, so an AP sees how the business is doing without adding it up by hand.', 'Business metrics'),
+          ([[('ipos', 'IPO card with Live IPOs and Upcoming IPOs tabs: company, expected issue size and expected dates', '')]],
+           'Live and upcoming IPOs in one card, with issue size and dates, so an AP can tell clients what is opening this week.', 'IPOs'),
+          ([[('research-reports', 'Research Reports card: Angel One reports such as Top Picks, Daily Metals and Energy, Derivative and Currency reports, each with an Email Report action', '')]],
+           'Angel One’s research reports, each one click from a client’s inbox, so an AP always has something useful to share.', 'Research reports'),
+          ([[('m-market', 'NXT 2.0 on mobile: dashboard, Market overview tab, with KYC reminder, live IPO banner and the Client Shortage card as a list', 'Market overview', 'phone'),
+              ('m-business', 'NXT 2.0 on mobile: dashboard, Business overview tab, with the Business Dashboard and Client Status cards', 'Business overview', 'phone'),
+              ('m-client', 'NXT 2.0 on mobile: one client’s dashboard with plan, AUM, cash balance, portfolio summary and risk details', 'Client', 'phone')]],
+           'The same app on a phone: market and business overviews, and everything about one client on one screen, so an AP can check the numbers between client visits.', 'Mobile view')],
+    story=[('Challenge', 'ch', 'Authorised Persons, formerly called sub-brokers, run their Angel One business on NXT: leads, client onboarding, reports and revenue. In NXT 1.0 that business was shown as tables. Reports were slow to load, could not be customised and had to be waited on, so many APs exported data to spreadsheets to answer everyday questions: which leads are stuck, which clients stopped trading, what they earned this month.'),
+           ('Solution', 'so', 'NXT 2.0 was redesigned around those questions. Every dashboard card now switches between a chart and a table. Client reports let the AP choose columns, filter, sort and download in the background. Business Opportunities, Client Status and Business Metrics show where revenue comes from, and IPOs, mutual funds and research reports to share with clients sit in the same app, on desktop and mobile.'),
+           ('Outcome', 'ou', 'Angel One reported the launch to investors in January 2023 as a next-gen partner tool, with a revamped reporting module and dashboard, and a relaunched client search and one-client view. By June 2023 the platform served over 21,000 Authorised Persons, the largest such network in India.'),
+           ('My role', 'ro', 'I built NXT 2.0’s component library and design system at Thence, and used it to design most of the web app myself: the dashboard, client reports and downloads, and the mobile views.')],
  ),
 }
 
@@ -425,15 +451,20 @@ def prev_next(key):
     return f'<nav class="pn" aria-label="More case studies">{l}{r}</nav>'
 
 def cs_figs(key, figs):   # case study screenshots: each opens full size in the shared viewer
-    def one(f, alt, badge, cap, lab):
+    def one(f, alt, badge, kind='', cap='', lab=''):
         src = f'/assets/shots/{key}/{f}.webp'
+        w, h = webp_size(os.path.join(OUT, src.lstrip('/')))   # real size: sets the page layout and the viewer's shape
         b = f'<span class="badge">{badge}</span>' if badge else ''
-        return (f'<button class="cs-open" type="button" data-full="{src}" data-t="{cap}" data-m="{lab}" data-b="{badge}" aria-label="Open {alt} full size">'
-                f'<img src="{src}" width="1920" height="1248" alt="{alt}" loading="lazy" decoding="async">{b}'
+        return (f'<button class="cs-open{" " + kind if kind else ""}" type="button" data-full="{src}" data-t="{cap}" data-m="{lab}" data-b="{badge}" aria-label="Open {alt} full size">'
+                f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">{b}'
                 f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>')
     out = []
     for rows, cap, lab in figs:
-        rr = ''.join(f'<div class="cs-row{" two" if len(r) > 1 else ""}">' + ''.join(one(*im, cap, lab) for im in r) + '</div>' for r in rows)
+        def row(r):   # one shot full width; two or more side by side (--n sets the column count past two)
+            cls = ' two' if len(r) > 1 else ''
+            n = f' style="--n:{len(r)}"' if len(r) > 2 else ''
+            return f'<div class="cs-row{cls}"{n}>' + ''.join(one(*im, cap=cap, lab=lab) for im in r) + '</div>'
+        rr = ''.join(row(r) for r in rows)
         out.append(f'<figure class="cs-fig"><div class="cs-rows">{rr}</div><figcaption><span class="t">{cap}</span><span class="m">{lab}</span></figcaption></figure>')
     return '<div class="cs-figs">\n' + '\n'.join(out) + '\n</div>'
 

@@ -174,7 +174,7 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
   });
   let x0 = null;
-  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchstart', e => { x0 = lb.classList.contains('zoomed') ? null : e.touches[0].clientX; }, { passive: true });   // zoomed: a swipe pans the shot
   lb.addEventListener('touchend', e => {
     if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
@@ -212,12 +212,57 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
   });
   let x0 = null;
-  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchstart', e => { x0 = lb.classList.contains('zoomed') ? null : e.touches[0].clientX; }, { passive: true });   // zoomed: a swipe pans the shot
   lb.addEventListener('touchend', e => {
     if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
   });
   lb.addEventListener('close', () => { if (opener) opener.focus(); });
+})();
+
+/* Shared viewer zoom (Work and case studies): click the shot, the zoom button or Z to see it at a readable size,
+   scrolling inside the frame; browsing to another shot or closing zooms back out */
+(() => {
+  const lb = document.querySelector('dialog.lb');
+  if (!lb) return;
+  const img = lb.querySelector('.lb-img'), view = lb.querySelector('.lb-view'), btn = lb.querySelector('.lb-zoom');
+  const sizes = {};   // natural size per image url
+  const url = () => (/url\(["']?(.*?)["']?\)/.exec(img.style.backgroundImage || '') || [])[1];
+  const set = (on, fx = .5, fy = 0) => {
+    const u = url(), nat = u && sizes[u];
+    on = on && !!nat;
+    lb.classList.toggle('zoomed', on);
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', on ? 'Zoom out' : 'Zoom in');
+    if (!on) { view.scrollTop = view.scrollLeft = 0; return; }
+    // readable size: at least the image's own pixels, and small images up to twice that, filling the frame width
+    const w = Math.round(Math.max(nat.w, Math.min(view.clientWidth, nat.w * 2)));
+    img.style.setProperty('--zw', `${w}px`);
+    img.style.setProperty('--zh', `${Math.round(w * nat.h / nat.w)}px`);
+    requestAnimationFrame(() => {   // keep the clicked spot in view
+      view.scrollLeft = fx * view.scrollWidth - view.clientWidth / 2;
+      view.scrollTop = fy * view.scrollHeight - view.clientHeight / 2;
+    });
+  };
+  let shown = null;
+  const load = () => {   // each new shot opens fitted; learn its size so zoom knows how big to go
+    const u = url(), key = `${u}|${img.classList.contains('has-img')}`;
+    if (key === shown) return;   // our own size changes also touch style: ignore those
+    shown = key;
+    set(false);
+    lb.classList.toggle('no-zoom', !u || !img.classList.contains('has-img'));
+    if (u && !sizes[u]) { const im = new Image(); im.onload = () => { sizes[u] = { w: im.naturalWidth, h: im.naturalHeight }; }; im.src = u; }
+  };
+  new MutationObserver(load).observe(img, { attributes: true, attributeFilter: ['style', 'class'] });
+  img.addEventListener('click', e => {
+    if (lb.classList.contains('no-zoom')) return;
+    if (lb.classList.contains('zoomed')) return set(false);
+    const r = img.getBoundingClientRect();
+    set(true, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  });
+  btn.addEventListener('click', () => set(!lb.classList.contains('zoomed')));
+  lb.addEventListener('keydown', e => { if ((e.key === 'z' || e.key === 'Z') && !e.metaKey && !e.ctrlKey) set(!lb.classList.contains('zoomed')); });
+  lb.addEventListener('close', () => { set(false); shown = null; });
 })();
 
 /* Home photo: true magnifier (canvas option E). Over the photo the cursor is hidden and a loupe follows it
