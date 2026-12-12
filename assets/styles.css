@@ -146,6 +146,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .foot a:hover .marq span{color:var(--pr)}
 .fl{display:flex;justify-content:space-between;gap:12px;padding:18px 9px;line-height:16px;color:var(--fgx)}
 .fl b{color:var(--fg);font-weight:500}
+.fl>span:last-child{text-align:right}
 
 /* ---------- info page ---------- */
 .prose{padding:var(--lead-top) var(--cx) 0}
@@ -273,7 +274,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
   .filters [aria-pressed=true]::before{left:-12px}
   .shots{grid-template-columns:1fr;gap:40px;padding-bottom:56px}
   .stack .ph{min-height:200px}
-  .fl{flex-direction:column;align-items:center;text-align:center}
+  .fl{flex-direction:column;align-items:center;text-align:center}.fl>span:last-child{text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.marq,.dot{animation:none}}
 
