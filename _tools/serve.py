@@ -4,11 +4,11 @@ Like `python -m http.server`, but the browser rechecks every file on each load (
 clean URLs the way GitHub Pages does: /info -> info.html, /projects/angel-one -> projects/angel-one.html.
 Always serves the repo root (the folder above _tools/), whatever the current directory.
 
-Run:  python _tools/serve.py [port]     (default 5173)
+Run:  python _tools/serve.py [port]     (default 5180)
 """
 import functools, http.server, os, sys, urllib.parse
 
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5173
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5180
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 

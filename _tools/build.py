@@ -196,7 +196,7 @@ COPYRIGHT = '<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24
 STATUS = '<span class="status"><span class="dot"></span><span>Open to work</span></span>'
 
 # ---------------- HOME ----------------
-home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years in fintech and enterprise products. Selected work: Angel One NXT 2.0, Ventura Securities, Avataar Capture and NutriHQ.', URL['home']) + '<body>\n' + nav('Home') + f'''
+home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years across fintech, enterprise, health and AI products. Selected work: Angel One NXT 2.0, Ventura Securities, Avataar Capture and NutriHQ.', URL['home']) + '<body>\n' + nav('Home') + f'''
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Hello!<br>I'm Vasu.</h1>
@@ -207,7 +207,7 @@ home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years
 <ul class="disc"><li><span>01</span><span>Product Design</span></li><li><span>02</span><span>Design Systems</span></li><li><span>03</span><span>Research &amp; Testing</span></li><li><span>04</span><span>Design in Code with AI</span></li></ul>
 </aside>
 <section class="col-c">
-<p class="intro h-lead has-logos"><b>Product designer</b> with 7 years in fintech and enterprise products, from design systems to shipped UI. Now designing and building product UI in code with AI agents.</p>
+<p class="intro h-lead has-logos"><b>Product designer</b> with 7 years across fintech, enterprise, health and AI products. Often the only designer on the team, I own the work from first sketch to shipped UI, and now build it in code with AI agents.</p>
 {logos()}
 <div class="sec-head"><h2 class="lbl" style="margin:0">Selected work</h2><span class="lbl">(6)</span></div>
 {''.join(card(p, 'h') for p in PROJECTS)}
@@ -230,7 +230,8 @@ SHOTS = [('d3', '4/3', '', 'Travel Portal Concept', 'Web', '2021', 'travel-porta
          ('d2', '4/3', '', 'Travel Website UI: AirTrip', 'Web', '2021', 'airtrip-travel-website.webp', 'Concept'),
          ('d1', '4/3', '', 'Employee Management System Landing Page', 'Web', '2021', 'employee-management-landing.webp', 'Concept'),
          ('a1', '4/3', '', 'Assistant UI Kit', 'Mobile', '2019', 'assistant-ui-kit.webp', 'Client project'),   # made at Itechnotion for a client's assistant app
-         ('a2', '4/3', '', 'Gospel JA fm', 'Mobile', '2020', 'gospel-ja-fm.webp', 'Client project')]   # 8th field: optional badge shown after the name
+         ('a2', '4/3', '', 'Gospel JA fm', 'Mobile', '2020', 'gospel-ja-fm.webp', 'Client project'),
+         ('o1', '4/5', '', 'Oneclick 3D Logo', 'Branding', '2021', 'oneclick-3d-logo.webp')]   # 2D logo turned 3D for Oneclick's website redesign   # 8th field: optional badge shown after the name
 EXPAND = '<path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/>'
 CHEV_L, CHEV_R = '<path d="m15 18-6-6 6-6"/>', '<path d="m9 18 6-6-6-6"/>'
 
@@ -278,7 +279,7 @@ work = head('Work · Vasu Gondaliya', 'A running collection of design work by Va
 """ + TAIL
 
 # ---------------- INFO ----------------
-SERV = [('Product Design', 'End-to-end flows and screens for web and mobile, from first sketch to shipped UI, for fintech and enterprise teams.'),
+SERV = [('Product Design', 'End-to-end flows and screens for web and mobile, from first sketch to shipped UI, across fintech, enterprise, health and AI products.'),
         ('Design Systems', 'Component libraries, tokens and documentation that keep many screens and many engineers consistent.'),
         ('Design in Code with AI', 'Building the designed UI in code with Claude Code, Claude Design and Figma MCP, then auditing what shipped.'),
         ('Research &amp; Review', 'User research, usability testing and design reviews, plus interviewing and mentoring designers.')]
@@ -314,7 +315,7 @@ svc = ''.join(f'<div class="svc"><h3>{i+1}. {t}</h3><p>{d}</p></div>' for i, (t,
 tools = ''.join(f'<div class="tool"><div><b>{t}</b><small>{d}</small></div><span class="tile">{"".join(brand(i) for i in ics)}</span></div>' for t, d, ics in TOOLS)
 exp = ''.join(f'<div class="exp"><div><h3>{t}</h3><div class="meta">{c}<br><span>{d}</span></div></div><p>{x}</p></div>' for i, (t, c, d, x) in enumerate(EXP))
 aw = ''.join(aw_row(*r) for r in AW)
-info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, with 7 years in fintech and enterprise products. Experience, skills, tools and awards, and how he designs in code with AI.', URL['about']) + '<body>\n' + nav('About') + f'''
+info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, with 7 years across fintech, enterprise, health and AI products. Experience, skills, tools and awards, and how he designs in code with AI.', URL['about']) + '<body>\n' + nav('About') + f'''
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">About Me.</h1>
@@ -325,8 +326,8 @@ info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, wi
 </aside>
 <section class="col-c">
 <div class="prose">
-<p class="h-lead" style="color:var(--fg)">I'm Vasu, a product designer based in Ahmedabad, India.</p>
-<p class="h-lead" style="color:var(--fg)">I design fintech and enterprise products, from design systems to shipped UI, and now build that UI in code with AI agents.</p>
+<p class="h-lead" style="color:var(--fg)">I'm Vasu, a product designer in Ahmedabad. I studied computer engineering, started out designing logos and mobile apps, then moved into product design.</p>
+<p class="h-lead" style="color:var(--fg)">Since then I've kept landing in new domains, from trading apps to enterprise platforms, and learning each one fast. Off screen, I've stood on stage at a natural bodybuilding show, and won on my debut.</p>
 <p>Over 7 years I have designed the web app 10,000+ Angel One partner brokers use every day, the whole Ventura Securities product for 100,000+ active customers, and Ajmera's in-house AI-powered platform as its sole designer. <span class="fill">fill: one line on how you work with PMs and engineers</span></p>
 <div class="ph" style="aspect-ratio:615/346;margin-top:40px"><span>Optional: 60-second video walkthrough, or a photo of you at work</span></div>
 <div class="block"><h2 class="h-sec">What I do</h2>{svc}</div>
