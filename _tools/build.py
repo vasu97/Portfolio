@@ -175,8 +175,6 @@ PROJECTS = [
       chips=['<span class="badge g">Live</span>', '<span class="badge">10,000+ partner brokers</span>']),
  dict(key='ventura', t='Ventura Securities', d='A website, trading web app and mobile app, with one design system behind all three.', y='2022–23', ph='Screenshot: trading web app + phone mockup', href='https://venturasecurities.com',
       chips=['<span class="badge g">Live</span>', '<span class="badge">100,000+ active customers</span>', '<span class="badge">4.4 on Google Play</span>']),
- dict(key='avataar', t='Avataar Capture', d='A mobile app that turns a real object into a 3D model with a phone.', y='2022–23', ph='Screenshot: capture flow on three phones', href=None,
-      chips=['<span class="badge">Complete mobile app</span>', '<span class="badge">Avataar: 3.5x conversion in AR</span>']),
  dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', href=None,
       chips=['<span class="badge g">Live</span>', '<span class="badge">Webflow build</span>']),
  dict(key='ajmera', t="Ajmera's AI-powered platform", d='Assets, service and spaces on web and mobile. Sole designer, then built it in code with AI agents.', y='2023–26', ph='Blurred or redrawn screens only (NDA)', href=None,
@@ -212,7 +210,7 @@ COPYRIGHT = '<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24
 STATUS = '<span class="status"><span class="dot"></span><span>Open to work</span></span>'
 
 # ---------------- HOME ----------------
-home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years across fintech, enterprise, health and AI products. Selected work: Angel One NXT 2.0, Ventura Securities, Avataar Capture and NutriHQ.', URL['home']) + '<body>\n' + nav('Home') + f'''
+home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years across fintech, enterprise, health and AI products. Selected work: NutriHQ, Angel One NXT 2.0 and Ventura Securities.', URL['home']) + '<body>\n' + nav('Home') + f'''
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Hello!<br>I'm Vasu.</h1>
@@ -225,7 +223,7 @@ home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years
 <section class="col-c">
 <p class="intro h-lead has-logos"><b>Product designer</b> with 7 years across fintech, enterprise, health and AI products. Often the only designer on the team, I own the work from first sketch to shipped UI, and now build it in code with AI agents.</p>
 {logos()}
-<div class="sec-head"><h2 class="lbl" style="margin:0">Selected work</h2><span class="lbl">(6)</span></div>
+<div class="sec-head"><h2 class="lbl" style="margin:0">Selected work</h2><span class="lbl">({len(PROJECTS)})</span></div>
 {''.join(card(p, 'h') for p in PROJECTS)}
 </section>
 <div class="col-f">{foot()}</div>
