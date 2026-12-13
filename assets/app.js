@@ -480,3 +480,43 @@
     b.setAttribute('aria-expanded',String(open)); t.classList.toggle('clamped',!open);
   });
 })();
+
+/* Case studies, desktop: if a sticky side column is taller than the window, let it scroll with the page
+   and stick when its bottom reaches the window bottom (one scroll, nothing cut off). Columns that fit are left alone. */
+(function(){
+  if(!document.body.classList.contains('case')) return;
+  var cols=[].slice.call(document.querySelectorAll('.case .col-l,.case .col-r')); if(!cols.length) return;
+  var mq=matchMedia('(min-width:1200px)'), raf=0;
+  function fit(){
+    raf=0;
+    cols.forEach(function(c){
+      c.classList.remove('tall'); c.style.removeProperty('--stick');
+      if(!mq.matches || c.scrollHeight<=c.clientHeight+1) return;
+      c.classList.add('tall');
+      c.style.setProperty('--stick', (window.innerHeight-c.offsetHeight)+'px');
+    });
+  }
+  function soon(){ if(!raf) raf=requestAnimationFrame(fit); }
+  fit();
+  window.addEventListener('resize', soon);
+  window.addEventListener('load', soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+  if(mq.addEventListener) mq.addEventListener('change', soon);
+})();
+
+/* Case-study screenshot rows: when a label is wider than its screenshot's frame, stack that row one under another.
+   Rows whose labels fit stay side by side. Rows of phone screens are handled in CSS. */
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('.cs-row.two:not(.phones)')); if(!rows.length) return;
+  var raf=0;
+  function fit(){ raf=0;
+    rows.forEach(function(r){ r.classList.remove('stack'); });
+    rows.forEach(function(r){
+      var tight=[].some.call(r.querySelectorAll('.cs-open'), function(o){
+        var b=o.querySelector('.badge'); if(!b||getComputedStyle(b).display==='none') return false;
+        return o.getBoundingClientRect().right-b.getBoundingClientRect().right<8; });
+      if(tight) r.classList.add('stack'); }); }
+  function soon(){ if(!raf) raf=requestAnimationFrame(fit); }
+  fit(); window.addEventListener('resize', soon); window.addEventListener('load', soon);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();

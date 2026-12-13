@@ -140,7 +140,7 @@ def nav(cur):
 <button class="btn ib menu-btn" aria-label="Menu" aria-expanded="false">{svg(I['menu'])}</button>
 </div></div>
 </header>
-<div class="sheet">{sheet}<div class="sheet-cta">{lets_talk('sm')}<a class="btn p sm" href="{RESUME}" download>{svg(I['dl'])}Resume</a></div></div>
+<div class="sheet" data-lenis-prevent>{sheet}<div class="sheet-cta">{lets_talk('sm')}<a class="btn p sm" href="{RESUME}" download>{svg(I['dl'])}Resume</a></div></div>
 '''
 
 def foot(marquee=True):
@@ -518,14 +518,14 @@ def case_link(p):
     c = CASES.get(p['key'])
     return c['url'] if c else URL['home']
 
-def prev_next(key):
-    order = [p for p in PROJECTS if not (p['href'] or '').startswith('http')]  # live sites open outside, not case studies
+def prev_next(key, where='side'):   # 'side': right column (3-column desktop); 'end': end of the story (narrower layouts)
+    order = [p for p in PROJECTS if not (p['href'] or '').startswith('http') and p['key'] in CASES]  # only projects with a live case study page
     i = next(n for n, p in enumerate(order) if p['key'] == key)
     prv = order[i - 1] if i > 0 else None
     nxt = order[i + 1] if i + 1 < len(order) else None
     l = tlink('Previous', case_link(prv), 'left', sub=prv['t']) if prv else '<span></span>'
     r = tlink('Next', case_link(nxt), 'right', after=True, cls='end', sub=nxt['t']) if nxt else ''
-    return f'<nav class="pn" aria-label="More case studies">{l}{r}</nav>'
+    return f'<nav class="pn pn-{where}" aria-label="More case studies">{l}{r}</nav>'
 
 def cs_figs(key, figs):   # case study screenshots: each opens full size in the shared viewer
     def one(f, alt, badge, kind='', cap='', lab=''):
@@ -542,7 +542,7 @@ def cs_figs(key, figs):   # case study screenshots: each opens full size in the 
             continue
         rows, cap, lab = f
         def row(r):   # one shot full width; two or more side by side (--n sets the column count past two)
-            cls = ' two' if len(r) > 1 else ''
+            cls = (' two' if len(r) > 1 else '') + (' phones' if len(r) > 1 and all(len(im) > 3 and im[3] == 'phone' for im in r) else '')
             n = f' style="--n:{len(r)}"' if len(r) > 2 else ''
             return f'<div class="cs-row{cls}"{n}>' + ''.join(one(*im, cap=cap, lab=lab) for im in r) + '</div>'
         rr = ''.join(row(r) for r in rows)
@@ -573,6 +573,7 @@ def case_page(key):
 <section class="col-c">
 <p class="h-lead" style="padding:var(--lead-top) var(--cx) 0">{c['lead']}</p>
 {shots}
+{prev_next(key, 'end')}
 <div style="height:48px"></div>
 </section>
 <div class="col-f">{foot()}</div>

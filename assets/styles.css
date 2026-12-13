@@ -189,6 +189,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .story h3{margin:0 0 6px}
 .story p{margin:0 0 24px;color:var(--fgl);line-height:1.45}
 .pn{display:flex;justify-content:space-between;gap:12px}
+.pn-end{display:none}   /* Previous/Next at the end of the story: only when the right column has merged into the page (<1200) */
 .story p a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--bdx);text-underline-offset:2px}
 .story p a:hover{text-decoration-color:var(--fg)}
 .cs-quote{margin:-8px 0 24px;padding-left:14px;border-left:2px solid var(--brand)}
@@ -200,7 +201,12 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .cs-sec{margin:0 0 -24px;color:var(--fgx)}
 .cs-sec:not(:first-child){margin-top:24px}
 .cs-rows{display:flex;flex-direction:column;gap:8px}
+.cs-rows{container-type:inline-size}
+/* A row of phone screens: when the row is too narrow for each phone's label to fit inside its frame (tablet, and the
+   narrowest desktop widths), stack the phones one under another. Phones (<768) hide those labels, so they stay as they are. */
+@media (min-width:768px){@container (max-width:515px){.cs-row.two.phones{grid-template-columns:minmax(0,1fr)}.cs-row.two.phones .cs-open img{width:calc((100cqi - 16px) / 3 - 28px);margin:0 auto}}}   /* frame full width; phone keeps the size it had in the row */
 .cs-row.two{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
+.cs-row.two.stack{grid-template-columns:minmax(0,1fr)}   /* set by app.js when a label is too long for its half of the row */
 .cs-open{all:unset;box-sizing:border-box;display:block;position:relative;cursor:zoom-in;padding:22px;background:var(--frame);border:1px solid transparent;border-radius:12px;transition:background-color .2s}
 .cs-row.two .cs-open{padding:14px;border-radius:10px}
 .cs-open img{width:100%;height:auto;border-radius:6px;box-shadow:var(--shot-sh)}
@@ -237,6 +243,8 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
   .photo{width:150px}
   .case .layout,.shots-pg .layout{grid-template-areas:"l r" "l c" "l f"}
   .case .col-r,.shots-pg .col-r{border-top:0;border-bottom:1px solid var(--bd);padding-top:clamp(40px,10vh,96px)}
+  .pn-side{display:none}
+  .pn-end{display:flex;margin:56px var(--cx) 0;padding-top:24px;border-top:1px solid var(--bd)}
 }
 
 /* ================= PHONE (<768) ================= */
@@ -247,7 +255,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
   .links,.nav-r .lt{display:none}
   .nav-r{padding:0}
   .menu-btn{display:inline-flex}
-  .sheet{position:fixed;top:var(--nav);left:0;right:0;z-index:49;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 12px 16px;display:none;flex-direction:column}
+  .sheet{position:fixed;top:var(--nav);left:0;right:0;bottom:0;z-index:49;background:var(--bg);padding:8px 12px 16px;display:none;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
   .sheet a{padding:12px 0;border-bottom:1px solid var(--bd);font:600 20px/1.2 var(--fh);letter-spacing:-0.02em}
   .sheet-cta{display:flex;gap:8px;margin-top:14px}
   .sheet .sheet-cta .btn{padding:0 12px;border-bottom:1px solid var(--bds);font:500 13px/1 var(--fb);letter-spacing:0}
@@ -259,6 +267,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
   .col-l,.col-r,.col-c,.col-f{align-self:stretch}
   .col-l .grow{display:none}
   .h-xl{font-size:48px}
+  .col-l .me{margin-top:24px}   /* About: space between the heading and the photo (the spacer that does this on wider screens is hidden here) */
   .status.m-only{display:inline-flex;margin-top:16px}
   .col-r .status{display:none}
   .soc{flex-direction:row;margin:14px 0 24px}
@@ -466,7 +475,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .aw-n{display:block;margin-top:2px;line-height:14px;color:var(--fgx);transition:opacity .2s ease}
 .aw-x{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 .aw-x>div{min-height:0;overflow:hidden}
-.aw-strip{display:flex;gap:8px;justify-content:flex-end;padding:2px 0 10px}
+.aw-strip{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:2px 0 10px}   /* a poster that does not fit drops to the next row */
 .aw.has-p{flex-wrap:wrap;row-gap:0}
 .aw.has-p>.aw-x{flex:0 0 100%}
 .aw-th{height:110px;padding:0;border:0;border-radius:5px;background:var(--s200) center/cover no-repeat;box-shadow:0 0 0 1px var(--bd);cursor:zoom-in;transition:translate .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
@@ -542,3 +551,7 @@ a.tl:focus-visible,.tl-b:focus-visible{outline:2px solid var(--pr);outline-offse
 .rec-logo img{width:34px;height:auto;filter:brightness(0) invert(1);opacity:.62}
 [data-theme=light] .rec-logo img{filter:brightness(0);opacity:.55}
 .rec-who a{margin-left:auto;flex:none;align-self:center;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--fg);text-decoration:underline;text-decoration-color:var(--bdx);text-underline-offset:3px}
+
+/* Case studies, desktop: a side column taller than the window scrolls with the page and sticks once its end is in view.
+   app.js adds .tall and --stick only when the column's content does not fit; columns that fit are untouched. */
+@media (min-width:1200px){.case .col-l.tall,.case .col-r.tall{height:auto;top:var(--stick)}}
