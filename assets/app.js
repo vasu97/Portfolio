@@ -470,3 +470,13 @@
   new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open', 'class'] });
   document.querySelectorAll('dialog').forEach(function(d){ d.setAttribute('data-lenis-prevent', ''); });
 })();
+
+/* About: recommendation. Without JS the full text shows; with JS it is clamped behind "Show more". */
+(function(){
+  var t=document.getElementById('rec-t'), b=document.querySelector('.rec-more'); if(!t||!b) return;
+  t.classList.add('clamped'); b.hidden=false;
+  b.addEventListener('click',function(){
+    var open=b.getAttribute('aria-expanded')!=='true';
+    b.setAttribute('aria-expanded',String(open)); t.classList.toggle('clamped',!open);
+  });
+})();

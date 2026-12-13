@@ -316,6 +316,19 @@ SERV = [('Product Design', 'End-to-end flows and screens for web and mobile, fro
 TOOLS = [('Figma', 'Variables, auto layout, prototyping', ['figma']), ('Claude Code', 'Building designed UI in code', ['claude']), ('Claude Design', 'Design exploration with AI', ['claude']),
          ('Figma MCP', 'Design-to-code handoff for AI agents', ['figma']), ('Webflow', 'No-code websites', ['webflow']), ('Framer', 'No-code websites', ['framer']),
          ('FigJam', 'Workshops and flows', ['figma']), ('Jira', 'Delivery with engineering', ['jira']), ('Illustrator / Photoshop', 'Graphics and imagery', ['adobeillustrator']), ('After Effects / Spline', 'Motion and 3D', ['adobeaftereffects'])]
+# LinkedIn recommendation, word for word (12 Dec 2023). Writer shown by role only for now (no name or photo).
+REC_URL = 'https://www.linkedin.com/in/vasu97/details/recommendations/'
+REC = [('', "I highly recommend Vasu as a skilled and versatile designer with a strong focus on ownership, Figma expertise, design systems, and mentoring other designers"),
+       ('Design Systems', 'Really skilled and understanding existing products, gaps in systems, defining and documenting guidelines, grooming designers and auditing systems have been followed by the designer and also upgraded periodically based on needs.'),
+       ('Mentoring', 'Very patient and motivated to mentor and groom designers, particularly with figma basics. Explaining concepts in depth. He also makes certain that his learning is not curtailed by keeping up with industry standards.'),
+       ('', 'Overall a good collaborator, who is self driven when it needs to.He is a valuable asset to any team and I would not hesitate to recommend them to anyone.')]
+def rec_block():
+    body = ''.join((f'<h3 class="lbl">{h}</h3>' if h else '') + f'<p{" class=lead" if i == 0 else ""}>{"&#8220;" if i == 0 else ""}{t}{"&#8221;" if i == len(REC) - 1 else ""}</p>' for i, (h, t) in enumerate(REC))
+    return f'''<div class="block"><h2 class="h-sec">Kind words</h2><p class="rec-sub">From people I've worked with.</p>
+<figure class="rec"><blockquote class="rec-t" id="rec-t" cite="{REC_URL}">{body}</blockquote>
+<button class="rec-more" type="button" aria-expanded="false" aria-controls="rec-t" hidden><span class="op">Show more</span><span class="cl">Show less</span></button>
+<figcaption class="rec-who"><span class="rec-logo"><img src="/assets/logos/thence.svg" alt="Thence" width="34" height="12"></span><span><b>Head of Design at Thence</b><small>Recommendation on LinkedIn · <span class="nw">12 Dec 2023</span></small></span><a href="{REC_URL}" target="_blank" rel="noopener">View<span class="sr-only"> on LinkedIn (opens in a new tab)</span>{svg(I['arrow-up-right'], 12)}</a></figcaption></figure></div>'''
+
 EXP = [('Senior Product Designer', 'Ajmera Infotech Private Limited', 'Dec 2023 – Dec 2026', "Sole designer who shipped Ajmera's in-house AI-powered platform on web and mobile, then built the designs in code with AI agents, alongside 2 PMs and 20 engineers."),
        ('UI &amp; Webflow Designer', 'Thence: A Product Success Company', 'Mar 2022 – Dec 2023', 'Designed Angel One NXT 2.0, the whole Ventura Securities product and Avataar Capture; built thence.co in Webflow; mentored 3 junior designers.'),
        ('UI/UX Designer', 'Oneclick IT Consultancy', 'Dec 2020 – Feb 2022', 'Sole designer in cross-functional teams; redesigned the company website and started a weekly design review practice.'),
@@ -359,10 +372,10 @@ info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, wi
 <p class="h-lead" style="color:var(--fg)">I'm Vasu, a product designer in Ahmedabad. I studied computer engineering, began my career designing mobile apps and brand identities, and grew into product design.</p>
 <p class="h-lead" style="color:var(--fg)">Since then I've kept landing in new domains, from trading apps to enterprise platforms, and learning each one fast. Off screen, I've stood on stage at a natural bodybuilding show, and won on my debut.</p>
 <p>Over 7 years I have designed the web app used by Angel One's network of 21,000+ partner brokers, the whole Ventura Securities product for 100,000+ active customers, and Ajmera's in-house AI-powered platform as its sole designer.</p>
-<div class="ph" style="aspect-ratio:615/346;margin-top:40px"><span>Optional: 60-second video walkthrough, or a photo of you at work</span></div>
 <div class="block"><h2 class="h-sec">What I do</h2>{svc}</div>
 <div class="block"><h2 class="h-sec" style="margin-bottom:14px">Software Stack</h2><div class="tools-grid">{tools}</div></div>
 <div class="block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 class="h-sec" style="margin:0">Experience</h2><a class="btn" href="{RESUME}" download>{svg(I['dl'])}Resume</a></div>{exp}</div>
+{rec_block()}
 <div style="height:48px"></div>
 </div>
 </section>
