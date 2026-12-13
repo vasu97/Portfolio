@@ -180,7 +180,7 @@ PROJECTS = [
       chips=['<span class="badge g">Live</span>', '<span class="badge">50% more efficient cleaning</span>']),
  dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', img='/assets/shots/thence/home-card.webp?v=3', alt='Collage of thence.co pages: homepage hero, case study, careers and footer', href='https://www.thence.digital',
       chips=['<span class="badge g">Live</span>', '<span class="badge">Webflow build</span>']),
- dict(key='ajmera', nda=True, t="Ajmera's AI-powered platform", d='Assets, service and spaces on web and mobile. Sole designer, then built it in code with AI agents.', y='2023–26', ph='Blurred or redrawn screens only (NDA)', href=None,
+ dict(key='ajmera', nda=True, t="Ajmera's AI-powered platform", d='Assets, service and spaces on web and mobile. Sole designer, then built it in code with AI agents.', y='2023–26', ph='Blurred or redrawn screens only (NDA)', img='/assets/shots/ajmera/home-card.webp?v=2', alt='Blurred home dashboard of an asset management web app (under NDA)', href=None,
       chips=[f'<span class="badge">{svg(I["lock"], 11)}NDA</span>', '<span class="badge">Sole designer</span>', '<span class="badge">Coming soon</span>']),
 ]
 
