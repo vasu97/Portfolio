@@ -6,6 +6,12 @@
   const setTheme = t => { root.dataset.theme = t; localStorage.setItem('vg-theme', t); };
   document.querySelectorAll('[data-theme-toggle]').forEach(b => b.addEventListener('click', () =>
     setTheme(root.dataset.theme === 'light' ? 'dark' : 'light')));
+  /* no choice saved yet: follow the system theme, live */
+  const sys = window.matchMedia && matchMedia('(prefers-color-scheme: light)');
+  if (sys) sys.addEventListener('change', e => {
+    let saved = null; try { saved = localStorage.getItem('vg-theme'); } catch (_) {}
+    if (!saved) root.dataset.theme = e.matches ? 'light' : 'dark';
+  });
 
   /* ---------- clock (Ahmedabad time) ---------- */
   const clock = document.getElementById('clock');

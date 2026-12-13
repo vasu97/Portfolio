@@ -109,7 +109,7 @@ addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. vasu97.site">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{{var t=localStorage.getItem('vg-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
 {f'<link rel="canonical" href="{SITE}{path}">' if index else '<meta name="robots" content="noindex">'}
@@ -167,7 +167,7 @@ def socials(row=False):
 
 
 def contact(extra=''):
-    return f'''<div class="contact"><div><a class="em" href="mailto:{EMAIL}"><span>{EMAIL}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I['arrow-up-right']}</svg></a></div>{extra}</div>'''
+    return f'''<div class="contact"><div><a class="em" href="mailto:{EMAIL}"><span>{EMAIL.split('@')[0]}@<wbr><span class="nw">{EMAIL.split('@')[1]}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I['arrow-up-right']}</svg></span></span></a></div>{extra}</div>'''
 
 PROJECTS = [
  dict(key='nutrihq', t='NutriHQ', d='A free diet-planning web app for dietitians and coaches, designed and built end to end with AI agents.', y='2026', ph='Screenshot: NutriHQ meal plan builder', img='/assets/shots/nutrihq/home-card.webp', alt='NutriHQ client app on a phone in front of the coach dashboard', href='/projects/nutrihq',
@@ -213,9 +213,9 @@ TAIL = f'''<script src="/assets/vendor/lenis.min.js"></script>
 <script src="/assets/app.js?v={VER}"></script>
 </body></html>'''
 # Home and Info share one photo component: soft-lens reveal, click swaps the title under it.
-PHOTO = '''<div class="ph photo has-img lens" data-src="/assets/vasu-photo.jpg" data-reveal="/assets/vasu-stage.jpg?v=face" style="background-image:url(/assets/vasu-photo.jpg)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''
+PHOTO = '''<div class="ph photo has-img lens" data-src="/assets/vasu-photo.jpg" data-reveal="/assets/vasu-stage.jpg?v=face" style="background-image:url(/assets/vasu-photo.jpg)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''
 IDENT = '''<div class="ident"><span class="role"><span class="role-a">Product Designer</span><span class="role-b" aria-hidden="true">Natural Bodybuilder</span></span><br>Based in Ahmedabad, India<br><span class="mut">2026</span></div>'''
-COPYRIGHT = '<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.83 14.83a4 4 0 1 1 0-5.66"/></svg><span class="sr-only">Copyright </span>2026</span>'
+COPYRIGHT = '<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.83 14.83a4 4 0 1 1 0-5.66"/></svg><span class="sr-only">Copyright </span>2026</span>'
 STATUS = '<span class="status"><span class="dot"></span><span>Open to work</span></span>'
 
 # ---------------- HOME ----------------
@@ -358,7 +358,7 @@ svc = ''.join(f'<div class="svc"><h3>{i+1}. {t}</h3><p>{d}</p></div>' for i, (t,
 tools = ''.join(f'<div class="tool"><div><b>{t}</b><small>{d}</small></div><span class="tile">{"".join(brand(i) for i in ics)}</span></div>' for t, d, ics in TOOLS)
 exp = ''.join(f'<div class="exp"><div><h3>{t}</h3><div class="meta">{c}<br><span>{d}</span></div></div><p>{x}</p></div>' for i, (t, c, d, x) in enumerate(EXP))
 aw = ''.join(aw_row(*r) for r in AW)
-info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, with 7 years across fintech, enterprise, health and AI products. Experience, skills, tools and awards, and how he designs in code with AI.', URL['about']) + '<body>\n' + nav('About') + f'''
+info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, with 7 years across fintech, enterprise, health and AI products. Experience, skills, tools, awards and kind words.', URL['about']) + '<body>\n' + nav('About') + f'''
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">About Me.</h1>
@@ -393,7 +393,7 @@ info = head('About · Vasu Gondaliya', 'Product designer in Ahmedabad, India, wi
 # ---------------- CASE STUDIES ----------------
 # Text link: the one quiet link style (after supabase.com's "Back" link). Used for Back, Previous and Next.
 def tlink(label, href=URL['home'], icon=None, after=False, cls='', attrs='', sub=''):
-    ic = svg(I[icon], 16).replace('stroke-width="1.5"', 'stroke-width="2"') if icon else ''
+    ic = svg(I[icon], 16) if icon else ''
     body = f'{label}{ic}' if after else f'{ic}{label}'
     if sub:  # label row plus a muted line under it (Previous / Next)
         return f'<a class="tl-b{(" " + cls) if cls else ""}" href="{href}"{attrs}><span class="tl">{body}</span><small>{sub}</small></a>'
@@ -405,7 +405,7 @@ CASES = {
  'nutrihq': dict(
     file='projects/nutrihq.html', url='/projects/nutrihq',
     title='NutriHQ case study · Vasu Gondaliya',
-    desc='Case study: NutriHQ, the web app dietitians, nutritionists and coaches use to run their client work in one place. Designed and built solo by Vasu Gondaliya, 2026.',
+    desc='Case study: NutriHQ, the web app dietitians, nutritionists and coaches use to run their client work in one place. Designed and built solo by Vasu Gondaliya.',
     h1='NutriHQ',
     short='The web app dietitians, nutritionists and coaches use to run their client work in one place.',
     meta=[('Year', 'year', '2026'), ('Client', 'client', 'NutriHQ (my own product)'),
@@ -430,7 +430,7 @@ CASES = {
     file='projects/angel-one.html', url='/projects/angel-one',
     old='case-angel-one.html',   # earlier address: build writes a redirect stub there
     title='Angel One NXT 2.0 case study · Vasu Gondaliya',
-    desc='Case study: Angel One NXT 2.0, the web app Angel One’s Authorised Persons use to track their clients, find business and see their revenue. UI design by Vasu Gondaliya at Thence, 2022–23.',
+    desc='Case study: Angel One NXT 2.0. Vasu Gondaliya built its component library and design system at Thence and designed most of the web app, 2022–23.',
     h1='Angel One<br>NXT 2.0',
     short='The web app Angel One’s Authorised Persons use to track their clients, find business and see their revenue.',
     meta=[('Year', 'year', '2022–23'), ('Client', 'client', 'Angel One (via Thence)'),
@@ -465,7 +465,7 @@ CASES = {
  'asepsis': dict(
     file='projects/asepsis-cleaning-excellence.html', url='/projects/asepsis-cleaning-excellence',
     title='Asepsis Cleaning Excellence case study · Vasu Gondaliya',
-    desc='Case study: Asepsis Cleaning Excellence, the tablet app on every cleaning trolley and the dashboard supervisors use to see every room’s clean live, in Australian aged care homes. Designed end to end by Vasu Gondaliya, 2020.',
+    desc='Case study: Asepsis Cleaning Excellence, tablet and web apps for cleaning in Australian aged care homes. Asepsis saw a 50% improvement in cleaning efficiency.',
     h1='Asepsis<br>Cleaning<br>Excellence',
     short='The tablet app on every cleaning trolley, and the dashboard supervisors use to see every room’s clean live, in Australian aged care homes.',
     meta=[('Year', 'year', '2020'), ('Client', 'client', 'Asepsis, Australia'),
