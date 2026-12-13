@@ -131,7 +131,7 @@
   let cur = 0, opener = null;
   // fit each shot's box to its real image once one is set (data-src or edit-mode upload)
   const fit = ph => {
-    const u = /url\(["']?(.*?)["']?\)/.exec(ph.style.backgroundImage || '');
+    const u = /url\(["']?(.*?)["']?\)/.exec(ph.style.backgroundImage || getComputedStyle(ph).backgroundImage || '');   // the copy this screen already loaded
     if (!u || !ph.classList.contains('has-img')) return;
     const im = new Image();
     im.onload = () => { ph.style.aspectRatio = `${im.naturalWidth}/${im.naturalHeight}`; ph.dataset.ar = ph.style.aspectRatio; };
@@ -147,7 +147,7 @@
     const s = shots[cur], ph = s.querySelector('.ph');
     const has = ph.classList.contains('has-img');
     img.classList.toggle('has-img', has);
-    img.style.backgroundImage = has ? ph.style.backgroundImage : '';
+    img.style.backgroundImage = !has ? '' : ph.dataset.full ? `url("${ph.dataset.full}")` : ph.style.backgroundImage;   // viewer: full-size original
     img.style.setProperty('--ar', ph.style.aspectRatio || '16/10');
     img.querySelector('span').textContent = ph.textContent;
     img.setAttribute('role', 'img');

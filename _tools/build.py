@@ -17,6 +17,25 @@ def webp_size(path):   # width and height from a .webp header (lossy, lossless o
         n = int.from_bytes(d[21:25], 'little'); return 1 + (n & 0x3FFF), 1 + ((n >> 14) & 0x3FFF)
     return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
 
+
+# Responsive images: _tools/resize_images.py writes NAME-1080.webp (phones) and NAME-1600.webp (tablet and desktop)
+# next to each large screenshot. The viewer always opens the original, so zoom stays sharp.
+def _variant(src, w):
+    src = src.split('?')[0]   # covers carry a ?v= cache key; the copies are new files and need none
+    if not src.endswith('.webp'): return None
+    v = src[:-5] + f'-{w}.webp'
+    return v if os.path.exists(os.path.join(OUT, v.lstrip('/'))) else None
+
+def bg(src):   # inline style for a background image: phones and desktop each get the right copy (see .ri in styles.css)
+    sm, md = _variant(src, 1080), _variant(src, 1600)
+    return f'--img:url({src})' + (f';--img-md:url({md})' if md else '') + (f';--img-sm:url({sm})' if sm else '')
+
+def srcset(src):   # srcset attribute for an <img>; empty when the image has no smaller copies
+    vs = [(v, w) for w in (1080, 1600) if (v := _variant(src, w))]
+    if not vs: return ''
+    full = webp_size(os.path.join(OUT, src.split('?')[0].lstrip('/')))[0]
+    return ' srcset="' + ', '.join(f'{v} {w}w' for v, w in vs) + f', {src} {full}w"'
+
 def svg(p, s=14):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 # Brand marks from Simple Icons (CC0, simpleicons.org): the real logos, drawn in the text colour.
@@ -189,17 +208,17 @@ def card(p, pfx):
     href = f' href="{p["href"]}"' + (' target="_blank" rel="noopener"' if p['href'] and p['href'].startswith('http') else '') if p['href'] else ''
     go = f'<span class="go">{svg(I["ur"], 13)}</span>' if p['href'] else ''
     # A real cover image when the project has one, otherwise the labelled placeholder
-    media = (f'<div class="ph ratio-43 has-img" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></div>'
+    media = (f'<div class="ph ratio-43 has-img ri" role="img" aria-label="{p["alt"]}" style="{bg(p["img"])}"></div>'
              if p.get('img') else f'<div class="ph ratio-43"><span>{p["ph"]}</span></div>')
     # Work under NDA: the cover stays blurred with an "Under NDA" pill on it (Ajmera)
     if p.get('nda'):
-        cover = (f'<i class="im" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></i>'
+        cover = (f'<i class="im ri" role="img" aria-label="{p["alt"]}" style="{bg(p["img"])}"></i>'
                  if p.get('img') else '<i class="im" aria-hidden="true"></i>')
         media = (f'<div class="ph ratio-43 nda{" has-img" if p.get("img") else ""}">{cover}'
                  f'<span class="nda-pill">{svg(I["lock"], 13)}Under NDA</span></div>')
     # A card that links to the client's own live site: on hover the cover blurs and a primary "View live" button shows
     if p['href'] and p['href'].startswith('http'):
-        cover = (f'<i class="im" role="img" aria-label="{p["alt"]}" style="background-image:url({p["img"]})"></i>'
+        cover = (f'<i class="im ri" role="img" aria-label="{p["alt"]}" style="{bg(p["img"])}"></i>'
                  if p.get('img') else f'<i class="im" aria-hidden="true"></i><span>{p["ph"]}</span>')
         media = (f'<div class="ph ratio-43 ext{" has-img" if p.get("img") else ""}">{cover}'
                  f'<span class="btn p sm live">View live{svg(I["ur"], 14)}<span class="sr-only">, opens {p["t"].rstrip(":")}&#39;s website in a new tab</span></span></div>')
@@ -275,7 +294,7 @@ SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first a
 def shot(i, k, ar, ph, t, m, y='Year', img=None, badge=None):   # y: year ('Year' = placeholder); img: file in assets/shots/; badge: e.g. 'Client project'
     w, h = (int(x) for x in ar.split('/'))
     wide = ' wide' if w > h else ''
-    box = (f'<div class="ph shot-ph has-img" style="aspect-ratio:{ar};background-image:url(/assets/shots/{img})"><span>{t}</span></div>' if img
+    box = (f'<div class="ph shot-ph has-img ri" style="aspect-ratio:{ar};{bg('/assets/shots/' + img)}" data-full="/assets/shots/{img}"><span>{t}</span></div>' if img
            else f'<div class="ph shot-ph" style="aspect-ratio:{ar}"><span>{ph}</span></div>')      # landscape shots take the full row, square and portrait ones pair up
     return (f'<figure class="shot{wide}" data-type="{m}"><button class="shot-open" type="button" data-i="{i}" aria-label="Open {t} full size">'
             f'{box}'
@@ -533,7 +552,7 @@ def cs_figs(key, figs):   # case study screenshots: each opens full size in the 
         w, h = webp_size(os.path.join(OUT, src.lstrip('/')))   # real size: sets the page layout and the viewer's shape
         b = f'<span class="badge">{badge}</span>' if badge else ''
         return (f'<button class="cs-open{" " + kind if kind else ""}" type="button" data-full="{src}" data-t="{cap}" data-m="{lab}" data-b="{badge}" aria-label="Open {alt} full size">'
-                f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">{b}'
+                f'<img src="{src}"{srcset(src)} sizes="{"(max-width:767px) 50vw, 400px" if kind == "phone" else "(max-width:767px) 100vw, 720px"}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">{b}'
                 f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>')
     out = []
     for f in figs:
@@ -563,7 +582,7 @@ def case_page(key):
 {tlink('Back', URL['home'], 'left', cls='back', attrs=' data-back')}
 <h1 class="h-xl">{c['h1']}</h1>
 <div class="grow"></div>
-{f'<img class="thumb thumb-cover" src="{pj["img"]}" alt="{pj["alt"]}" width="1280" height="960" decoding="async">' if pj.get('img') else '<div class="ph thumb"><span>Thumb</span></div>'}
+{f'<img class="thumb thumb-cover" src="{pj["img"]}"{srcset(pj["img"])} sizes="(max-width:767px) 100vw, 400px" alt="{pj["alt"]}" width="1280" height="960" decoding="async">' if pj.get('img') else '<div class="ph thumb"><span>Thumb</span></div>'}
 <p class="short">{c['short']}</p>
 <div class="grow"></div>
 <div class="meta-list">

@@ -35,8 +35,7 @@ svg{flex:none}
 /* Mono labels: three shared styles (Source Code Pro). Every small mono label uses one of these. */
 .lbl,#clock,.fl,.ph,.pv figcaption,.aw-n,.lb-n{font-family:var(--fm);font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
 .cap .y,.shot-m,.cs-fig figcaption .m,.aw .yr,.exp .meta span{font-family:var(--fm);font-size:12px;font-weight:400;letter-spacing:.02em;text-transform:none}
-.disc li span:first-child,.shot-i,.filters .f-n,.filters .f-k,.lb kbd{font-family:var(--fm);font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:none}
-.disc li span:first-child{font-size:12px}
+.disc li span:first-child,.shot-i,.filters .f-n,.filters .f-k,.lb kbd{font-family:var(--fm);font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:none}
 .lbl{line-height:16px;color:var(--fgx)}
 .h-xl{font:600 clamp(44px,4.2vw,64px)/1 var(--fh);letter-spacing:-0.035em;margin:0}
 .h-lead{font:600 clamp(21px,1.85vw,26px)/1.12 var(--fh);letter-spacing:-0.025em;margin:0}
@@ -166,6 +165,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .tool small{color:var(--fgx);font-size:12px}
 .tile{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:28px;height:28px;padding:0 6px;border-radius:6px;border:1px solid var(--bds);background:var(--s300);color:var(--fgl);flex:none}
 .exp{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px 0;border-top:1px solid var(--bd)}
+.svc:last-child,.exp:last-child{padding-bottom:0} /* sections end on content, so every section gap reads 48px */
 .exp h3{font:500 16px/1.3 var(--fb);margin:0}
 .exp .meta{color:var(--fgx);font-size:12px;margin-top:4px}
 
@@ -565,3 +565,7 @@ a.tl:focus-visible,.tl-b:focus-visible{outline:2px solid var(--pr);outline-offse
   .aw-lk{padding-block:13.3px;margin:-10px 0 -3.3px}
   .ct-direct .row a:not(.btn){padding-block:12.4px;margin-block:-12.4px}
 }
+
+/* Responsive images: each screen loads a copy sized for it (build.py bg()); the viewer opens the original */
+.ph.has-img.ri,.ph.has-img .ri{background-image:var(--img-md,var(--img))}
+@media (max-width:767px){.ph.has-img.ri,.ph.has-img .ri{background-image:var(--img-sm,var(--img-md,var(--img)))}}
