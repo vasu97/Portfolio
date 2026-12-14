@@ -168,8 +168,8 @@ def foot(marquee=True):
 <div class="fl"><span>Crafted by <b>Vasu</b> using <b>Claude Code</b>, <span style="white-space:nowrap">pixel by pixel</span></span><span>Thanks for visiting · Happy <b data-day>Friday</b>!</span></div></footer>'''
 
 
-LOGOS = [('NutriHQ','nutrihq.svg',32,''),('Angel One','angelone.svg',24,''),('Ventura Securities','ventura-mono.svg',20,''),('entomo','entomo.svg',24,''),('Tandem Diabetes Care','tandem.svg',24,''),('Asepsis','asepsis.svg',28,''),('Avataar','avataar.png',23,''),('Ajmera Infotech','ajmera.svg',21,''),
-         ('Thence Digital','thence.svg',29,''),('OneClick IT Consultancy','oneclick-white.svg',25,''),('iTechNotion','itechnotion.svg',23,'')]
+LOGOS = [('NutriHQ','nutrihq.svg',23,''),('Angel One','angelone.svg',23,''),('Ventura Securities','ventura-mono.svg',18,''),('entomo','entomo.svg',23,''),('Tandem Diabetes Care','tandem.svg',24,''),('Asepsis','asepsis.svg',24,''),('Avataar','avataar.png',23,''),('Ajmera Infotech','ajmera.svg',25,''),
+         ('Thence Digital','thence.svg',27,''),('OneClick IT Consultancy','oneclick-white.svg',26,''),('iTechNotion','itechnotion.svg',23,'')]
 
 def logos():
     def row(hidden):
@@ -346,7 +346,7 @@ def rec_block():
     return f'''<div class="block"><h2 class="h-sec">Kind words</h2><p class="rec-sub">From people I've worked with.</p>
 <figure class="rec"><blockquote class="rec-t" id="rec-t" cite="{REC_URL}">{body}</blockquote>
 <button class="rec-more" type="button" aria-expanded="false" aria-controls="rec-t" hidden><span class="op">Show more</span><span class="cl">Show less</span></button>
-<figcaption class="rec-who"><span class="rec-logo"><img src="/assets/logos/thence.svg" alt="Thence" width="34" height="12"></span><span><b>Head of Design at Thence</b><small>Recommendation on LinkedIn · <span class="nw">12 Dec 2023</span></small></span><a href="{REC_URL}" target="_blank" rel="noopener">View<span class="sr-only"> on LinkedIn (opens in a new tab)</span>{svg(I['arrow-up-right'], 12)}</a></figcaption></figure></div>'''
+<figcaption class="rec-who"><span class="rec-logo"><img src="/assets/logos/thence.svg" alt="Thence" width="34" height="9"></span><span><b>Head of Design at Thence</b><small>Recommendation on LinkedIn · <span class="nw">12 Dec 2023</span></small></span><a href="{REC_URL}" target="_blank" rel="noopener">View<span class="sr-only"> on LinkedIn (opens in a new tab)</span>{svg(I['arrow-up-right'], 12)}</a></figcaption></figure></div>'''
 
 EXP = [('Senior Product Designer', 'Ajmera Infotech Private Limited', 'Dec 2023 – Dec 2026', "Sole designer who shipped Ajmera's in-house AI-powered platform on web and mobile, then built the designs in code with AI agents, alongside 2 PMs and 20 engineers."),
        ('UI &amp; Webflow Designer', 'Thence: A Product Success Company', 'Mar 2022 – Dec 2023', 'Designed Angel One NXT 2.0, the whole Ventura Securities product and Avataar Capture; built thence.co in Webflow; mentored 3 junior designers.'),

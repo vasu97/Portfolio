@@ -268,7 +268,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
   .col-l,.col-r,.col-c,.col-f{align-self:stretch}
   .col-l .grow{display:none}
   .h-xl{font-size:48px}
-  .col-l .me{margin-top:24px}   /* About: space between the heading and the photo (the spacer that does this on wider screens is hidden here) */
+  .col-l .me,.case-l .thumb{margin-top:24px}   /* About and case studies: space between the heading and the photo (the spacer that does this on wider screens is hidden here) */
   .status.m-only{display:inline-flex;margin-top:16px}
   .col-r .status{display:none}
   .soc{flex-direction:row;margin:14px 0 24px}
