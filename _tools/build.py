@@ -6,7 +6,41 @@ VER = hashlib.sha1(b''.join(open(os.path.join(OUT, 'assets', f), 'rb').read() fo
 # Page transitions (separate file). Cache-busted the same way once it exists; plain link until then.
 _T = os.path.join(OUT, 'assets', 'transitions.css')
 TRANS = '/assets/transitions.css' + (f'?v={hashlib.sha1(open(_T, "rb").read()).hexdigest()[:8]}' if os.path.exists(_T) else '')
-SITE = 'https://vasu97.site'
+# ============================================================================================================
+# MAKE IT YOURS: the site-wide settings. Change these first, then the content lists further down
+# (PROJECTS, SHOTS, SERV, TOOLS, EXP, AW, REC, CASES) and the images in assets/.
+# ============================================================================================================
+SITE = 'https://vasu97.site'                     # your live address, no trailing slash (also put the bare domain in CNAME)
+DOMAIN = SITE.split('://', 1)[1]
+LINKEDIN = 'https://linkedin.com/in/vasu97'
+GITHUB = 'https://github.com/vasu97'
+REC_URL = 'https://www.linkedin.com/in/vasu97/details/recommendations/'   # where "Kind words" links to
+RESUME = '/assets/Vasu-Gondaliya-Resume.pdf'      # your resume PDF in assets/
+OG_IMAGE = '/assets/og-cover.png'                 # the picture shown when a page is shared (1200x630)
+
+# Contact form delivery: Web3Forms (web3forms.com) emails every message to the address the key was made for.
+# The access key is public by design (it only lets people send you messages), so it can live in the site.
+# Cloning this repo? Replace it with your own free key, or set it to '' and the form opens the visitor's mail app instead.
+WEB3FORMS_KEY = 'eb40252a-b483-4c8a-99f1-cb79a5887897'
+FORM_ENDPOINT = 'https://api.web3forms.com/submit' if WEB3FORMS_KEY else ''
+
+# Your contact email is read from the environment variable VG_EMAIL, so it never has to be written in this file.
+# Set it once:  Windows (PowerShell): setx VG_EMAIL "you@example.com"    macOS / Linux: export VG_EMAIL="you@example.com"
+def _email():
+    v = os.environ.get('VG_EMAIL')
+    if not v and os.name == 'nt':   # setx writes it for new windows; read it directly so an already-open shell works too
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as k:
+                v = winreg.QueryValueEx(k, 'VG_EMAIL')[0]
+        except OSError:
+            v = None
+    if not v:
+        raise SystemExit('Set your contact email first. Windows: setx VG_EMAIL "you@example.com" (open a new window)'
+                         '  macOS/Linux: export VG_EMAIL="you@example.com"   Then run the build again.')
+    return v
+EMAIL = _email()
+# ============================================================================================================
 # Clean, root-absolute URLs for every page (GitHub Pages serves /about from about.html; serve.py does the same).
 URL = dict(home='/', about='/about', work='/work', contact='/contact')
 
@@ -74,33 +108,7 @@ I = {
  'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  'reset': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 }
-# The contact email lives in your Windows user environment variable VG_EMAIL, not in this file,
-# so Claude can run the build without handling the address. Set it once (PowerShell):
-#   setx VG_EMAIL "you@example.com"
-def _email():
-    v = os.environ.get('VG_EMAIL')
-    if not v and os.name == 'nt':   # setx writes it for new windows; read it directly so an already-open shell works too
-        try:
-            import winreg
-            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as k:
-                v = winreg.QueryValueEx(k, 'VG_EMAIL')[0]
-        except OSError:
-            v = None
-    if not v:
-        raise SystemExit('Set your contact email once first:  setx VG_EMAIL "you@example.com"  (then run the build again)')
-    return v
-EMAIL = _email()
-LINKEDIN = 'https://linkedin.com/in/vasu97'
-GITHUB = 'https://github.com/vasu97'
-# Contact form delivery: Web3Forms (web3forms.com) emails every message to the address the key was made for.
-# The access key is public by design (it only lets people send you messages), so it can live in the site.
-# Left empty, the form falls back to opening the visitor's mail app with the message filled in.
-WEB3FORMS_KEY = 'eb40252a-b483-4c8a-99f1-cb79a5887897'
-FORM_ENDPOINT = 'https://api.web3forms.com/submit' if WEB3FORMS_KEY else ''
-RESUME = '/assets/Vasu-Gondaliya-Resume.pdf'
 
-# Share preview (cover option 1 on the canvas): the same image for every page.
-OG_IMAGE = '/assets/og-cover.png'
 def head(title, desc, path, index=True):   # index=False: a page search engines should skip (the 404)
     return f'''<!doctype html>
 <html lang="en" data-theme="dark">
@@ -126,7 +134,7 @@ addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&
 <meta property="og:image" content="{SITE}{OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. vasu97.site">
+<meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. {DOMAIN}">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -336,7 +344,6 @@ TOOLS = [('Figma', 'Variables, auto layout, prototyping', ['figma']), ('Claude C
          ('Figma MCP', 'Design-to-code handoff for AI agents', ['figma']), ('Webflow', 'No-code websites', ['webflow']), ('Framer', 'No-code websites', ['framer']),
          ('FigJam', 'Workshops and flows', ['figma']), ('Jira', 'Delivery with engineering', ['jira']), ('Illustrator / Photoshop', 'Graphics and imagery', ['adobeillustrator']), ('After Effects / Spline', 'Motion and 3D', ['adobeaftereffects'])]
 # LinkedIn recommendation, word for word (12 Dec 2023). Writer shown by role only for now (no name or photo).
-REC_URL = 'https://www.linkedin.com/in/vasu97/details/recommendations/'
 REC = [('', "I highly recommend Vasu as a skilled and versatile designer with a strong focus on ownership, Figma expertise, design systems, and mentoring other designers"),
        ('Design Systems', 'Really skilled and understanding existing products, gaps in systems, defining and documenting guidelines, grooming designers and auditing systems have been followed by the designer and also upgraded periodically based on needs.'),
        ('Mentoring', 'Very patient and motivated to mentor and groom designers, particularly with figma basics. Explaining concepts in depth. He also makes certain that his learning is not curtailed by keeping up with industry standards.'),
@@ -631,7 +638,7 @@ contact_pg = head('Contact · Vasu Gondaliya', 'Hiring for a product design role
 {field('email', 'Email', ph='you@company.com', typ='email', auto='email')}
 {field('phone', 'Phone', req=False, ph='+91 00000 00000', typ='tel', auto='tel')}
 {field('message', 'Message', kind='ta', ph='Tell me about the role or project…')}
-{f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}"><input type="hidden" name="from_name" value="vasu97.site contact form">' if WEB3FORMS_KEY else ''}
+{f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}"><input type="hidden" name="from_name" value="{DOMAIN} contact form">' if WEB3FORMS_KEY else ''}
 <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err form-err" aria-live="polite"></p>
 <div class="send"><span class="note">Goes straight to my inbox.</span><button class="btn p md" type="submit">{svg(I['send'])}<span>Send message</span></button></div>
@@ -650,7 +657,7 @@ contact_pg = head('Contact · Vasu Gondaliya', 'Hiring for a product design role
 ''' + TAIL
 
 # ---------------- 404 (GitHub Pages serves /404.html for any missing address; option B v2 on the canvas) ----------------
-not_found = head('Page not found · Vasu Gondaliya', 'This page does not exist on vasu97.site.', '/404', index=False) + '<body class="nf-pg">\n' + nav('') + f'''
+not_found = head('Page not found · Vasu Gondaliya', f'This page does not exist on {DOMAIN}.', '/404', index=False) + '<body class="nf-pg">\n' + nav('') + f'''
 <main class="layout">
 <aside class="col-l" aria-hidden="true"></aside>
 <section class="col-c">
