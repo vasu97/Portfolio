@@ -16,6 +16,7 @@ LINKEDIN = 'https://linkedin.com/in/vasu97'
 GITHUB = 'https://github.com/vasu97'
 REC_URL = 'https://www.linkedin.com/in/vasu97/details/recommendations/'   # where "Kind words" links to
 RESUME = '/assets/Vasu-Gondaliya-Resume.pdf'      # your resume PDF in assets/
+SHOT_MAX = 720   # widest a case-study screenshot gets, in px; must match --shot-max in assets/styles.css
 OG_IMAGE = '/assets/og-cover.png'                 # the picture shown when a page is shared (1200x630)
 
 # Contact form delivery: Web3Forms (web3forms.com) emails every message to the address the key was made for.
@@ -559,7 +560,7 @@ def cs_figs(key, figs):   # case study screenshots: each opens full size in the 
         w, h = webp_size(os.path.join(OUT, src.lstrip('/')))   # real size: sets the page layout and the viewer's shape
         b = f'<span class="badge">{badge}</span>' if badge else ''
         return (f'<button class="cs-open{" " + kind if kind else ""}" type="button" data-full="{src}" data-t="{cap}" data-m="{lab}" data-b="{badge}" aria-label="Open {alt} full size">'
-                f'<img src="{src}"{srcset(src)} sizes="{"(max-width:767px) 50vw, 400px" if kind == "phone" else "(max-width:767px) 100vw, 720px"}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">{b}'
+                f'<img src="{src}"{srcset(src)} sizes="{"(max-width:767px) 50vw, 400px" if kind == "phone" else f"(max-width:767px) 100vw, {SHOT_MAX}px"}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">{b}'
                 f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>')
     out = []
     for f in figs:
