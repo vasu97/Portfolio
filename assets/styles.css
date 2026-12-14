@@ -208,9 +208,9 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 @media (min-width:768px){@container (max-width:515px){.cs-row.two.phones{grid-template-columns:minmax(0,1fr)}.cs-row.two.phones .cs-open img{width:calc((100cqi - 16px) / 3 - 28px);margin:0 auto}}}   /* frame full width; phone keeps the size it had in the row */
 .cs-row.two{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
 .cs-row.two.stack{grid-template-columns:minmax(0,1fr)}   /* set by app.js when a label is too long for its half of the row */
-.cs-open{all:unset;box-sizing:border-box;display:block;position:relative;cursor:zoom-in;padding:22px;background:var(--frame);border:1px solid transparent;border-radius:12px;transition:background-color .2s}
+.cs-open{all:unset;box-sizing:border-box;display:block;width:100%;position:relative;cursor:zoom-in;padding:22px;background:var(--frame);border:1px solid transparent;border-radius:12px;transition:background-color .2s}
 .cs-row.two .cs-open{padding:14px;border-radius:8px}
-.cs-open img{width:100%;height:auto;border-radius:6px;box-shadow:var(--shot-sh)}
+.cs-open img{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:6px;box-shadow:var(--shot-sh)}   /* frame fills the column; screenshot keeps its 720px size, centred */
 .cs-open .badge{position:absolute;left:32px;top:32px;background:var(--bg)}
 .cs-row.two .cs-open .badge{left:24px;top:24px}
 .cs-open .shot-x{top:32px;right:32px}
