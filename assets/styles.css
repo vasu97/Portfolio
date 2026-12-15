@@ -217,6 +217,8 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .cs-row.two .cs-open .shot-x{top:24px;right:24px}
 /* Tall phone screen: the frame shows the top of it, the viewer shows all of it */
 .cs-open.phone img{aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.cs-open.card img{max-width:calc(var(--f) * min(100%, var(--shot-max)))}   /* part of a screen: --f, its share of a full screen's width (set by build.py), centred, never stretched */
+.cs-open.tall img,.cs-row.cmp .cs-open img{aspect-ratio:16/10;object-fit:cover;object-position:top}   /* long page, or a wireframe → final pair: same shape, top shown; the viewer opens it whole */
 .cs-row.two .cs-open.phone .badge{top:auto;bottom:24px}
 .cs-open:hover{background-color:var(--frame-h)}
 .cs-open:hover .shot-x,.cs-open:focus-visible .shot-x{opacity:1}

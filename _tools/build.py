@@ -438,15 +438,16 @@ CASES = {
     meta=[('Year', 'year', '2026'), ('Client', 'client', 'NutriHQ (my own product)'),
           ('Role', 'role', 'Designer &amp; developer'), ('Service', 'service', 'Product Design, Design System, Web App, Website')],
     lead='One app where nutrition and fitness professionals build diet plans and workouts, check in with clients and run their practice, with a free app for their clients.',
-    # figures: rows of (file in assets/shots/nutrihq, alt text, badge); caption; label
+    # figures: rows of (file in assets/shots/nutrihq, alt text, badge[, kind]); caption; label[, 'compare']. Kinds and rules: see cs_figs
     figs=[([[('dashboard', "NutriHQ dashboard with check-ins to review, clients who need attention and today's sessions", '')]],
            'The coach’s day at a glance: who checked in, who needs a nudge and who is booked.', 'Dashboard'),
           ([[('plan-builder', 'Diet plan builder with macro totals and a meal table', '')]],
            'Plans are built from the coach’s own food library, so calories, macros and cost add up as they type.', 'Plan builder'),
           ([[('client-overview', 'Client profile overview', 'Overview')],
-            [('client-progress', 'Client progress charts', 'Progress'), ('client-check-ins', 'Client check-ins', 'Check-in')]],
+            [('client-progress', 'Client progress charts', 'Progress')],
+            [('client-check-ins', 'Client check-ins', 'Check-in')]],
            'Everything about one client on one page, from intake to the latest weigh-in.', 'Client profile'),
-          ([[('exercises', 'Exercise library', 'Exercises'), ('workout-template', 'Workout template with days, sets, reps and rest', 'Workout template')]],
+          ([[('exercises', 'Exercise library', 'Exercises')], [('workout-template', 'Workout template with days, sets, reps and rest', 'Workout template')]],
            'Training lives next to nutrition, built the same way as diet plans, so coaches learn one pattern.', 'Workouts')],
     story=[('Challenge', 'ch', 'Nutrition professionals often run their work across spreadsheets, PDFs, chat apps and a calendar. Tools built for them tend to cover either diet or training, not both, and few show what a plan costs the client. I started with a personal diet and cost planner and had to turn it into a product a professional could run a practice on.'),
            ('Solution', 'so', 'I built NutriHQ from scratch around the professional and their clients. Coaches build diet plans from their own food library, with nutrition and prices, and assign workouts from an exercise library in the same pattern. Check-ins, messages, session booking, notes and progress charts sit on each client’s profile, and clients get their own app area with today’s plan, progress and check-ins.'),
@@ -463,22 +464,22 @@ CASES = {
     meta=[('Year', 'year', '2022–23'), ('Client', 'client', 'Angel One (via Thence)'),
           ('Role', 'role', 'UI Designer'), ('Service', 'service', 'Product Design, Web App')],
     lead='The platform Angel One’s Authorised Persons run their business on, rebuilt from tables into a dashboard: track clients, spot the next opportunity and see this month’s revenue at a glance.',
-    # figures: rows of (file in assets/shots/angel, alt text, badge[, 'phone' to show the top of a tall phone screen]); caption; label
-    figs=[([[('dash-table', 'NXT 2.0 dashboard in table view: client shortage, business opportunities and portfolio as tables', 'Table view'),
-              ('dash-chart', 'NXT 2.0 dashboard in chart view: reason summary bars, client and opportunity donut charts, top gainers', 'Chart view')]],
+    # figures: rows of (file in assets/shots/angel, alt text, badge[, kind]); caption; label[, 'compare']. Kinds and rules: see cs_figs
+    figs=[([[('dash-table', 'NXT 2.0 dashboard in table view: client shortage, business opportunities and portfolio as tables', 'Table view')],
+             [('dash-chart', 'NXT 2.0 dashboard in chart view: reason summary bars, client and opportunity donut charts, top gainers', 'Chart view')]],
            'Every card on the dashboard switches between a table and a chart: the chart for a read at a glance, the table for the rows behind it.', 'Dashboard'),
           ([[('reports', 'Client reports: report type menu, search, customise table, download and filters over a wide client table', 'Client reports')],
             [('downloads', 'Downloads page: reports grouped by date, each with its filters, status and an action such as retry or download again', 'Downloads')]],
            'APs pick the columns they care about, filter and sort, instead of exporting to a spreadsheet. Reports build in the background and wait in Downloads, each with a clear state: ready, failed and retry, or deleted and download again.', 'Client reports'),
-          ([[('opportunities', 'Business Opportunities card in table view: clients with their ledger, opportunity such as Platinum Advisory or Mandate Rejected, revenue and date', ''),
-              ('client-status', 'Client Status card: total clients with new clients today, active, inactive and not traded counts, MF bought and ARQ enrolled clients', '')]],
+          ([[('opportunities', 'Business Opportunities card in table view: clients with their ledger, opportunity such as Platinum Advisory or Mandate Rejected, revenue and date', '', 'card 897')],
+            [('client-status', 'Client Status card: total clients with new clients today, active, inactive and not traded counts, MF bought and ARQ enrolled clients', '', 'card 445')]],
            'Where the next rupee is: which clients have an opportunity waiting, such as advisory or a rejected mandate, and how many are active, inactive or have never traded.', 'Opportunities'),
-          ([[('business-dashboard', 'Business Dashboard card: T-1 turnover, MF AUM, YTD and MTD revenue, active and registered clients, each with its change', '')],
-            [('portfolio-summary', 'Portfolio Summary card for one client: allocation donut by asset class, invested amount, market value, overall gain and today’s loss', '')]],
+          ([[('business-dashboard', 'Business Dashboard card: T-1 turnover, MF AUM, YTD and MTD revenue, active and registered clients, each with its change', '', 'card 445')],
+            [('portfolio-summary', 'Portfolio Summary card for one client: allocation donut by asset class, invested amount, market value, overall gain and today’s loss', '', 'card 897')]],
            'Turnover, MF AUM, revenue and active clients for this month and this year, each with its change, and for each client a portfolio summary by asset class, so an AP sees how the business is doing without adding it up by hand.', 'Business metrics'),
-          ([[('ipos', 'IPO card with Live IPOs and Upcoming IPOs tabs: company, expected issue size and expected dates', '')]],
+          ([[('ipos', 'IPO card with Live IPOs and Upcoming IPOs tabs: company, expected issue size and expected dates', '', 'card 897')]],
            'Live and upcoming IPOs in one card, with issue size and dates, so an AP can tell clients what is opening this week.', 'IPOs'),
-          ([[('research-reports', 'Research Reports card: Angel One reports such as Top Picks, Daily Metals and Energy, Derivative and Currency reports, each with an Email Report action', '')]],
+          ([[('research-reports', 'Research Reports card: Angel One reports such as Top Picks, Daily Metals and Energy, Derivative and Currency reports, each with an Email Report action', '', 'card 897')]],
            'Angel One’s research reports, each one click from a client’s inbox, so an AP always has something useful to share.', 'Research reports'),
           ([[('m-market', 'NXT 2.0 on mobile: dashboard, Market overview tab, with KYC reminder, live IPO banner and the Client Shortage card as a list', 'Market overview', 'phone'),
               ('m-business', 'NXT 2.0 on mobile: dashboard, Business overview tab, with the Business Dashboard and Client Status cards', 'Business overview', 'phone'),
@@ -498,9 +499,9 @@ CASES = {
     meta=[('Year', 'year', '2020'), ('Client', 'client', 'Asepsis, Australia'),
           ('Role', 'role', 'UI/UX Designer'), ('Service', 'service', 'Research, IA, Wireframes, UI, Design System')],
     lead='Cleaning in aged care, made visible: a tablet on every trolley tells cleaners which room is next and how to clean it, and a live floor plan shows supervisors every room’s status, so a home can prove its cleaning to auditors.',
-    # figures: rows of (file in assets/shots/asepsis, alt text, badge); caption; label
+    # figures: rows of (file in assets/shots/asepsis, alt text, badge[, kind]); caption; label[, 'compare']. Kinds and rules: see cs_figs
     figs=['How it was designed',
-          ([[('requirements', 'Requirements table listing the web tasks, from dashboard and reports to facility setup and onboarding, with the role columns blurred', 'Requirements')]],
+          ([[('requirements', 'Requirements table listing the web tasks, from dashboard and reports to facility setup and onboarding, with the role columns blurred', 'Requirements', 'card 500')]],
            'It started with Asepsis’s requirements: every task the web dashboard and the tablet app had to support, and which roles could do each one.', 'Requirements'),
           ([[('ia-web', 'Information architecture of the supervisor web dashboard: login, dashboard, group and site management, facility setup in five steps, progress, reports, materials, observations, messages and extra tasks', 'Supervisor web')],
             [('ia-tablet', 'Information architecture of the supervisor tablet app', 'Supervisor tablet')]],
@@ -514,12 +515,12 @@ CASES = {
           'The product',
           ([[('wf-floor-plan', 'Wireframe of the cleaner tablet dashboard: floor plan, side menu, clock and start shift', 'Wireframe · Cleaner dashboard'),
              ('floor-plan', 'Cleaner tablet: floor plan of the home with rooms coloured by clean type, the current room card, Finish shift and Jump to', 'Final · Floor plan')]],
-           'A cleaner’s shift starts on the floor plan. Every room is coloured by what it needs today, service, detail, infectious or vacate, so the cleaner sees the whole round before pushing the trolley out.', 'Floor plan · wireframe to final'),
-          ([[('jump-area', 'Cleaner tablet: rooms of one section as a grid of tiles, each marked with its clean type', 'Jump area'),
-             ('cleaning-room', 'Cleaner tablet: cleaning one room, with the cleaning order checklist, actual against scheduled time, Skip for now, Raise maintenance, Unable to clean and Finish', 'Cleaning a room')]],
+           'A cleaner’s shift starts on the floor plan. Every room is coloured by what it needs today, service, detail, infectious or vacate, so the cleaner sees the whole round before pushing the trolley out.', 'Floor plan · wireframe to final', 'compare'),
+          ([[('jump-area', 'Cleaner tablet: rooms of one section as a grid of tiles, each marked with its clean type', 'Jump area')],
+            [('cleaning-room', 'Cleaner tablet: cleaning one room, with the cleaning order checklist, actual against scheduled time, Skip for now, Raise maintenance, Unable to clean and Finish', 'Cleaning a room')]],
            'Rooms are cleaned one by one, with a checklist and the time taken against the time planned. A room that can’t be cleaned, or needs a repair, is flagged from the same screen instead of being written down for later.', 'Cleaning a room'),
-          ([[('training-videos', 'Cleaner tablet: training videos on how to clean different surfaces', 'Training videos'),
-             ('order-consumables', 'Cleaner tablet: ordering consumables such as mops and buckets, with quantity steppers and Confirm order', 'Order consumables')]],
+          ([[('training-videos', 'Cleaner tablet: training videos on how to clean different surfaces', 'Training videos')],
+            [('order-consumables', 'Cleaner tablet: ordering consumables such as mops and buckets, with quantity steppers and Confirm order', 'Order consumables')]],
            'Training videos, cleaning procedures, safety data sheets and chemical risks live on the trolley tablet, and running out of supplies is an order, not a trip to the store room.', 'Resources'),
           ([[('site-snapshot', 'Supervisor web: site snapshot with the floor plan, the room each cleaner is in and every room’s status', 'Supervisor · Site snapshot')]],
            'Beacons in the rooms tell the dashboard where each trolley is, so a supervisor sees who is where and which rooms are done without walking the floor or calling over the loudspeaker.', 'Site snapshot'),
@@ -527,12 +528,12 @@ CASES = {
            'Supervisors set every room’s clean for each day, detail, infectious, vacate or offline, and repeat the schedule or assign extra tasks when the day changes.', 'Schedule'),
           ([[('wf-site-summary', 'Wireframe of the supervisor site summary: percent cleaned, cleaner progress, clean type and site breakdown', 'Wireframe · Site summary'),
              ('site-summary', 'Supervisor tablet: site summary with percent completed, scheduled and cleaning time, observations raised and resolved, progress per cleaner, cleans by type and site breakdown', 'Final · Site summary')]],
-           'The day in numbers: how much of the schedule is done, how long cleaning took against plan, and what was raised and resolved. The record a home shows its auditors.', 'Site summary · wireframe to final'),
+           'The day in numbers: how much of the schedule is done, how long cleaning took against plan, and what was raised and resolved. The record a home shows its auditors.', 'Site summary · wireframe to final', 'compare'),
           ([[('messages', 'Supervisor tablet: messages with cleaners, a conversation list and a chat', 'Supervisor · Messages')]],
            'Supervisors message a cleaner directly, so a spill or an urgent room reaches the right person at once.', 'Messages'),
           ([[('wf-site-mapping', 'Wireframe of facility setup step 2, site mapping: buildings, floors, sections and areas', 'Wireframe · Site mapping'),
              ('site-mapping', 'Supervisor web: facility setup, step 2 of 5, site mapping: buildings, floors, sections and areas with rooms placed on the floor plan', 'Final · Site mapping')]],
-           'Setting up a new home is five steps: import locations, map buildings, floors and rooms onto the floor plan, set the cleaning scope, build the schedule and plan each cleaner’s path.', 'Facility setup · wireframe to final')],
+           'Setting up a new home is five steps: import locations, map buildings, floors and rooms onto the floor plan, set the cleaning scope, build the schedule and plan each cleaner’s path.', 'Facility setup · wireframe to final', 'compare')],
     story=[('Challenge', 'ch', 'Aged care homes in Australia have to show that every room is cleaned to standard and on time, and infectious rooms need special cleans. Cleaning was tracked by hand: no live view of which rooms were done, little record of who cleaned what, and supervisors calling cleaners over the loudspeaker to deal with spills.'),
            ('Solution', 'so', 'Asepsis put Bluetooth beacons in the rooms and an Android tablet on each cleaning trolley. Cleaners follow their shift on a floor plan, room by room, with a timer, and flag rooms they can’t clean or that need repairs. Training videos, procedures and safety data sheets travel with them. Supervisors plan every room’s schedule, see cleaners live on the floor plan, message them directly and get a summary of the day.'),
            ('Outcome', 'ou', 'Asepsis saw a 50% improvement in cleaning efficiency from the streamlined workflow. Asepsis sells Cleaning Excellence to aged care providers as a service.',
@@ -554,22 +555,51 @@ def prev_next(key, where='side'):   # 'side': right column (3-column desktop); '
     r = tlink('Next', case_link(nxt), 'right', after=True, cls='end', sub=nxt['t']) if nxt else ''
     return f'<nav class="pn pn-{where}" aria-label="More case studies">{l}{r}</nav>'
 
+# Case-study screenshot rules, the same for every case study, so screenshots of one app look the same size:
+#   screen       a whole app screen (the default). Always gets a full row of its own, so every screen on a page
+#                shares one scale. A screen taller than it is wide (a long page) shows its top at 16:10 and
+#                opens whole in the viewer.
+#   'card N'     part of a screen (a card, a panel, a document crop) that is N px wide in the real app.
+#                Shown at CARD_SCALE times the scale of a full screen, centred, frame full width, never
+#                stretched to fill the row. Its width is a share of the row, so the card keeps the same size
+#                next to full screens at every window width, phones included.
+#   'phone'      a phone screen: rows of phones sit side by side, top of the screen shown.
+# Side by side is only for phones, or for a wireframe → final comparison: add 'compare' as the figure's 4th
+# item, and each pair is cropped to the same 16:10 shape. Any other row with two or more shots stops the build.
+APP_W = 1440      # width of a full app screen, in the same px as 'card N'
+CARD_SCALE = 1.6  # cards are shown 1.6× the scale of full screens: about 60% of real size on a 1440 window
+
 def cs_figs(key, figs):   # case study screenshots: each opens full size in the shared viewer
     def one(f, alt, badge, kind='', cap='', lab=''):
         src = f'/assets/shots/{key}/{f}.webp'
         w, h = webp_size(os.path.join(OUT, src.lstrip('/')))   # real size: sets the page layout and the viewer's shape
         b = f'<span class="badge">{badge}</span>' if badge else ''
-        return (f'<button class="cs-open{" " + kind if kind else ""}" type="button" data-full="{src}" data-t="{cap}" data-m="{lab}" data-b="{badge}" aria-label="Open {alt} full size">'
-                f'<img src="{src}"{srcset(src)} sizes="{"(max-width:767px) 50vw, 400px" if kind == "phone" else f"(max-width:767px) 100vw, {SHOT_MAX}px"}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">{b}'
+        cls, style, size = kind, '', f'(max-width:767px) 100vw, {SHOT_MAX}px'
+        if kind == 'phone':
+            size = '(max-width:767px) 50vw, 400px'
+        elif kind.startswith('card'):
+            fr = min(1, int(kind.split()[1]) / APP_W * CARD_SCALE)   # share of the row's width
+            cls, style, size = 'card', f' style="--f:{fr:.3f}"', f'(max-width:767px) {round(fr * 100)}vw, {round(fr * SHOT_MAX)}px'
+        elif kind:
+            raise ValueError(f'{key}/{f}: unknown shot kind {kind!r} (use "", "phone" or "card <width in the app>")')
+        elif h > w:
+            cls = 'tall'   # a long page: show its top, open it whole
+        return (f'<button class="cs-open{" " + cls if cls else ""}" type="button" data-full="{src}" data-t="{cap}" data-m="{lab}" data-b="{badge}" aria-label="Open {alt} full size">'
+                f'<img src="{src}"{srcset(src)} sizes="{size}" width="{w}" height="{h}"{style} alt="{alt}" loading="lazy" decoding="async">{b}'
                 f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>')
     out = []
     for f in figs:
         if isinstance(f, str):   # a plain string starts a new section of the figures, e.g. 'How it was designed'
             out.append(f'<p class="lbl cs-sec">{f}</p>')
             continue
-        rows, cap, lab = f
-        def row(r):   # one shot full width; two or more side by side (--n sets the column count past two)
-            cls = (' two' if len(r) > 1 else '') + (' phones' if len(r) > 1 and all(len(im) > 3 and im[3] == 'phone' for im in r) else '')
+        rows, cap, lab, *opt = f
+        compare = 'compare' in opt
+        def row(r):   # one shot full width; phones, or a compare pair, side by side (--n sets the column count past two)
+            phones = all(len(im) > 3 and im[3] == 'phone' for im in r)
+            if len(r) > 1 and not phones and not compare:
+                raise ValueError(f'{key}: {", ".join(im[0] for im in r)} share a row. Give each screen its own row, '
+                                 'or mark the figure "compare" for a wireframe-to-final pair.')
+            cls = (' two' if len(r) > 1 else '') + (' phones' if len(r) > 1 and phones else '') + (' cmp' if len(r) > 1 and compare else '')
             n = f' style="--n:{len(r)}"' if len(r) > 2 else ''
             return f'<div class="cs-row{cls}"{n}>' + ''.join(one(*im, cap=cap, lab=lab) for im in r) + '</div>'
         rr = ''.join(row(r) for r in rows)
