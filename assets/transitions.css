@@ -60,18 +60,18 @@
 ::view-transition-new(vt-col-r) { animation-delay: 250ms; }
 
 /* Landing: the same entrance whenever a page loads without a page change on this site
-   (first visit, reload, typed or shared link). build.py's head script adds html.intro in
+   (first visit, reload, typed or shared link). build.py's head script adds html.vt-land in
    pagereveal; page changes have a view transition and use the rules above instead. */
-html.intro .col-l, html.intro .col-c, html.intro .col-r, html.intro .col-f {
+html.vt-land .col-l, html.vt-land .col-c, html.vt-land .col-r, html.vt-land .col-f {
   animation:
     vt-col-in-o 360ms cubic-bezier(.22, 1, .36, 1) 110ms both,
     vt-col-in-t 440ms cubic-bezier(.22, 1, .36, 1) 110ms both;
 }
-html.intro .col-c, html.intro .col-f { animation-delay: 180ms; }
-html.intro .col-r { animation-delay: 250ms; }
+html.vt-land .col-c, html.vt-land .col-f { animation-delay: 180ms; }
+html.vt-land .col-r { animation-delay: 250ms; }
 @media (max-width: 767px) {
-  html.intro .col-l, html.intro .col-c, html.intro .col-r, html.intro .col-f { animation: none; }
-  html.intro main.layout {
+  html.vt-land .col-l, html.vt-land .col-c, html.vt-land .col-r, html.vt-land .col-f { animation: none; }
+  html.vt-land main.layout {
     animation:
       vt-col-in-o 360ms cubic-bezier(.22, 1, .36, 1) 110ms both,
       vt-col-in-t 440ms cubic-bezier(.22, 1, .36, 1) 110ms both;

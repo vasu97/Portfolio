@@ -122,11 +122,11 @@ def head(title, desc, path, index=True, lcp=None):   # lcp: the page's first big
 <meta charset="utf-8">
 <style>@view-transition{{navigation:auto}}@media (prefers-reduced-motion:reduce){{@view-transition{{navigation:none}}}}</style>
 <script>/* Landing intro: any load that is not a page change on this site (first visit, reload, typed or shared link)
-   plays the page-change column cascade (transitions.css, html.intro). Decided in pagereveal, just before the
+   plays the page-change column cascade (transitions.css, html.vt-land). Decided in pagereveal, just before the
    first frame, so it never runs out before a slow page appears; page changes have a view transition and skip it. */
 (function(){{var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-function end(){{d.classList.remove('intro')}}
-function go(){{d.classList.add('intro');setTimeout(end,1500)}}
+function end(){{d.classList.remove('vt-land')}}
+function go(){{d.classList.add('vt-land');setTimeout(end,1500)}}
 if('onpagereveal' in window)addEventListener('pagereveal',function(e){{if(!e.viewTransition)go()}});else go();
 addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()}})}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
