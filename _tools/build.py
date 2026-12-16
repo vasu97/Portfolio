@@ -53,7 +53,8 @@ def webp_size(path):   # width and height from a .webp header (lossy, lossless o
     return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
 
 
-# Responsive images: _tools/resize_images.py writes NAME-1080.webp (phones) and NAME-1600.webp (tablet and desktop)
+# Responsive images: _tools/resize_images.py writes NAME-720.webp (phones), NAME-1080.webp (large phones, small
+# laptops) and NAME-1600.webp (desktop)
 # next to each large screenshot. The viewer always opens the original, so zoom stays sharp.
 def _variant(src, w):
     src = src.split('?')[0]   # covers carry a ?v= cache key; the copies are new files and need none
@@ -64,8 +65,8 @@ def _variant(src, w):
 # Screenshot and cover images are real <img>s, the way large sites do it: the browser picks the copy for the screen
 # (srcset + sizes), loads it as it nears the screen (loading=lazy) and decodes it off the main thread (decoding=async).
 # The first big image of a page loads straight away instead (eager=True) and is preloaded in <head> (preload_pic).
-SZ_COL = '(max-width:767px) 100vw, 45vw'    # fills the centre column
-SZ_HALF = '(max-width:767px) 100vw, 23vw'   # half the centre column (Work: square and portrait shots pair up)
+SZ_COL = '(max-width:767px) calc(100vw - 26px), 45vw'    # fills the centre column (phones: the screen less its margins)
+SZ_HALF = '(max-width:767px) calc(50vw - 17px), 23vw'   # half the centre column (Work: square and portrait shots pair up)
 
 def pic(src, alt, sizes=SZ_COL, eager=False):
     w, h = webp_size(os.path.join(OUT, src.split('?')[0].lstrip('/')))
@@ -77,7 +78,7 @@ def preload_pic(src, sizes=SZ_COL):   # starts the first big image early: the sa
     return f'<link rel="preload" as="image" href="{src}"{ss} imagesizes="{sizes}" fetchpriority="high">\n'
 
 def srcset(src):   # srcset attribute for an <img>; empty when the image has no smaller copies
-    vs = [(v, w) for w in (1080, 1600) if (v := _variant(src, w))]
+    vs = [(v, w) for w in (720, 1080, 1600) if (v := _variant(src, w))]
     if not vs: return ''
     full = webp_size(os.path.join(OUT, src.split('?')[0].lstrip('/')))[0]
     return ' srcset="' + ', '.join(f'{v} {w}w' for v, w in vs) + f', {src} {full}w"'
@@ -598,16 +599,16 @@ APP_W = 1440      # width of a full app screen, in the same px as 'card N'
 CARD_SCALE = 1.6  # cards are shown 1.6× the scale of full screens: about 60% of real size on a 1440 window
 
 def cs_figs(key, figs):   # case study screenshots: each opens full size in the shared viewer
-    def one(f, alt, badge, kind='', cap='', lab=''):
+    def one(f, alt, badge, kind='', cap='', lab='', n=1):   # n: shots sharing the row (a compare pair splits the width)
         src = f'/assets/shots/{key}/{f}.webp'
         w, h = webp_size(os.path.join(OUT, src.lstrip('/')))   # real size: sets the page layout and the viewer's shape
         b = f'<span class="badge">{badge}</span>' if badge else ''
-        cls, style, size = kind, '', f'(max-width:767px) 100vw, {SHOT_MAX}px'
+        cls, style, size = kind, '', f'(max-width:767px) calc(100vw - 42px), {SHOT_MAX // n}px'   # phones: the column less its frame
         if kind == 'phone':
             size = '(max-width:767px) 50vw, 400px'
         elif kind.startswith('card'):
             fr = min(1, int(kind.split()[1]) / APP_W * CARD_SCALE)   # share of the row's width
-            cls, style, size = 'card', f' style="--f:{fr:.3f}"', f'(max-width:767px) {round(fr * 100)}vw, {round(fr * SHOT_MAX)}px'
+            cls, style, size = 'card', f' style="--f:{fr:.3f}"', f'(max-width:767px) calc({fr:.3f} * (100vw - 42px)), {round(fr * SHOT_MAX)}px'
         elif kind:
             raise ValueError(f'{key}/{f}: unknown shot kind {kind!r} (use "", "phone" or "card <width in the app>")')
         elif h > w:
@@ -629,7 +630,7 @@ def cs_figs(key, figs):   # case study screenshots: each opens full size in the 
                                  'or mark the figure "compare" for a wireframe-to-final pair.')
             cls = (' two' if len(r) > 1 else '') + (' phones' if len(r) > 1 and phones else '') + (' cmp' if len(r) > 1 and compare else '')
             n = f' style="--n:{len(r)}"' if len(r) > 2 else ''
-            return f'<div class="cs-row{cls}"{n}>' + ''.join(one(*im, cap=cap, lab=lab) for im in r) + '</div>'
+            return f'<div class="cs-row{cls}"{n}>' + ''.join(one(*im, cap=cap, lab=lab, n=len(r)) for im in r) + '</div>'
         rr = ''.join(row(r) for r in rows)
         out.append(f'<figure class="cs-fig"><div class="cs-rows">{rr}</div><figcaption><span class="t">{cap}</span><span class="m">{lab}</span></figcaption></figure>')
     return '<div class="cs-figs">\n' + '\n'.join(out) + '\n</div>'
@@ -648,7 +649,7 @@ def case_page(key):
 {tlink('Back', URL['home'], 'left', cls='back', attrs=' data-back')}
 <h1 class="h-xl">{c['h1']}</h1>
 <div class="grow"></div>
-{f'<img class="thumb thumb-cover" src="{pj["img"]}"{srcset(pj["img"])} sizes="(max-width:767px) 100vw, 400px" alt="{pj["alt"]}" width="1280" height="960" decoding="async">' if pj.get('img') else '<div class="ph thumb"><span>Thumb</span></div>'}
+{f'<img class="thumb thumb-cover" src="{pj["img"]}"{srcset(pj["img"])} sizes="130px" alt="{pj["alt"]}" width="1280" height="960" decoding="async">' if pj.get('img') else '<div class="ph thumb"><span>Thumb</span></div>'}
 <p class="short">{c['short']}</p>
 <div class="grow"></div>
 <div class="meta-list">

@@ -1,6 +1,6 @@
 """Make smaller copies of the screenshots for phones and tablets.
 
-For every .webp under assets/shots wider than a target width, writes NAME-1080.webp and
+For every .webp under assets/shots wider than a target width, writes NAME-720.webp, NAME-1080.webp and
 NAME-1600.webp next to it (same picture, scaled down with Lanczos, WebP quality 92).
 The originals are never changed: the image viewer still opens them full size for zoom.
 Each copy is checked against a lossless scale of the original (SSIM via ffmpeg when found)
@@ -12,9 +12,10 @@ import glob, io, os, re, shutil, subprocess, sys, tempfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WIDTHS = (1080, 1600)
+WIDTHS = (720, 1080, 1600)
 GATE = 0.995
 QUALITIES = (92, 95, 98)
+KEEP = 0.85   # keep a copy only if it is at least 15% smaller than the original
 VARIANT = re.compile(r'-(\d+)\.webp$')
 
 def ffmpeg():
@@ -61,11 +62,13 @@ def main():
         for w in WIDTHS:
             if width <= w: continue
             out, note = make(src, w)
-            if w == 1080:
+            if os.path.getsize(out) >= KEEP * os.path.getsize(src):   # a copy that saves little or nothing only adds a download choice
+                os.remove(out); print(f'      dropped {w}w: not smaller than the original  {os.path.relpath(out, ROOT)}'); continue
+            if w == 720:
                 total_full += os.path.getsize(src); total_small += os.path.getsize(out)
             print(f'{os.path.getsize(src)//1024:5d} -> {os.path.getsize(out)//1024:4d} KB  {w}w  {note}  {os.path.relpath(out, ROOT)}')
     if total_full:
-        print(f'phones: {total_full//1024} KB -> {total_small//1024} KB for the images that have a 1080 copy')
+        print(f'phones: {total_full//1024} KB -> {total_small//1024} KB for the images that have a 720 copy')
 
 if __name__ == '__main__':
     sys.exit(main())
