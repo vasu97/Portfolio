@@ -143,8 +143,8 @@ addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&
 <meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. {DOMAIN}">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 {f'<link rel="canonical" href="{SITE}{path}">' if index else '<meta name="robots" content="noindex">'}
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">

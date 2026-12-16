@@ -297,7 +297,13 @@
   const gc = gl.getContext('2d');
   let M = 0, cw = 1, ch = 1;   // M: CSS px the glass layer reaches past the card; cw/ch: card size in CSS px
   // The main photo stays as the element's own CSS background, at full quality; the canvas only paints the second photo on top.
-  const B = new Image(); B.onload = () => kick(); B.src = root.dataset.reveal;
+  // The stage photo is only needed once someone reaches the card, so it waits until the page has loaded
+  // (or the first hover / focus / touch, if sooner) and never competes with the first paint.
+  const B = new Image(); B.onload = () => kick();
+  const loadB = () => { if (!B.src) B.src = root.dataset.reveal; };
+  ['pointerenter', 'focus', 'touchstart'].forEach(ev => root.addEventListener(ev, loadB, { once: true, passive: true }));
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(loadB, { timeout: 2000 }) : setTimeout(loadB, 200));
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
   const p = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0 };
   let pinned = false, show = 0, showTo = 0, full = 0, fullTo = 0, fx0 = 0, fy0 = 0;
   const K = 120, DAMP = 21, R = .3;
