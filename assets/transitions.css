@@ -15,6 +15,14 @@
 .col-r { view-transition-name: vt-col-r; }
 .col-f { view-transition-name: vt-col-f; }
 
+/* Leaving page: its columns get their own names (build.py adds html.vt-out in pageswap), so the old snapshot
+   is not matched to the new page's column. A matched pair would snap the old column to the new one's box:
+   a scrolled-down old page would show its top for a moment while it fades out. */
+html.vt-out .col-l { view-transition-name: vt-col-l-out; }
+html.vt-out .col-c { view-transition-name: vt-col-c-out; }
+html.vt-out .col-r { view-transition-name: vt-col-r-out; }
+html.vt-out .col-f { view-transition-name: vt-col-f-out; }
+
 /* No root crossfade: the page background swaps instantly underneath */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; }
@@ -37,11 +45,11 @@
 @keyframes vt-col-in-o { from { opacity: 0; } }
 @keyframes vt-col-in-t { from { transform: translateY(22px); } }
 
-::view-transition-old(vt-col-l),
-::view-transition-old(vt-col-c),
-::view-transition-old(vt-col-r),
-::view-transition-old(vt-col-f),
-::view-transition-old(vt-page) {
+::view-transition-old(vt-col-l-out),
+::view-transition-old(vt-col-c-out),
+::view-transition-old(vt-col-r-out),
+::view-transition-old(vt-col-f-out),
+::view-transition-old(vt-page-out) {
   animation: vt-col-out 150ms cubic-bezier(.4, 0, 1, 1) both;
 }
 
@@ -82,6 +90,8 @@ html.vt-land .col-r { animation-delay: 250ms; }
 @media (max-width: 767px) {
   .col-l, .col-c, .col-r, .col-f { view-transition-name: none; }
   main.layout { view-transition-name: vt-page; }
+  html.vt-out .col-l, html.vt-out .col-c, html.vt-out .col-r, html.vt-out .col-f { view-transition-name: none; }
+  html.vt-out main.layout { view-transition-name: vt-page-out; }
 }
 
 /* Reduced motion: plain navigation */

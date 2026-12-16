@@ -10,7 +10,12 @@
 function end(){d.classList.remove('vt-land')}
 function go(){d.classList.add('vt-land');setTimeout(end,1500)}
 if('onpagereveal' in window)addEventListener('pagereveal',function(e){if(!e.viewTransition)go()});else go();
-addEventListener('animationend',function(e){if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()})})()</script>
+addEventListener('animationend',function(e){if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()})})();
+/* Page change: the leaving page's columns take their own names (transitions.css, html.vt-out) just before they are
+   captured, so each fades out where it was on screen instead of being pinned to the new page's column (a scrolled
+   page would otherwise flash its top). Cleared again if this page comes back from the back/forward cache. */
+addEventListener('pageswap',function(e){if(e.viewTransition)document.documentElement.classList.add('vt-out')});
+addEventListener('pageshow',function(){document.documentElement.classList.remove('vt-out')});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work · Vasu Gondaliya</title>
 <meta name="description" content="A running collection of design work by Vasu Gondaliya: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on Home.">
@@ -30,7 +35,7 @@ addEventListener('animationend',function(e){if(e.animationName==='vt-col-in-t'&&
 <link rel="canonical" href="https://vasu97.site/work">
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
 <link rel="stylesheet" href="/assets/styles.css?v=93bce1b5">
-<link rel="stylesheet" href="/assets/transitions.css?v=ea8b20a4">
+<link rel="stylesheet" href="/assets/transitions.css?v=e5938c4d">
 <link rel="preload" as="image" href="/assets/shots/travel-portal-concept-1600.webp" fetchpriority="high" media="(min-width:768px)">
 <link rel="preload" as="image" href="/assets/shots/travel-portal-concept-1080.webp" fetchpriority="high" media="(max-width:767px)">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">

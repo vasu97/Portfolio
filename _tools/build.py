@@ -128,7 +128,12 @@ def head(title, desc, path, index=True, lcp=None):   # lcp: the page's first big
 function end(){{d.classList.remove('vt-land')}}
 function go(){{d.classList.add('vt-land');setTimeout(end,1500)}}
 if('onpagereveal' in window)addEventListener('pagereveal',function(e){{if(!e.viewTransition)go()}});else go();
-addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()}})}})()</script>
+addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()}})}})();
+/* Page change: the leaving page's columns take their own names (transitions.css, html.vt-out) just before they are
+   captured, so each fades out where it was on screen instead of being pinned to the new page's column (a scrolled
+   page would otherwise flash its top). Cleared again if this page comes back from the back/forward cache. */
+addEventListener('pageswap',function(e){{if(e.viewTransition)document.documentElement.classList.add('vt-out')}});
+addEventListener('pageshow',function(){{document.documentElement.classList.remove('vt-out')}});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
