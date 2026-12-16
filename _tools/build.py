@@ -61,14 +61,20 @@ def _variant(src, w):
     v = src[:-5] + f'-{w}.webp'
     return v if os.path.exists(os.path.join(OUT, v.lstrip('/'))) else None
 
-def bg(src):   # inline style for a background image: phones and desktop each get the right copy (see .ri in styles.css)
-    sm, md = _variant(src, 1080), _variant(src, 1600)
-    return f'--img:url({src})' + (f';--img-md:url({md})' if md else '') + (f';--img-sm:url({sm})' if sm else '')
+# Screenshot and cover images are real <img>s, the way large sites do it: the browser picks the copy for the screen
+# (srcset + sizes), loads it as it nears the screen (loading=lazy) and decodes it off the main thread (decoding=async).
+# The first big image of a page loads straight away instead (eager=True) and is preloaded in <head> (preload_pic).
+SZ_COL = '(max-width:767px) 100vw, 45vw'    # fills the centre column
+SZ_HALF = '(max-width:767px) 100vw, 23vw'   # half the centre column (Work: square and portrait shots pair up)
 
-def preload_bg(src):   # <link> tags that start loading a background image early, the same copy .ri picks at each width
-    sm, md = _variant(src, 1080), _variant(src, 1600)
-    return (f'<link rel="preload" as="image" href="{md or src}" fetchpriority="high" media="(min-width:768px)">\n'
-            f'<link rel="preload" as="image" href="{sm or md or src}" fetchpriority="high" media="(max-width:767px)">\n')
+def pic(src, alt, sizes=SZ_COL, eager=False):
+    w, h = webp_size(os.path.join(OUT, src.split('?')[0].lstrip('/')))
+    load = ' fetchpriority="high"' if eager else ' loading="lazy"'
+    return f'<img class="ph-img" src="{src}"{srcset(src)} sizes="{sizes}" alt="{alt}" width="{w}" height="{h}"{load} decoding="async">'
+
+def preload_pic(src, sizes=SZ_COL):   # starts the first big image early: the same copy its <img> will pick
+    ss = srcset(src).replace(' srcset=', ' imagesrcset=')
+    return f'<link rel="preload" as="image" href="{src}"{ss} imagesizes="{sizes}" fetchpriority="high">\n'
 
 def srcset(src):   # srcset attribute for an <img>; empty when the image has no smaller copies
     vs = [(v, w) for w in (1080, 1600) if (v := _variant(src, w))]
@@ -115,7 +121,7 @@ I = {
  'reset': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 }
 
-def head(title, desc, path, index=True, lcp=None):   # lcp: the page's first big background image, preloaded   # index=False: a page search engines should skip (the 404)
+def head(title, desc, path, index=True, lcp=None):   # lcp: (src, sizes) of the page's first big image, preloaded   # index=False: a page search engines should skip (the 404)
     return f'''<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -147,14 +153,14 @@ addEventListener('pageshow',function(){{document.documentElement.classList.remov
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. {DOMAIN}">
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.classList.add('lz-js');try{{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 {f'<link rel="canonical" href="{SITE}{path}">' if index else '<meta name="robots" content="noindex">'}
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">
 <link rel="stylesheet" href="{TRANS}">
-{preload_bg(lcp) if lcp else ""}<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+{preload_pic(*lcp) if lcp else ""}<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 </head>
@@ -234,22 +240,22 @@ PROJECTS = [
       chips=[f'<span class="badge">{svg(I["lock"], 11)}NDA</span>', '<span class="badge">Sole designer</span>', '<span class="badge">Coming soon</span>']),
 ]
 
-def card(p, pfx):
+def card(p, pfx, first=False):   # first: the page's first card, its cover loads straight away
     tag = 'a' if p['href'] else 'div'
     href = f' href="{p["href"]}"' + (' target="_blank" rel="noopener"' if p['href'] and p['href'].startswith('http') else '') if p['href'] else ''
     go = f'<span class="go">{svg(I["ur"], 13)}</span>' if p['href'] else ''
     # A real cover image when the project has one, otherwise the labelled placeholder
-    media = (f'<div class="ph ratio-43 has-img ri" role="img" aria-label="{p["alt"]}" style="{bg(p["img"])}"></div>'
+    media = (f'<div class="ph ratio-43 has-img">{pic(p["img"], p["alt"], eager=first)}</div>'
              if p.get('img') else f'<div class="ph ratio-43"><span>{p["ph"]}</span></div>')
     # Work under NDA: the cover stays blurred with an "Under NDA" pill on it (Ajmera)
     if p.get('nda'):
-        cover = (f'<i class="im ri" role="img" aria-label="{p["alt"]}" style="{bg(p["img"])}"></i>'
+        cover = (f'<i class="im">{pic(p["img"], p["alt"], eager=first)}</i>'
                  if p.get('img') else '<i class="im" aria-hidden="true"></i>')
         media = (f'<div class="ph ratio-43 nda{" has-img" if p.get("img") else ""}">{cover}'
                  f'<span class="nda-pill">{svg(I["lock"], 13)}Under NDA</span></div>')
     # A card that links to the client's own live site: on hover the cover blurs and a primary "View live" button shows
     if p['href'] and p['href'].startswith('http'):
-        cover = (f'<i class="im ri" role="img" aria-label="{p["alt"]}" style="{bg(p["img"])}"></i>'
+        cover = (f'<i class="im">{pic(p["img"], p["alt"], eager=first)}</i>'
                  if p.get('img') else f'<i class="im" aria-hidden="true"></i><span>{p["ph"]}</span>')
         media = (f'<div class="ph ratio-43 ext{" has-img" if p.get("img") else ""}">{cover}'
                  f'<span class="btn p sm live">View live{svg(I["ur"], 14)}<span class="sr-only">, opens {p["t"].rstrip(":")}&#39;s website in a new tab</span></span></div>')
@@ -269,7 +275,7 @@ COPYRIGHT = '<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24
 STATUS = '<span class="status"><span class="dot"></span><span>Open to work</span></span>'
 
 # ---------------- HOME ----------------
-home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years across fintech, enterprise, health and AI products. Selected work: NutriHQ, Angel One NXT 2.0 and Ventura Securities.', URL['home'], lcp=PROJECTS[0]['img']) + '<body>\n' + nav('Home') + f'''
+home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years across fintech, enterprise, health and AI products. Selected work: NutriHQ, Angel One NXT 2.0 and Ventura Securities.', URL['home'], lcp=(PROJECTS[0]['img'],)) + '<body>\n' + nav('Home') + f'''
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Hello!<br>I'm Vasu.</h1>
@@ -283,7 +289,7 @@ home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years
 <p class="intro h-lead has-logos"><b>Product designer</b> with 7 years across fintech, enterprise, health and AI products. Often the only designer on the team, I own the work from first sketch to shipped UI, and now build it in code with AI agents.</p>
 {logos()}
 <div class="sec-head"><h2 class="lbl" style="margin:0">Selected work</h2><span class="lbl">({len(PROJECTS)})</span></div>
-{''.join(card(p, 'h') for p in PROJECTS)}
+{''.join(card(p, 'h', i == 0) for i, p in enumerate(PROJECTS))}
 </section>
 <div class="col-f">{foot()}</div>
 <aside class="col-r">
@@ -325,8 +331,7 @@ SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first a
 def shot(i, k, ar, ph, t, m, y='Year', img=None, badge=None):   # y: year ('Year' = placeholder); img: file in assets/shots/; badge: e.g. 'Client project'
     w, h = (int(x) for x in ar.split('/'))
     wide = ' wide' if w > h else ''
-    lz = ' lz' if i else ''   # every shot after the first loads its image as it nears the screen (app.js)
-    box = (f'<div class="ph shot-ph has-img ri{lz}" style="aspect-ratio:{ar};{bg('/assets/shots/' + img)}" data-full="/assets/shots/{img}"><span>{t}</span></div>' if img
+    box = (f'<div class="ph shot-ph has-img" style="aspect-ratio:{ar}" data-full="/assets/shots/{img}">{pic('/assets/shots/' + img, t, SZ_COL if wide else SZ_HALF, eager=not i)}<span>{t}</span></div>' if img
            else f'<div class="ph shot-ph" style="aspect-ratio:{ar}"><span>{ph}</span></div>')      # landscape shots take the full row, square and portrait ones pair up
     return (f'<figure class="shot{wide}" data-type="{m}"><button class="shot-open" type="button" data-i="{i}" aria-label="Open {t} full size">'
             f'{box}'
@@ -337,7 +342,7 @@ def shot_filters():
     li = ''.join(f'<li><button type="button" data-f="{f}" aria-pressed="{"true" if f == "all" else "false"}"><span class="f-n">{n:02d}</span><span>{lab}</span><span class="f-k">{k:02d}</span></button></li>'
                  for n, (f, lab, k) in enumerate(rows, 1))
     return f'<div class="f-head"><span class="lbl">Filter</span><span class="lbl">Count</span></div><ul class="filters" aria-label="Filter shots">{li}</ul>'
-work = head('Work · Vasu Gondaliya', 'A running collection of design work by Vasu Gondaliya: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on Home.', URL['work'], lcp='/assets/shots/' + SHOTS[0][6]) + '<body class="shots-pg">\n' + nav('Work') + f"""
+work = head('Work · Vasu Gondaliya', 'A running collection of design work by Vasu Gondaliya: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on Home.', URL['work'], lcp=('/assets/shots/' + SHOTS[0][6], SZ_COL if (lambda w, h: w > h)(*(int(x) for x in SHOTS[0][1].split('/'))) else SZ_HALF)) + '<body class="shots-pg">\n' + nav('Work') + f"""
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Shots.</h1>

@@ -71,6 +71,9 @@ svg{flex:none}
 .ph{position:relative;background-color:var(--s100);background-image:radial-gradient(var(--bds) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--bd);border-radius:8px;color:var(--fgx);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;line-height:16px;overflow:hidden}
 .ph.has-img{background-size:cover;background-position:center;background-repeat:no-repeat;background-origin:border-box;border-color:transparent;color:transparent}
 .ph.has-img>*{visibility:hidden}
+/* Screenshot and cover images are real <img>s (build.py pic): they fill their box; the dotted box shows until they arrive */
+.ph-img,.ph.has-img>.ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;visibility:visible}
+.im>.ph-img{border-radius:0}
 .ratio-43{aspect-ratio:4/3}
 
 /* ---------- nav ---------- */
@@ -577,6 +580,3 @@ a.tl:focus-visible,.tl-b:focus-visible{outline:2px solid var(--pr);outline-offse
 }
 
 /* Responsive images: each screen loads a copy sized for it (build.py bg()); the viewer opens the original */
-.ph.has-img.ri,.ph.has-img .ri{background-image:var(--img-md,var(--img))}
-@media (max-width:767px){.ph.has-img.ri,.ph.has-img .ri{background-image:var(--img-sm,var(--img-md,var(--img)))}}
-html.lz-js .ph.lz:not(.lz-in){background-image:none}   /* scroll-loaded backgrounds: held back until app.js sees them near the screen */

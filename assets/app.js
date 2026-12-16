@@ -129,25 +129,17 @@
   const img = lb.querySelector('.lb-img'), n = lb.querySelector('.lb-n');
   const t = lb.querySelector('.shot-t'), m = lb.querySelector('.shot-m'), b = lb.querySelector('.shot-b');
   let cur = 0, opener = null;
-  // fit each shot's box to its real image once one is set (data-src or edit-mode upload)
-  const fit = ph => {
-    const u = /url\(["']?(.*?)["']?\)/.exec(ph.style.backgroundImage || getComputedStyle(ph).backgroundImage || '');   // the copy this screen already loaded
-    if (!u || !ph.classList.contains('has-img')) return;
-    const im = new Image();
-    im.onload = () => { ph.style.aspectRatio = `${im.naturalWidth}/${im.naturalHeight}`; ph.dataset.ar = ph.style.aspectRatio; };
-    im.src = u[1];
-  };
+  // each shot's box takes its image's real shape (the <img> carries its width and height)
   all.forEach(s => {
-    const ph = s.querySelector('.ph');
-    fit(ph);
-    new MutationObserver(() => fit(ph)).observe(ph, { attributes: true, attributeFilter: ['style', 'class'] });
+    const ph = s.querySelector('.ph'), im = ph.querySelector('img');
+    if (im && im.getAttribute('width')) { ph.style.aspectRatio = `${im.getAttribute('width')}/${im.getAttribute('height')}`; ph.dataset.ar = ph.style.aspectRatio; }
   });
   const show = i => {
     cur = (i + shots.length) % shots.length;
     const s = shots[cur], ph = s.querySelector('.ph');
     const has = ph.classList.contains('has-img');
     img.classList.toggle('has-img', has);
-    img.style.backgroundImage = !has ? '' : ph.dataset.full ? `url("${ph.dataset.full}")` : ph.style.backgroundImage;   // viewer: full-size original
+    img.style.backgroundImage = !has ? '' : `url("${ph.dataset.full || ph.querySelector('img').currentSrc}")`;   // viewer: full-size original
     img.style.setProperty('--ar', ph.style.aspectRatio || '16/10');
     img.querySelector('span').textContent = ph.textContent;
     img.setAttribute('role', 'img');
@@ -531,16 +523,4 @@
   function soon(){ if(!raf) raf=requestAnimationFrame(fit); }
   fit(); window.addEventListener('resize', soon); window.addEventListener('load', soon);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
-})();
-
-/* Scroll-loaded backgrounds (.ph.lz, e.g. Work shots after the first): the image starts loading about half a screen
-   before it scrolls into view, so the first screen does not share the connection with them. */
-(() => {
-  const els = document.querySelectorAll('.ph.lz');
-  if (!els.length) return;
-  const show = el => el.classList.add('lz-in');
-  if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }),
-    { rootMargin: '50% 0px' });
-  els.forEach(el => io.observe(el));
 })();
