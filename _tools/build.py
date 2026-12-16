@@ -1,6 +1,6 @@
 """Builds the portfolio pages. Edit content here, then run: python _tools/build.py
 Lives in _tools/ so GitHub Pages (Jekyll) never publishes it; writes the pages to the repo root."""
-import os, hashlib
+import os, re, hashlib
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repo root, whatever the cwd
 VER = hashlib.sha1(b''.join(open(os.path.join(OUT, 'assets', f), 'rb').read() for f in ('styles.css', 'app.js'))).hexdigest()[:8]
 # Page transitions (separate file). Cache-busted the same way once it exists; plain link until then.
@@ -65,6 +65,11 @@ def bg(src):   # inline style for a background image: phones and desktop each ge
     sm, md = _variant(src, 1080), _variant(src, 1600)
     return f'--img:url({src})' + (f';--img-md:url({md})' if md else '') + (f';--img-sm:url({sm})' if sm else '')
 
+def preload_bg(src):   # <link> tags that start loading a background image early, the same copy .ri picks at each width
+    sm, md = _variant(src, 1080), _variant(src, 1600)
+    return (f'<link rel="preload" as="image" href="{md or src}" fetchpriority="high" media="(min-width:768px)">\n'
+            f'<link rel="preload" as="image" href="{sm or md or src}" fetchpriority="high" media="(max-width:767px)">\n')
+
 def srcset(src):   # srcset attribute for an <img>; empty when the image has no smaller copies
     vs = [(v, w) for w in (1080, 1600) if (v := _variant(src, w))]
     if not vs: return ''
@@ -110,7 +115,7 @@ I = {
  'reset': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 }
 
-def head(title, desc, path, index=True):   # index=False: a page search engines should skip (the 404)
+def head(title, desc, path, index=True, lcp=None):   # lcp: the page's first big background image, preloaded   # index=False: a page search engines should skip (the 404)
     return f'''<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -144,7 +149,7 @@ addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&
 <link rel="stylesheet" href="/assets/vendor/lenis.css">
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">
 <link rel="stylesheet" href="{TRANS}">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+{preload_bg(lcp) if lcp else ""}<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 </head>
@@ -159,7 +164,7 @@ def nav(cur):
     links = '<span class="sep" aria-hidden="true">/</span>'.join(f'<a href="{h}"{" aria-current=page" if n == cur else ""}>{n}</a>' for n, h in items)
     sheet = ''.join(f'<a href="{h}">{n}</a>' for n, h in items)
     return f'''<header class="nav">
-<a class="logo" href="{URL['home']}"><img class="mark" src="/assets/vasu-face.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
+<a class="logo" href="{URL['home']}"><img class="mark" src="/assets/vasu-face-48.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
 <nav class="links" aria-label="Main">{links}</nav>
 <div class="nav-r"><span id="clock"></span><div class="tools">
 <button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun">{svg(I['sun'])}</span><span class="ico-moon">{svg(I['moon'])}</span></button>
@@ -180,10 +185,22 @@ def foot(marquee=True):
 LOGOS = [('NutriHQ','nutrihq.svg',23,''),('Angel One','angelone.svg',23,''),('Ventura Securities','ventura-mono.svg',18,''),('entomo','entomo.svg',23,''),('Tandem Diabetes Care','tandem.svg',24,''),('Asepsis','asepsis.svg',24,''),('Avataar','avataar.png',23,''),('Ajmera Infotech','ajmera.svg',25,''),
          ('Thence Digital','thence.svg',27,''),('OneClick IT Consultancy','oneclick-white.svg',26,''),('iTechNotion','itechnotion.svg',23,'')]
 
+def _logo_wh(f, h):   # width and height attributes for a logo shown h px tall: keeps its shape, reserves its space before it loads
+    path = os.path.join(OUT, 'assets', 'logos', f)
+    if f.endswith('.svg'):
+        t = open(path, encoding='utf-8').read(2000)
+        vb = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', t)
+        if vb: w0, h0 = float(vb.group(1)), float(vb.group(2))
+        else: w0, h0 = (float(re.search(fr'\b{k}="([\d.]+)', t).group(1)) for k in ('width', 'height'))
+    else:
+        from PIL import Image
+        w0, h0 = Image.open(path).size
+    return round(w0 * h / h0), h
+
 def logos():
     def row(hidden):
         alt = (lambda n: '') if hidden else (lambda n: n)
-        return ''.join(f'<li><img class="lg{" keep" if k else ""}" src="/assets/logos/{f}" alt="{alt(n)}" style="--h:{h}px" decoding="async"></li>' for n,f,h,k in LOGOS)
+        return ''.join(f'<li><img class="lg{" keep" if k else ""}" src="/assets/logos/{f}" width="{_logo_wh(f, h)[0]}" height="{h}" alt="{alt(n)}" style="--h:{h}px" decoding="async"></li>' for n,f,h,k in LOGOS)
     return (f'<section class="logos" aria-label="Companies I have worked with"><div class="mq">'
             f'<ul class="mq-t" role="list">{row(False)}</ul><ul class="mq-t" aria-hidden="true">{row(True)}</ul></div></section>')
 
@@ -241,13 +258,13 @@ TAIL = f'''<script src="/assets/vendor/lenis.min.js"></script>
 <script src="/assets/app.js?v={VER}"></script>
 </body></html>'''
 # Home and Info share one photo component: soft-lens reveal, click swaps the title under it.
-PHOTO = '''<div class="ph photo has-img lens" data-src="/assets/vasu-photo.jpg" data-reveal="/assets/vasu-stage.jpg?v=face" style="background-image:url(/assets/vasu-photo.jpg)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''
+PHOTO = '''<div class="ph photo has-img lens" data-src="/assets/vasu-photo.webp" data-reveal="/assets/vasu-stage.jpg?v=face" style="background-image:url(/assets/vasu-photo.webp)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''
 IDENT = '''<div class="ident"><span class="role"><span class="role-a">Product Designer</span><span class="role-b" aria-hidden="true">Natural Bodybuilder</span></span><br>Based in Ahmedabad, India<br><span class="mut">2026</span></div>'''
 COPYRIGHT = '<span class="lbl cr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.83 14.83a4 4 0 1 1 0-5.66"/></svg><span class="sr-only">Copyright </span>2026</span>'
 STATUS = '<span class="status"><span class="dot"></span><span>Open to work</span></span>'
 
 # ---------------- HOME ----------------
-home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years across fintech, enterprise, health and AI products. Selected work: NutriHQ, Angel One NXT 2.0 and Ventura Securities.', URL['home']) + '<body>\n' + nav('Home') + f'''
+home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years across fintech, enterprise, health and AI products. Selected work: NutriHQ, Angel One NXT 2.0 and Ventura Securities.', URL['home'], lcp=PROJECTS[0]['img']) + '<body>\n' + nav('Home') + f'''
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Hello!<br>I'm Vasu.</h1>
@@ -314,7 +331,7 @@ def shot_filters():
     li = ''.join(f'<li><button type="button" data-f="{f}" aria-pressed="{"true" if f == "all" else "false"}"><span class="f-n">{n:02d}</span><span>{lab}</span><span class="f-k">{k:02d}</span></button></li>'
                  for n, (f, lab, k) in enumerate(rows, 1))
     return f'<div class="f-head"><span class="lbl">Filter</span><span class="lbl">Count</span></div><ul class="filters" aria-label="Filter shots">{li}</ul>'
-work = head('Work · Vasu Gondaliya', 'A running collection of design work by Vasu Gondaliya: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on Home.', URL['work']) + '<body class="shots-pg">\n' + nav('Work') + f"""
+work = head('Work · Vasu Gondaliya', 'A running collection of design work by Vasu Gondaliya: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on Home.', URL['work'], lcp='/assets/shots/' + SHOTS[0][6]) + '<body class="shots-pg">\n' + nav('Work') + f"""
 <main class="layout">
 <aside class="col-l">
 <h1 class="h-xl">Shots.</h1>
@@ -613,7 +630,7 @@ def case_page(key):
     shots = cs_figs(key, c['figs']) if c.get('figs') else '<div class="stack">\n' + '\n'.join(f'<div class="ph {sz}"><span>{t}</span></div>' for sz, im, t in c['shots']) + '\n</div>'
     def quote(q):   # optional (quote, who) after a story section's text
         return f'<blockquote class="cs-quote"><p>&#8220;{q[0]}&#8221;</p><cite>{q[1]}</cite></blockquote>\n' if q else ''
-    story = ''.join(f'<h3 class="lbl">{s[0]}</h3><p>{s[2]}</p>\n' + quote(s[3] if len(s) > 3 else None) for s in c['story'])
+    story = ''.join(f'<h2 class="lbl">{s[0]}</h2><p>{s[2]}</p>\n' + quote(s[3] if len(s) > 3 else None) for s in c['story'])
     return head(c['title'], c['desc'], c['url']) + '<body class="case">\n' + nav('') + f'''
 <main class="layout">
 <aside class="col-l case-l">

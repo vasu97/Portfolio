@@ -17,7 +17,7 @@
 [data-theme=light]{
   /* Linen: a very light beige base taken from the warm tones in the project photography. Every light surface, border and grey is warmed to match. */
   --bg:#fbf8f3;--s100:#fffdf9;--s200:#f6f2eb;--s300:#fffdf9;--fg:#211c18;--fgl:#4c443c;--fgx:#716759;
-  --bd:#eae3d8;--bds:#ddd3c5;--bdx:#d1c6b6;--pr:#0e7e4e;--ps:#0e7e4e;--psf:#fafcfb;--prb:rgba(48,186,121,.35);--prbg:rgba(48,186,121,.1);
+  --bd:#eae3d8;--bds:#ddd3c5;--bdx:#d1c6b6;--pr:#0a6e42;--ps:#0e7e4e;--psf:#fafcfb;--prb:rgba(48,186,121,.35);--prbg:rgba(48,186,121,.1);
   --wa:#ac5800;--wabg:rgba(172,88,0,.07);--wabd:rgba(172,88,0,.25);--btn:#fffdf9;
   --frame:#f0eae1;--frame-h:#e9e1d5;
   --scrim:rgba(251,248,243,.94);
@@ -55,8 +55,12 @@ svg{flex:none}
 .badge{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:99px;font:500 10px/1 var(--fb);text-transform:uppercase;letter-spacing:.06em;background:var(--s100);border:1px solid var(--bds);color:var(--fgl);white-space:nowrap}
 .badge.g{background:var(--prbg);border-color:var(--prb);color:var(--pr)}
 .status{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px 0 8px;border-radius:99px;background:var(--prbg);border:1px solid var(--prb);color:var(--pr);font:500 12px/1 var(--fb);letter-spacing:.02em;width:max-content}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px rgba(62,207,142,.2);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(62,207,142,.08)}}
+/* status dot: a solid dot over a soft ring that pulses. The ring scales and fades (transform and opacity), so it animates on the GPU */
+.dot{position:relative;width:6px;height:6px;flex:none}
+.dot::before,.dot::after{content:"";position:absolute;border-radius:50%}
+.dot::before{inset:-3px;background:rgba(62,207,142,.2);animation:pulse 2.4s ease-in-out infinite}
+.dot::after{inset:0;background:var(--brand)}
+@keyframes pulse{50%{transform:scale(1.333);opacity:.4}}
 .fill{background:var(--wabg);color:var(--wa);border:1px solid var(--wabd);border-radius:4px;padding:0 4px;font-size:.92em}
 
 /* ---------- placeholders / images ---------- */
@@ -187,7 +191,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .meta-list div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--bd)}
 .meta-list div:last-child{border-bottom:0}
 .meta-list span:last-child{text-align:right}
-.story h3{margin:0 0 6px}
+.story h2,.story h3{margin:0 0 6px}
 .story p{margin:0 0 24px;color:var(--fgl);line-height:1.45}
 .pn{display:flex;justify-content:space-between;gap:12px}
 .pn-end{display:none}   /* Previous/Next at the end of the story: only when the right column has merged into the page (<1200) */
@@ -293,7 +297,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
   .stack .ph{min-height:200px}
   .fl{flex-direction:column;align-items:center;text-align:center}.fl>span:last-child{text-align:center}
 }
-@media (prefers-reduced-motion:reduce){.marq,.dot{animation:none}}
+@media (prefers-reduced-motion:reduce){.marq,.dot::before{animation:none}}
 
 /* ---------- contact page ---------- */
 /* Supabase destructive tokens: --er text (destructive), --erbg field tint (destructive-200), --erbd border (destructive-400), --erh hover/focus border (destructive-default) */
