@@ -142,7 +142,7 @@ addEventListener('animationend',function(e){{if(e.animationName==='vt-col-in-t'&
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. {DOMAIN}">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>document.documentElement.classList.add('lz-js');try{{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 {f'<link rel="canonical" href="{SITE}{path}">' if index else '<meta name="robots" content="noindex">'}
@@ -320,7 +320,8 @@ SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first a
 def shot(i, k, ar, ph, t, m, y='Year', img=None, badge=None):   # y: year ('Year' = placeholder); img: file in assets/shots/; badge: e.g. 'Client project'
     w, h = (int(x) for x in ar.split('/'))
     wide = ' wide' if w > h else ''
-    box = (f'<div class="ph shot-ph has-img ri" style="aspect-ratio:{ar};{bg('/assets/shots/' + img)}" data-full="/assets/shots/{img}"><span>{t}</span></div>' if img
+    lz = ' lz' if i else ''   # every shot after the first loads its image as it nears the screen (app.js)
+    box = (f'<div class="ph shot-ph has-img ri{lz}" style="aspect-ratio:{ar};{bg('/assets/shots/' + img)}" data-full="/assets/shots/{img}"><span>{t}</span></div>' if img
            else f'<div class="ph shot-ph" style="aspect-ratio:{ar}"><span>{ph}</span></div>')      # landscape shots take the full row, square and portrait ones pair up
     return (f'<figure class="shot{wide}" data-type="{m}"><button class="shot-open" type="button" data-i="{i}" aria-label="Open {t} full size">'
             f'{box}'

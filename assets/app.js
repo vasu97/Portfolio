@@ -532,3 +532,15 @@
   fit(); window.addEventListener('resize', soon); window.addEventListener('load', soon);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
 })();
+
+/* Scroll-loaded backgrounds (.ph.lz, e.g. Work shots after the first): the image starts loading about half a screen
+   before it scrolls into view, so the first screen does not share the connection with them. */
+(() => {
+  const els = document.querySelectorAll('.ph.lz');
+  if (!els.length) return;
+  const show = el => el.classList.add('lz-in');
+  if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }),
+    { rootMargin: '50% 0px' });
+  els.forEach(el => io.observe(el));
+})();

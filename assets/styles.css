@@ -579,3 +579,4 @@ a.tl:focus-visible,.tl-b:focus-visible{outline:2px solid var(--pr);outline-offse
 /* Responsive images: each screen loads a copy sized for it (build.py bg()); the viewer opens the original */
 .ph.has-img.ri,.ph.has-img .ri{background-image:var(--img-md,var(--img))}
 @media (max-width:767px){.ph.has-img.ri,.ph.has-img .ri{background-image:var(--img-sm,var(--img-md,var(--img)))}}
+html.lz-js .ph.lz:not(.lz-in){background-image:none}   /* scroll-loaded backgrounds: held back until app.js sees them near the screen */
