@@ -8,7 +8,7 @@ A fast, static site with no framework and no build dependencies: one Python scri
 
 **What's in it**
 
-- Home, About, Work, Contact and case-study pages, all generated from one script
+- Home, About, Work, Blog, Contact and case-study pages, all generated from one script
 - Dark and light themes that follow the visitor's system setting, with a toggle that remembers their choice
 - A shots gallery with filters and a full-screen viewer (keyboard, swipe and zoom)
 - Responsive images: phones get smaller copies, the viewer opens the full-size original
@@ -31,7 +31,7 @@ setx VG_EMAIL "you@example.com"
 export VG_EMAIL="you@example.com"
 
 # 2. Build the pages
-python _tools/build.py          # prints: built 7 pages
+python _tools/build.py          # prints how many pages it built
 
 # 3. Preview at http://localhost:5180
 python _tools/serve.py
@@ -53,13 +53,13 @@ assets/shots/            Screenshots (originals plus generated -1080 / -1600 cop
 *.html, projects/*.html  Generated pages: don't edit these by hand, rebuild instead
 ```
 
-Folders starting with `_` are never published by GitHub Pages, so the tools stay private to your machine.
+GitHub Pages doesn't serve folders that start with `_`, so the tools never appear on the live site. They are still in the repository, though: if your repo is public, everything in `_tools/` (including the resume source) is public too. Keep private notes and files outside the repo.
 
 ## Make it yours
 
 1. **Settings.** Open `_tools/build.py`. The block marked `MAKE IT YOURS` at the top holds your address, social links, resume path, share image and contact-form key. Set `WEB3FORMS_KEY` to your own free key from [web3forms.com](https://web3forms.com), or to `''` to make the form open the visitor's mail app instead. If you keep this key, your visitors' messages go to the original owner.
 2. **Content.** Further down the same file, each section is a plain Python list you can edit:
-   `PROJECTS` (home cards), `SHOTS` (Work gallery), `SERV`, `TOOLS`, `EXP`, `AW`, `REC` (About page) and `CASES` (case-study pages). Your name, bio and page text sit next to them.
+   `PROJECTS` (home cards), `SHOTS` (Work gallery), `SERV`, `TOOLS`, `EXP`, `AW`, `REC` (About page) `CASES` (case-study pages) and `POSTS` (blog posts). Your name, bio and page text sit next to them.
 3. **Images.** Replace the photos, logos, screenshots, resume and share image in `assets/` with your own (see the licence below: the originals are not reusable). For big screenshots, run:
    ```bash
    pip install pillow
