@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>/* Landing intro: any load that is not a page change on this site (first visit, reload, typed or shared link)
+   plays the page-change column cascade (transitions.css, html.vt-land). Decided in pagereveal, just before the
+   first frame, so it never runs out before a slow page appears; page changes have a view transition and skip it. */
+(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function end(){d.classList.remove('vt-land')}
+function go(){d.classList.add('vt-land');setTimeout(end,1500)}
+if('onpagereveal' in window)addEventListener('pagereveal',function(e){if(!e.viewTransition)go()});else go();
+addEventListener('animationend',function(e){if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()})})();
+/* Page change: the leaving page's columns take their own names (transitions.css, html.vt-out) just before they are
+   captured, so each fades out where it was on screen instead of being pinned to the new page's column (a scrolled
+   page would otherwise flash its top). Cleared again if this page comes back from the back/forward cache. */
+addEventListener('pageswap',function(e){if(e.viewTransition)document.documentElement.classList.add('vt-out')});
+addEventListener('pageshow',function(){document.documentElement.classList.remove('vt-out')});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I built my portfolio in 30 hours with AI agents · Vasu Gondaliya</title>
+<meta name="description" content="From fixing my resume on a Thursday night to a live site at 3 AM on Saturday. What I did, what the agents did, and where it got stuck.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vasu Gondaliya">
+<meta property="og:title" content="How I built my portfolio in 30 hours with AI agents · Vasu Gondaliya">
+<meta property="og:description" content="From fixing my resume on a Thursday night to a live site at 3 AM on Saturday. What I did, what the agents did, and where it got stuck.">
+<meta property="og:url" content="https://vasu97.site/blog/portfolio-in-30-hours">
+<meta property="og:image" content="https://vasu97.site/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. vasu97.site">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://vasu97.site/blog/portfolio-in-30-hours">
+<link rel="stylesheet" href="/assets/vendor/lenis.css">
+<link rel="stylesheet" href="/assets/styles.css?v=951cc930">
+<link rel="stylesheet" href="/assets/transitions.css?v=f75490fc">
+<link rel="preload" as="image" href="/assets/shots/blog/home.webp" imagesrcset="/assets/shots/blog/home-720.webp 720w, /assets/shots/blog/home-1080.webp 1080w, /assets/shots/blog/home.webp 1440w" imagesizes="(max-width:767px) calc(100vw - 26px), 45vw" fetchpriority="high">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://vasu97.site/#website", "url": "https://vasu97.site/", "name": "Vasu Gondaliya", "inLanguage": "en", "publisher": {"@id": "https://vasu97.site/#person"}}, {"@type": "Person", "@id": "https://vasu97.site/#person", "name": "Vasu Gondaliya", "jobTitle": "Product Designer", "url": "https://vasu97.site/", "image": "https://vasu97.site/assets/vasu-photo.jpg", "sameAs": ["https://linkedin.com/in/vasu97", "https://github.com/vasu97"], "knowsAbout": ["Product Design", "Design Systems", "UX Design", "UI Design", "User Research", "Prototyping", "Figma", "Design in Code with AI"], "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN"}}, {"@id": "https://vasu97.site/blog/portfolio-in-30-hours#webpage", "url": "https://vasu97.site/blog/portfolio-in-30-hours", "name": "How I built my portfolio in 30 hours with AI agents · Vasu Gondaliya", "description": "From fixing my resume on a Thursday night to a live site at 3 AM on Saturday. What I did, what the agents did, and where it got stuck.", "inLanguage": "en", "isPartOf": {"@id": "https://vasu97.site/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://vasu97.site/assets/og-cover.png"}, "@type": "WebPage", "breadcrumb": {"@id": "https://vasu97.site/blog/portfolio-in-30-hours#breadcrumb"}}, {"@type": "BlogPosting", "@id": "https://vasu97.site/blog/portfolio-in-30-hours#post", "headline": "How I built my portfolio in 30 hours with AI agents", "description": "From fixing my resume on a Thursday night to a live site at 3 AM on Saturday. What I did, what the agents did, and where it got stuck.", "url": "https://vasu97.site/blog/portfolio-in-30-hours", "inLanguage": "en", "datePublished": "2026-12-23", "author": {"@id": "https://vasu97.site/#person"}, "publisher": {"@id": "https://vasu97.site/#person"}, "image": "https://vasu97.site/assets/shots/blog/home.webp", "isPartOf": {"@id": "https://vasu97.site/#website"}, "mainEntityOfPage": {"@id": "https://vasu97.site/blog/portfolio-in-30-hours#webpage"}}, {"@type": "BreadcrumbList", "@id": "https://vasu97.site/blog/portfolio-in-30-hours#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vasu97.site/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://vasu97.site/blog/"}, {"@type": "ListItem", "position": 3, "name": "How I built my portfolio in 30 hours with AI agents", "item": "https://vasu97.site/blog/portfolio-in-30-hours"}]}]}</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(go,{timeout:3000})})})(window,document,"clarity","script","zx41qesg3m");</script>
+</head>
+<body class="case blog-pg">
+<header class="nav">
+<a class="logo" href="/"><img class="mark" src="/assets/vasu-face-48.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
+<nav class="links" aria-label="Main"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/about">About</a><span class="sep" aria-hidden="true">/</span><a href="/work">Work</a><span class="sep" aria-hidden="true">/</span><a href="/blog/" aria-current=page>Blog</a><span class="sep" aria-hidden="true">/</span><a href="/contact">Contact</a></nav>
+<div class="nav-r"><span id="clock"></span><div class="tools">
+<button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="ico-moon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+<a class="btn lt" href="/contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a>
+<a class="btn p lt" href="/assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a>
+<button class="btn ib menu-btn" aria-label="Menu" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+</div></div>
+</header>
+<div class="sheet" data-lenis-prevent><a href="/">Home</a><a href="/about">About</a><a href="/work">Work</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><div class="sheet-cta"><a class="btn sm" href="/contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a><a class="btn p sm" href="/assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a></div></div>
+
+<main class="layout">
+<aside class="col-l case-l">
+<a class="tl back" href="/blog/" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All posts</a>
+<h1 class="bl-title">How I built my portfolio in 30 hours with AI agents</h1>
+<div class="grow"></div>
+<p class="short bl-short">From fixing my resume on a Thursday night to a live site at 3 AM on Saturday. What I did, what the agents did, and where it got stuck.</p>
+<div class="meta-list">
+<div><span class="mut">Published</span><span><time datetime="2026-12-23">23 December 2026</time></span></div>
+<div><span class="mut">Read</span><span>4 min</span></div>
+<div><span class="mut">Topic</span><span>Process</span></div>
+<div><span class="mut">Built with</span><span>Claude Code, Figma</span></div>
+</div>
+</aside>
+<section class="col-c">
+<div class="bl-cover"><img class="ph-img" src="/assets/shots/blog/home.webp" srcset="/assets/shots/blog/home-720.webp 720w, /assets/shots/blog/home-1080.webp 1080w, /assets/shots/blog/home.webp 1440w" sizes="(max-width:767px) calc(100vw - 26px), 45vw" alt="The Home page of vasu97.site: intro, client logos, selected work and the photo column" width="1440" height="900" fetchpriority="high" decoding="async"></div>
+<article class="bl-art"><p class="lead">This site started as a side task. On Thursday evening, 10 December, I was fixing my resume with Claude Code. A little after 3 AM on Saturday, vasu97.site was live. That's about 30 hours on the clock. It wasn't 30 hours of work, and the agents didn't do it on their own. This is what actually happened.</p>
+
+<h2 id="it-started-with-my-resume">It started with my resume</h2>
+<p>I spent Thursday evening going through my resume line by line with Claude: job titles, company names, and which numbers I could actually stand behind. Once that was close, the next question was obvious. Where does the resume send people? The answer should have been a portfolio website, but I didn't have one. All I had was a Figma file, and it had done the job for years. But with AI agents, building a website is no longer a big project if you know what you want. As a designer who works with AI every day, I had no good excuse to keep sending people a Figma link. So I started on the portfolio the same night.</p>
+
+<h2 id="research-before-any-design">Research before any design</h2>
+<p>I didn't want to start from a blank page or from my own taste. I had Claude study <b>20 product designer portfolios</b> close to my own profile, reading the homepage and one full case study of each.</p>
+<p>We scored them on four things: how fast you reach the work, how clear the role and level are, whether there's real proof, and whether the case study is easy to skim. The ones that scored best showed work or a real number in the first screen. That became my brief.</p>
+
+<h2 id="three-rounds-of-mockups">Three rounds of mockups</h2>
+<p>Friday was design. Round one was pure AI work, and you could tell straight away. It looked like every other AI-made portfolio out there. Round two tried a different layout. For round three I set up <b>a proper design system</b> first, with one set of colour tokens, one type scale, and shared buttons and badges, and then rebuilt every screen with it. That's the one I kept.</p>
+<p>Working inside a real system helped more than I expected. I stopped going back and forth on grey values and spacing, because every value already had a name. And because buttons, badges and labels were shared parts, one change reached the whole site. When I added a small press effect to the buttons, every button on every page got it at once.</p>
+<figure><img class="ph-img" src="/assets/shots/blog/rounds.webp" srcset="/assets/shots/blog/rounds-720.webp 720w, /assets/shots/blog/rounds-1080.webp 1080w, /assets/shots/blog/rounds.webp 1840w" sizes="(max-width:767px) calc(100vw - 26px), 45vw" alt="Four versions of the Home page: round 1 light AI draft, round 2 three-column layout, round 3 dark design system, and the live page" width="1840" height="1312" loading="lazy" decoding="async"><figcaption><span>Every round of the Home page, from the first AI draft to the live site.</span><span class="m">Home</span></figcaption></figure>
+
+<h2 id="i-asked-for-options-not-answers">I asked for options, not answers</h2>
+<p>Whenever I wasn't sure about something, I didn't ask Claude what it thought. I asked for options on the canvas. It would split the job across several sub-agents, each one building one version, and I'd look at them side by side and pick.</p>
+<p>The left column of the Home page got 8 versions. The Work gallery got 4. The photo hover got 13 ideas. Page transitions got 5. Today there are more than 100 boards on that canvas, and most of them lost. That's fine. Picking from things I can see is much faster than imagining them.</p>
+<figure><img class="ph-img" src="/assets/shots/blog/canvas.webp" srcset="/assets/shots/blog/canvas-720.webp 720w, /assets/shots/blog/canvas-1080.webp 1080w, /assets/shots/blog/canvas.webp 1800w" sizes="(max-width:767px) calc(100vw - 26px), 45vw" alt="A zoomed-out corner of the design canvas: rows of option boards side by side" width="1800" height="1677" loading="lazy" decoding="async"><figcaption><span>One corner of the canvas, zoomed out. Each row is one decision.</span><span class="m">Canvas</span></figcaption></figure>
+
+<h2 id="the-small-calls-that-matter">The small calls that matter</h2>
+<p>The agents wrote a lot of the first drafts, copy included. Much of my time went into small calls that only I could make. One of them is a tiny Easter egg on the Home page: click my photo and "Product Designer" changes to "Natural Bodybuilder". No agent would have suggested that.</p>
+<figure><img class="ph-img" src="/assets/shots/blog/photo-flip.webp" srcset="/assets/shots/blog/photo-flip-720.webp 720w, /assets/shots/blog/photo-flip-1080.webp 1080w, /assets/shots/blog/photo-flip.webp 1840w" sizes="(max-width:767px) calc(100vw - 26px), 45vw" alt="The photo on the Home page before and after a click: Product Designer becomes Natural Bodybuilder" width="1840" height="1392" loading="lazy" decoding="async"><figcaption><span>The photo on my Home page, before and after a click. Try it on vasu97.site.</span><span class="m">Home</span></figcaption></figure>
+
+<h2 id="where-it-got-stuck">Where it got stuck</h2>
+<p>The smallest problem took the longest. When I clicked my photo, a thin edge of the old image still showed behind the new one. I reported it four times over about four hours before it was gone. The agents could build a whole page in minutes, but a one-pixel line around a photo took most of an evening.</p>
+
+<h2 id="live-at-3-am-then-the-real-work">Live at 3 AM, then the real work</h2>
+<p>The site went live a little after <b>3 AM on Saturday, 12 December</b>. Just Home, About, Work and Contact. It's plain HTML, built by one Python script and hosted on GitHub Pages under my own domain. Keeping it that plain is also why it's fast: PageSpeed gives every page 99–100 on mobile and 100 on desktop. That comes from the setup, not from the AI.</p>
+<p>Over the weekend I added three case studies (NutriHQ, Angel One NXT 2.0 and Asepsis), the linen light theme, and a full check on phones. On Monday morning I made the code public, so anyone can start their own portfolio from it.</p>
+<div class="bs-b1">
+<div class="bs-card bs-s4 bs-tl"><div class="bs-ml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time to live</div><div class="bs-big">~30 hrs</div><div class="x-cols"><div><span>Thu 21:38</span>Research</div><div><span>Fri</span>Design</div><div class="on"><span>Sat 03:14</span>Live</div></div></div>
+<div class="bs-card bs-s2 p-card"><div class="bs-ml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg>PageSpeed</div><div class="p-row"><div class="p-col"><div class="p-r" role="img" aria-label="Mobile 99"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="var(--bds)" stroke-width="3"/><circle cx="32" cy="32" r="29" fill="none" stroke="var(--pr)" stroke-width="3" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="1.82" transform="rotate(-90 32 32)"/></svg><div class="p-in" aria-hidden="true"><b>99</b></div></div><span class="p-ic" title="Mobile"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span></div><div class="p-col"><div class="p-r" role="img" aria-label="Desktop 100"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="var(--bds)" stroke-width="3"/><circle cx="32" cy="32" r="29" fill="none" stroke="var(--pr)" stroke-width="3" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="0.00" transform="rotate(-90 32 32)"/></svg><div class="p-in" aria-hidden="true"><b>100</b></div></div><span class="p-ic" title="Desktop"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg></span></div></div><div class="bs-note">Mobile 99–100, desktop 100, on every page.</div></div>
+<div class="bs-card bs-s2"><div class="bs-ml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Research</div><div class="bs-big bs-sm">20</div><div class="bs-note">portfolios studied before I drew anything</div></div>
+<div class="bs-card bs-s2"><div class="bs-ml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Options</div><div class="bs-big bs-sm">100+</div><div class="bs-note">option boards on one canvas</div></div>
+<div class="bs-card bs-s2"><div class="bs-ml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/></svg>Commits</div><div class="bs-big bs-sm">34</div><div class="bs-note">from launch to open source</div></div>
+</div>
+
+<h2 id="what-i-d-tell-another-designer">What I'd tell another designer</h2>
+<p><b>Do the research first.</b> It told me what belongs in the first screen.</p>
+<p><b>Ask for options, not answers.</b> An agent's first idea is rarely the best one. Five ideas side by side usually contain a good one.</p>
+<p><b>Check every fact.</b> The agent types fast, but it doesn't know you, and it will fill gaps with things that sound right.</p>
+<blockquote><p>The agents can build anything you ask for. The hard part is knowing what to ask for.</p></blockquote>
+<p>The code is public at <a href="https://github.com/vasu97/Portfolio" target="_blank" rel="noopener">github.com/vasu97/Portfolio</a>. If you start your own portfolio from it, I'd like to see it.</p>
+</article>
+<div style="height:48px"></div>
+</section>
+<div class="col-f"><footer class="foot"><a href="/contact" aria-label="Contact Vasu"><div class="marq" aria-hidden="true"><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span></div></a>
+<div class="fl"><span>Crafted by <b>Vasu</b> using <b>Claude Code</b>, <span style="white-space:nowrap">pixel by pixel</span></span><span>Thanks for visiting · Happy <b data-day>Friday</b>!</span></div></footer></div>
+<aside class="col-r bl-side">
+<h2 class="lbl" style="margin:0 0 10px">On this page</h2>
+<ol class="toc"><li><a href="#it-started-with-my-resume"><span>01</span><span>It started with my resume</span></a></li><li><a href="#research-before-any-design"><span>02</span><span>Research before any design</span></a></li><li><a href="#three-rounds-of-mockups"><span>03</span><span>Three rounds of mockups</span></a></li><li><a href="#i-asked-for-options-not-answers"><span>04</span><span>Options, not answers</span></a></li><li><a href="#the-small-calls-that-matter"><span>05</span><span>The small calls that matter</span></a></li><li><a href="#where-it-got-stuck"><span>06</span><span>Where it got stuck</span></a></li><li><a href="#live-at-3-am-then-the-real-work"><span>07</span><span>Live at 3 AM</span></a></li><li><a href="#what-i-d-tell-another-designer"><span>08</span><span>What I'd tell another designer</span></a></li></ol>
+<div class="prog" aria-hidden="true"><i></i></div>
+<h2 class="lbl" style="margin:32px 0 10px">Share</h2>
+<div class="share"><button class="btn sm" type="button" data-share-copy="https://vasu97.site/blog/portfolio-in-30-hours"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy link</span></button><a class="btn sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fvasu97.site%2Fblog%2Fportfolio-in-30-hours" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></div>
+<div class="grow"></div>
+<nav class="pn pn-side" aria-label="More posts"><a class="tl-b" href="/blog/"><span class="tl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All posts</span><small>Back to the blog</small></a><span></span></nav>
+</aside>
+</main>
+<script src="/assets/vendor/lenis.min.js"></script>
+<script src="/assets/app.js?v=951cc930"></script>
+</body></html>

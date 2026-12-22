@@ -50,7 +50,7 @@ def _email():
 EMAIL = _email()
 # ============================================================================================================
 # Clean, root-absolute URLs for every page (GitHub Pages serves /about from about.html; serve.py does the same).
-URL = dict(home='/', about='/about', work='/work', contact='/contact')
+URL = dict(home='/', about='/about', work='/work', blog='/blog/', contact='/contact')
 
 def webp_size(path):   # width and height from a .webp header (lossy, lossless or extended), no image library needed
     d = open(path, 'rb').read(30)
@@ -165,8 +165,14 @@ def schema(title, desc, path):
             work['dateCreated'] = year
         graph = [site, dict(page, **{'@type': 'WebPage', 'mainEntity': {'@id': url + '#work'}, 'breadcrumb': {'@id': url + '#breadcrumb'}}),
                  work, crumbs((name, path))]
+    elif 'POSTS' in globals() and any(p['url'] == path for p in POSTS):
+        p = next(p for p in POSTS if p['url'] == path)
+        art = {'@type': 'BlogPosting', '@id': url + '#post', 'headline': p['title'], 'description': desc, 'url': url, 'inLanguage': 'en',
+               'datePublished': p['date'], 'author': {'@id': pid}, 'publisher': {'@id': pid}, 'image': SITE + p['cover'][0],
+               'isPartOf': {'@id': wid}, 'mainEntityOfPage': {'@id': url + '#webpage'}}
+        graph = [site, person, dict(page, **{'@type': 'WebPage', 'breadcrumb': {'@id': url + '#breadcrumb'}}), art, crumbs(('Blog', URL['blog']), (p['title'], path))]
     else:
-        kind = {URL['work']: ('CollectionPage', 'Work'), URL['contact']: ('ContactPage', 'Contact')}.get(path, ('WebPage', title))
+        kind = {URL['work']: ('CollectionPage', 'Work'), URL['blog']: ('CollectionPage', 'Blog'), URL['contact']: ('ContactPage', 'Contact')}.get(path, ('WebPage', title))
         graph = [site, dict(page, **{'@type': kind[0], 'about': {'@id': pid}, 'breadcrumb': {'@id': url + '#breadcrumb'}}), crumbs((kind[1], path))]
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
 
@@ -192,7 +198,7 @@ addEventListener('pageshow',function(){{document.documentElement.classList.remov
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta property="og:type" content="{'article' if path.startswith('/projects/') else 'website'}">
+<meta property="og:type" content="{'article' if path.startswith(('/projects/', '/blog/')) else 'website'}">
 <meta property="og:site_name" content="Vasu Gondaliya">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -220,7 +226,7 @@ def lets_talk(size):
     return f'<a class="btn {size}" href="{URL["contact"]}">{svg(I["msg"])}Let\'s Talk</a>'
 
 def nav(cur):
-    items = [('Home', URL['home']), ('About', URL['about']), ('Work', URL['work']), ('Contact', URL['contact'])]
+    items = [('Home', URL['home']), ('About', URL['about']), ('Work', URL['work']), ('Blog', URL['blog']), ('Contact', URL['contact'])]
     links = '<span class="sep" aria-hidden="true">/</span>'.join(f'<a href="{h}"{" aria-current=page" if n == cur else ""}>{n}</a>' for n, h in items)
     sheet = ''.join(f'<a href="{h}">{n}</a>' for n, h in items)
     return f'''<header class="nav">
@@ -720,6 +726,165 @@ def case_page(key):
 ''' + TAIL
 
 
+# ---------------- BLOG ----------------
+# Posts, newest first. Each post: its address, list card text, meta and body. The body is a list of sections:
+# (heading, short TOC label, html). Figures use fig(); the stats row is STATS_30H. Facts only: every number is real.
+def quote(text):   # a pull quote in a post: one shared look for every post (green line, italic), styled by .bl-art blockquote
+    return f'<blockquote><p>{text}</p></blockquote>'
+
+def fig(src, alt, cap, lab, eager=False):   # a picture in a post: real <img> with phone/desktop copies, caption under it
+    return f'<figure>{pic(src, alt, eager=eager)}<figcaption><span>{cap}</span><span class="m">{lab}</span></figcaption></figure>'
+
+PH_IC = '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'
+MO_IC = '<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>'
+def ring(score, ic, label):   # a PageSpeed score ring, the device icon under it
+    r, c = 29, 2 * 3.14159 * 29
+    return (f'<div class="p-col"><div class="p-r" role="img" aria-label="{label} {score}"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">'
+            f'<circle cx="32" cy="32" r="{r}" fill="none" stroke="var(--bds)" stroke-width="3"/>'
+            f'<circle cx="32" cy="32" r="{r}" fill="none" stroke="var(--pr)" stroke-width="3" stroke-linecap="round" stroke-dasharray="{c:.1f}" stroke-dashoffset="{c * (100 - score) / 100:.2f}" transform="rotate(-90 32 32)"/></svg>'
+            f'<div class="p-in" aria-hidden="true"><b>{score}</b></div></div><span class="p-ic" title="{label}">{svg(ic, 17)}</span></div>')
+STATS_30H = f'''<div class="bs-b1">
+<div class="bs-card bs-s4 bs-tl"><div class="bs-ml">{svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}Time to live</div><div class="bs-big">~30 hrs</div><div class="x-cols"><div><span>Thu 21:38</span>Research</div><div><span>Fri</span>Design</div><div class="on"><span>Sat 03:14</span>Live</div></div></div>
+<div class="bs-card bs-s2 p-card"><div class="bs-ml">{svg('<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>')}PageSpeed</div><div class="p-row">{ring(99, PH_IC, 'Mobile')}{ring(100, MO_IC, 'Desktop')}</div><div class="bs-note">Mobile 99–100, desktop 100, on every page.</div></div>
+<div class="bs-card bs-s2"><div class="bs-ml">{svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>')}Research</div><div class="bs-big bs-sm">20</div><div class="bs-note">portfolios studied before I drew anything</div></div>
+<div class="bs-card bs-s2"><div class="bs-ml">{svg('<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>')}Options</div><div class="bs-big bs-sm">100+</div><div class="bs-note">option boards on one canvas</div></div>
+<div class="bs-card bs-s2"><div class="bs-ml">{svg('<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/>')}Commits</div><div class="bs-big bs-sm">34</div><div class="bs-note">from launch to open source</div></div>
+</div>'''
+
+POSTS = [
+ dict(
+    slug='portfolio-in-30-hours', file='blog/portfolio-in-30-hours.html', url='/blog/portfolio-in-30-hours',
+    title='How I built my portfolio in 30 hours with AI agents',
+    desc='From fixing my resume on a Thursday night to a live site at 3 AM on Saturday. What I did, what the agents did, and where it got stuck.',
+    date='2026-12-23', topic='Process', built='Claude Code, Figma',
+    cover=('/assets/shots/blog/home.webp', 'The Home page of vasu97.site: intro, client logos, selected work and the photo column'),
+    lead="This site started as a side task. On Thursday evening, 10 December, I was fixing my resume with Claude Code. A little after 3 AM on Saturday, vasu97.site was live. That's about 30 hours on the clock. It wasn't 30 hours of work, and the agents didn't do it on their own. This is what actually happened.",
+    body=[
+     ('It started with my resume', None, """<p>I spent Thursday evening going through my resume line by line with Claude: job titles, company names, and which numbers I could actually stand behind. Once that was close, the next question was obvious. Where does the resume send people? The answer should have been a portfolio website, but I didn't have one. All I had was a Figma file, and it had done the job for years. But with AI agents, building a website is no longer a big project if you know what you want. As a designer who works with AI every day, I had no good excuse to keep sending people a Figma link. So I started on the portfolio the same night.</p>"""),
+     ('Research before any design', None, """<p>I didn't want to start from a blank page or from my own taste. I had Claude study <b>20 product designer portfolios</b> close to my own profile, reading the homepage and one full case study of each.</p>
+<p>We scored them on four things: how fast you reach the work, how clear the role and level are, whether there's real proof, and whether the case study is easy to skim. The ones that scored best showed work or a real number in the first screen. That became my brief.</p>"""),
+     ('Three rounds of mockups', None, """<p>Friday was design. Round one was pure AI work, and you could tell straight away. It looked like every other AI-made portfolio out there. Round two tried a different layout. For round three I set up <b>a proper design system</b> first, with one set of colour tokens, one type scale, and shared buttons and badges, and then rebuilt every screen with it. That's the one I kept.</p>
+<p>Working inside a real system helped more than I expected. I stopped going back and forth on grey values and spacing, because every value already had a name. And because buttons, badges and labels were shared parts, one change reached the whole site. When I added a small press effect to the buttons, every button on every page got it at once.</p>
+""" + "{FIG_HOME}"),
+     ('I asked for options, not answers', 'Options, not answers', """<p>Whenever I wasn't sure about something, I didn't ask Claude what it thought. I asked for options on the canvas. It would split the job across several sub-agents, each one building one version, and I'd look at them side by side and pick.</p>
+<p>The left column of the Home page got 8 versions. The Work gallery got 4. The photo hover got 13 ideas. Page transitions got 5. Today there are more than 100 boards on that canvas, and most of them lost. That's fine. Picking from things I can see is much faster than imagining them.</p>
+""" + "{FIG_CANVAS}"),
+     ('The small calls that matter', None, """<p>The agents wrote a lot of the first drafts, copy included. Much of my time went into small calls that only I could make. One of them is a tiny Easter egg on the Home page: click my photo and "Product Designer" changes to "Natural Bodybuilder". No agent would have suggested that.</p>
+""" + "{FIG_PHOTO}"),
+     ('Where it got stuck', None, """<p>The smallest problem took the longest. When I clicked my photo, a thin edge of the old image still showed behind the new one. I reported it four times over about four hours before it was gone. The agents could build a whole page in minutes, but a one-pixel line around a photo took most of an evening.</p>"""),
+     ('Live at 3 AM, then the real work', 'Live at 3 AM', """<p>The site went live a little after <b>3 AM on Saturday, 12 December</b>. Just Home, About, Work and Contact. It's plain HTML, built by one Python script and hosted on GitHub Pages under my own domain. Keeping it that plain is also why it's fast: PageSpeed gives every page 99–100 on mobile and 100 on desktop. That comes from the setup, not from the AI.</p>
+<p>Over the weekend I added three case studies (NutriHQ, Angel One NXT 2.0 and Asepsis), the linen light theme, and a full check on phones. On Monday morning I made the code public, so anyone can start their own portfolio from it.</p>
+""" + "{STATS}"),
+     ("What I'd tell another designer", None, f"""<p><b>Do the research first.</b> It told me what belongs in the first screen.</p>
+<p><b>Ask for options, not answers.</b> An agent's first idea is rarely the best one. Five ideas side by side usually contain a good one.</p>
+<p><b>Check every fact.</b> The agent types fast, but it doesn't know you, and it will fill gaps with things that sound right.</p>
+{quote('The agents can build anything you ask for. The hard part is knowing what to ask for.')}
+<p>The code is public at <a href="{GITHUB}/Portfolio" target="_blank" rel="noopener">github.com/vasu97/Portfolio</a>. If you start your own portfolio from it, I'd like to see it.</p>"""),
+    ],
+    figs=dict(
+        FIG_HOME=('/assets/shots/blog/rounds.webp', 'Four versions of the Home page: round 1 light AI draft, round 2 three-column layout, round 3 dark design system, and the live page', 'Every round of the Home page, from the first AI draft to the live site.', 'Home'),
+        FIG_CANVAS=('/assets/shots/blog/canvas.webp', 'A zoomed-out corner of the design canvas: rows of option boards side by side', 'One corner of the canvas, zoomed out. Each row is one decision.', 'Canvas'),
+        FIG_PHOTO=('/assets/shots/blog/photo-flip.webp', 'The photo on the Home page before and after a click: Product Designer becomes Natural Bodybuilder', 'The photo on my Home page, before and after a click. Try it on vasu97.site.', 'Home')),
+ ),
+]
+BLOG_TOPICS = list(dict.fromkeys(p['topic'] for p in POSTS))
+
+def post_date(p, short=False):
+    d = datetime.date.fromisoformat(p['date'])
+    return f'{d.day} {d.strftime("%b")} {d.year}' if short else f'{d.day} {d.strftime("%B")} {d.year}'
+
+def post_body(p):   # the article html, the TOC and the word count (for the read time)
+    secs, toc = [], []
+    for n, (h, short, html) in enumerate(p['body'], 1):
+        for k, f in p['figs'].items():
+            html = html.replace('{' + k + '}', fig(*f))
+        html = html.replace('{STATS}', STATS_30H)
+        sid = re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-')
+        secs.append(f'<h2 id="{sid}">{h}</h2>\n{html}')
+        toc.append(f'<li><a href="#{sid}"><span>{n:02d}</span><span>{short or h}</span></a></li>')
+    words = len(re.sub(r'<[^>]+>', ' ', p['lead'] + ' '.join(s[2] for s in p['body'])).split())
+    return '\n\n'.join(secs), ''.join(toc), max(1, round(words / 220))
+
+def blog_row(p):
+    _, _, mins = post_body(p)
+    return (f'<li class="bl-row" data-topic="{p["topic"]}"><span class="dt">{post_date(p, True)}</span><a href="{p["url"]}">'
+            f'<h3>{p["title"]}<span class="go">{svg(I["ur"], 13)}</span></h3><p>{p["desc"]}</p>'
+            f'<div class="m"><span class="badge">{p["topic"]}</span><span class="bl-m">{mins} min read</span></div></a></li>')
+
+def blog_filters():
+    rows = [('all', 'All', len(POSTS))] + [(t, t, sum(1 for p in POSTS if p['topic'] == t)) for t in BLOG_TOPICS]
+    li = ''.join(f'<li><button type="button" data-bf="{f}" aria-pressed="{"true" if f == "all" else "false"}"><span class="f-n">{n:02d}</span><span>{lab}</span><span class="f-k">{k:02d}</span></button></li>'
+                 for n, (f, lab, k) in enumerate(rows, 1))
+    return f'<div class="f-head"><span class="lbl">Topic</span><span class="lbl">Posts</span></div><ul class="filters bl-filters" aria-label="Filter posts">{li}</ul>'
+
+blog = head('Blog · Vasu Gondaliya', 'Notes by Vasu Gondaliya on designing and building products with AI.', URL['blog']) + '<body class="shots-pg blog-pg">\n' + nav('Blog') + f'''
+<main class="layout">
+<aside class="col-l">
+<h1 class="h-xl">Writing.</h1>
+<p class="shots-sub">Notes on designing and building products with AI.</p>
+<div class="grow"></div>
+{blog_filters()}
+</aside>
+<section class="col-c">
+<div class="sec-head"><h2 class="lbl" style="margin:0" data-blog-title>All posts</h2><span class="lbl" data-blog-count>({len(POSTS)})</span></div>
+<ul class="bl-list">{''.join(blog_row(p) for p in POSTS)}</ul>
+<div style="height:48px"></div>
+</section>
+<div class="col-f">{foot()}</div>
+<aside class="col-r">
+<div class="r-top">{STATUS}{PHOTO}</div>
+{IDENT}
+<div class="grow"></div>
+{contact(COPYRIGHT)}
+</aside>
+</main>
+''' + TAIL
+
+SHARE_LI = '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'
+def post_page(p):
+    body, toc, mins = post_body(p)
+    i = POSTS.index(p)
+    nxt = POSTS[i + 1] if i + 1 < len(POSTS) else None
+    more = (f'<nav class="pn pn-side" aria-label="More posts"><span></span>{tlink("Next post", nxt["url"], "right", after=True, cls="end", sub=nxt["title"])}</nav>'
+            if nxt else f'<nav class="pn pn-side" aria-label="More posts">{tlink("All posts", URL["blog"], "left", sub="Back to the blog")}<span></span></nav>')
+    share_url = SITE + p['url']
+    from urllib.parse import quote as urlq
+    return head(f'{p["title"]} · Vasu Gondaliya', p['desc'], p['url'], lcp=(p['cover'][0],)) + '<body class="case blog-pg">\n' + nav('Blog') + f'''
+<main class="layout">
+<aside class="col-l case-l">
+{tlink('All posts', URL['blog'], 'left', cls='back', attrs=' data-back')}
+<h1 class="bl-title">{p['title']}</h1>
+<div class="grow"></div>
+<p class="short bl-short">{p['desc']}</p>
+<div class="meta-list">
+<div><span class="mut">Published</span><span><time datetime="{p['date']}">{post_date(p)}</time></span></div>
+<div><span class="mut">Read</span><span>{mins} min</span></div>
+<div><span class="mut">Topic</span><span>{p['topic']}</span></div>
+<div><span class="mut">Built with</span><span>{p['built']}</span></div>
+</div>
+</aside>
+<section class="col-c">
+<div class="bl-cover">{pic(p['cover'][0], p['cover'][1], eager=True)}</div>
+<article class="bl-art"><p class="lead">{p['lead']}</p>
+
+{body}
+</article>
+<div style="height:48px"></div>
+</section>
+<div class="col-f">{foot()}</div>
+<aside class="col-r bl-side">
+<h2 class="lbl" style="margin:0 0 10px">On this page</h2>
+<ol class="toc">{toc}</ol>
+<div class="prog" aria-hidden="true"><i></i></div>
+<h2 class="lbl" style="margin:32px 0 10px">Share</h2>
+<div class="share"><button class="btn sm" type="button" data-share-copy="{share_url}">{svg(I['copy'])}<span>Copy link</span></button><a class="btn sm" href="https://www.linkedin.com/sharing/share-offsite/?url={urlq(share_url, safe='')}" target="_blank" rel="noopener">{brand('linkedin')}LinkedIn</a></div>
+<div class="grow"></div>
+{more}
+</aside>
+</main>
+''' + TAIL
+
+
 # ---------------- CONTACT ----------------
 def field(name, label, kind='input', req=True, ph='', typ='text', auto=''):
     need = ' required' if req else ''
@@ -799,7 +964,7 @@ def redirect_stub(url):
 </head><body><p>This page has moved to <a href="{url}">{SITE}{url}</a>.</p></body></html>
 '''
 
-pages = [('index.html', URL['home'], home), ('work.html', URL['work'], work), ('about.html', URL['about'], info), ('contact.html', URL['contact'], contact_pg)] + [(c['file'], c['url'], case_page(k)) for k, c in CASES.items()]
+pages = [('index.html', URL['home'], home), ('work.html', URL['work'], work), ('about.html', URL['about'], info), ('blog/index.html', URL['blog'], blog), ('contact.html', URL['contact'], contact_pg)] + [(c['file'], c['url'], case_page(k)) for k, c in CASES.items()] + [(p['file'], p['url'], post_page(p)) for p in POSTS]
 CHANGED = set()   # pages whose text this build changed: their sitemap date is today
 def lastmod(fn):   # the day a page last changed: today if this build changed it, else its last commit
     if fn in CHANGED:
