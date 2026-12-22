@@ -1,6 +1,6 @@
 """Builds the portfolio pages. Edit content here, then run: python _tools/build.py
 Lives in _tools/ so GitHub Pages (Jekyll) never publishes it; writes the pages to the repo root."""
-import os, re, hashlib
+import os, re, hashlib, json, subprocess, datetime
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repo root, whatever the cwd
 VER = hashlib.sha1(b''.join(open(os.path.join(OUT, 'assets', f), 'rb').read() for f in ('styles.css', 'app.js'))).hexdigest()[:8]
 # Page transitions (separate file). Cache-busted the same way once it exists; plain link until then.
@@ -18,6 +18,13 @@ REC_URL = 'https://www.linkedin.com/in/vasu97/details/recommendations/'   # wher
 RESUME = '/assets/Vasu-Gondaliya-Resume.pdf'      # your resume PDF in assets/
 SHOT_MAX = 720   # widest a case-study screenshot gets, in px; must match --shot-max in assets/styles.css
 OG_IMAGE = '/assets/og-cover.png'                 # the picture shown when a page is shared (1200x630)
+# Visitor analytics: Microsoft Clarity (clarity.microsoft.com, free): visits, time on page, scroll depth, heatmaps,
+# recordings. Paste the project ID from Clarity > Settings > Overview. '' = no tracking at all.
+# It loads after the page has finished and gone idle, so it never slows the first view (PageSpeed).
+CLARITY_ID = 'zx41qesg3m'
+# Who you are, for search engines (schema.org structured data in every page head). Facts only: they show in results.
+PERSON = dict(name='Vasu Gondaliya', job='Product Designer', photo='/assets/vasu-photo.jpg', city='Ahmedabad', country='IN',
+              skills=['Product Design', 'Design Systems', 'UX Design', 'UI Design', 'User Research', 'Prototyping', 'Figma', 'Design in Code with AI'])
 
 # Contact form delivery: Web3Forms (web3forms.com) emails every message to the address the key was made for.
 # The access key is public by design (it only lets people send you messages), so it can live in the site.
@@ -122,6 +129,47 @@ I = {
  'reset': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 }
 
+def clarity():   # the Clarity tag, started once the page is loaded and the browser is idle
+    if not CLARITY_ID:
+        return ''
+    return ('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+            'function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}'
+            'addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(go,{timeout:3000})})'
+            f'}})(window,document,"clarity","script","{CLARITY_ID}");</script>\n')
+
+# Structured data (JSON-LD): who the site is about, what each page is, and where it sits. One graph per page;
+# the Person and the WebSite carry fixed @ids so every page points at the same two things.
+def schema(title, desc, path):
+    pid, wid, url = f'{SITE}/#person', f'{SITE}/#website', f'{SITE}{path}'
+    person = {'@type': 'Person', '@id': pid, 'name': PERSON['name'], 'jobTitle': PERSON['job'], 'url': f'{SITE}/',
+              'image': SITE + PERSON['photo'], 'sameAs': [LINKEDIN, GITHUB], 'knowsAbout': PERSON['skills'],
+              'address': {'@type': 'PostalAddress', 'addressLocality': PERSON['city'], 'addressCountry': PERSON['country']}}
+    site = {'@type': 'WebSite', '@id': wid, 'url': f'{SITE}/', 'name': PERSON['name'], 'inLanguage': 'en', 'publisher': {'@id': pid}}
+    def crumbs(*items):   # (name, path) pairs after Home
+        return {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + p} for i, (n, p) in enumerate((('Home', '/'),) + items)]}
+    page = {'@id': url + '#webpage', 'url': url, 'name': title, 'description': desc, 'inLanguage': 'en', 'isPartOf': {'@id': wid},
+            'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + OG_IMAGE}}
+    case = next((c for c in CASES.values() if c['url'] == path), None) if 'CASES' in globals() else None
+    if path == '/':
+        graph = [site, person, dict(page, **{'@type': 'WebPage', 'about': {'@id': pid}})]
+    elif path == URL['about']:
+        graph = [site, person, dict(page, **{'@type': 'ProfilePage', 'mainEntity': {'@id': pid}, 'breadcrumb': {'@id': url + '#breadcrumb'}}), crumbs(('About', path))]
+    elif case:
+        name = re.sub(r'<br\s*/?>', ' ', case['h1'])
+        year = next((v for k, e, v in case['meta'] if k == 'Year'), None)
+        work = {'@type': 'CreativeWork', '@id': url + '#work', 'name': f'{name} case study', 'headline': f'{name} case study',
+                'description': desc, 'url': url, 'inLanguage': 'en', 'author': {'@id': pid}, 'creator': {'@id': pid},
+                'image': SITE + OG_IMAGE, 'isPartOf': {'@id': wid}, 'genre': 'Product design case study'}
+        if year and year.isdigit():
+            work['dateCreated'] = year
+        graph = [site, dict(page, **{'@type': 'WebPage', 'mainEntity': {'@id': url + '#work'}, 'breadcrumb': {'@id': url + '#breadcrumb'}}),
+                 work, crumbs((name, path))]
+    else:
+        kind = {URL['work']: ('CollectionPage', 'Work'), URL['contact']: ('ContactPage', 'Contact')}.get(path, ('WebPage', title))
+        graph = [site, dict(page, **{'@type': kind[0], 'about': {'@id': pid}, 'breadcrumb': {'@id': url + '#breadcrumb'}}), crumbs((kind[1], path))]
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+
 def head(title, desc, path, index=True, lcp=None):   # lcp: (src, sizes) of the page's first big image, preloaded   # index=False: a page search engines should skip (the 404)
     return f'''<!doctype html>
 <html lang="en" data-theme="dark">
@@ -144,7 +192,7 @@ addEventListener('pageshow',function(){{document.documentElement.classList.remov
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if path.startswith('/projects/') else 'website'}">
 <meta property="og:site_name" content="Vasu Gondaliya">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -164,7 +212,7 @@ addEventListener('pageshow',function(){{document.documentElement.classList.remov
 {preload_pic(*lcp) if lcp else ""}<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
-</head>
+{schema(title, desc, path) if index else ''}{clarity()}</head>
 '''
 
 # Let's Talk goes to the Contact page; one component for the nav and the mobile menu.
@@ -752,8 +800,19 @@ def redirect_stub(url):
 '''
 
 pages = [('index.html', URL['home'], home), ('work.html', URL['work'], work), ('about.html', URL['about'], info), ('contact.html', URL['contact'], contact_pg)] + [(c['file'], c['url'], case_page(k)) for k, c in CASES.items()]
+CHANGED = set()   # pages whose text this build changed: their sitemap date is today
+def lastmod(fn):   # the day a page last changed: today if this build changed it, else its last commit
+    if fn in CHANGED:
+        return datetime.date.today().isoformat()
+    try:
+        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', fn], cwd=OUT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        d = ''
+    return d or datetime.date.today().isoformat()
 def write(fn, text):
     path = os.path.join(OUT, fn)
+    if not os.path.exists(path) or open(path, encoding='utf-8').read() != text:
+        CHANGED.add(fn)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8').write(text)
 for fn, url, html in pages:
@@ -765,6 +824,6 @@ write('info.html', redirect_stub(URL['about']))   # Info was renamed About: the 
 write('404.html', not_found)   # not in `pages`: it stays out of the sitemap
 # Search engines: every canonical URL, and where to find the list.
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + ''.join(f'<url><loc>{SITE}{url}</loc></url>\n' for fn, url, html in pages) + '</urlset>\n')
+      + ''.join(f'<url><loc>{SITE}{url}</loc><lastmod>{lastmod(fn)}</lastmod></url>\n' for fn, url, html in pages) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 print(f'built {len(pages)} pages')
