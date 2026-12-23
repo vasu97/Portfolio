@@ -22,6 +22,12 @@ OG_IMAGE = '/assets/og-cover.png'                 # the picture shown when a pag
 # recordings. Paste the project ID from Clarity > Settings > Overview. '' = no tracking at all.
 # It loads after the page has finished and gone idle, so it never slows the first view (PageSpeed).
 CLARITY_ID = 'zx41qesg3m'
+# Product analytics: PostHog (posthog.com, free tier): page views, clicks, funnels, where visitors go next.
+# Paste the Project token (starts with phc_, public by design) from PostHog > Project settings. '' = PostHog off.
+# POSTHOG_HOST: 'https://us.i.posthog.com' for a US Cloud project, 'https://eu.i.posthog.com' for EU Cloud.
+# Like Clarity, it starts only after the page has loaded and the browser is idle.
+POSTHOG_KEY = 'phc_ydYXXtponnDXFZp7pX2NnGTnh8zhiyFMx5xrJnAyQ4h7'
+POSTHOG_HOST = 'https://us.i.posthog.com'
 # Who you are, for search engines (schema.org structured data in every page head). Facts only: they show in results.
 PERSON = dict(name='Vasu Gondaliya', job='Product Designer', photo='/assets/vasu-photo.jpg', city='Ahmedabad', country='IN',
               skills=['Product Design', 'Design Systems', 'UX Design', 'UI Design', 'User Research', 'Prototyping', 'Figma', 'Design in Code with AI'])
@@ -137,6 +143,16 @@ def clarity():   # the Clarity tag, started once the page is loaded and the brow
             'addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(go,{timeout:3000})})'
             f'}})(window,document,"clarity","script","{CLARITY_ID}");</script>\n')
 
+# PostHog's official loader (posthog.com/docs/libraries/js), unchanged; only the init call waits for an idle browser
+PH_STUB = ('!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),'
+           'o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);')
+def posthog():
+    if not POSTHOG_KEY:
+        return ''
+    init = f"posthog.init('{POSTHOG_KEY}',{{api_host:'{POSTHOG_HOST}',defaults:'2026-08-30',person_profiles:'identified_only'}})"
+    return ('<script>' + PH_STUB + 'addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(function(){'
+            + init + '},{timeout:3000})});</script>\n')
+
 # Structured data (JSON-LD): who the site is about, what each page is, and where it sits. One graph per page;
 # the Person and the WebSite carry fixed @ids so every page points at the same two things.
 def schema(title, desc, path):
@@ -218,7 +234,7 @@ addEventListener('pageshow',function(){{document.documentElement.classList.remov
 {preload_pic(*lcp) if lcp else ""}<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
-{schema(title, desc, path) if index else ''}{clarity()}</head>
+{schema(title, desc, path) if index else ''}{clarity()}{posthog()}</head>
 '''
 
 # Let's Talk goes to the Contact page; one component for the nav and the mobile menu.
@@ -292,8 +308,16 @@ PROJECTS = [
  dict(key='thence', t='Thence:', d='The agency site, rebuilt and launched in Webflow so marketing can update it without developers.', y='2022–23', ph='Screenshot: thence.co homepage', img='/assets/shots/thence/home-card.webp?v=4', alt='thence.co homepage in a browser: the Surge Ahead to Product Success hero and the About us section', href='https://www.thence.digital',
       chips=['<span class="badge g">Live</span>', '<span class="badge">Webflow build</span>']),
  dict(key='ajmera', nda=True, t="Ajmera's AI-powered platform", d='Assets, service and spaces on web and mobile. Sole designer, then built it in code with AI agents.', y='2023–26', ph='Blurred or redrawn screens only (NDA)', img='/assets/shots/ajmera/home-card.webp?v=2', alt='Blurred home dashboard of an asset management web app (under NDA)', href=None,
-      chips=[f'<span class="badge">{svg(I["lock"], 11)}NDA</span>', '<span class="badge">Sole designer</span>', '<span class="badge">Coming soon</span>']),
+      chips=[f'<span class="badge">{svg(I["lock"], 11)}NDA</span>', '<span class="badge">Sole designer</span>', '<span class="badge">Locked</span>']),
 ]
+# Which cards each page shows, in order. Home: the featured four, then a "See all work" button. Work: every case study.
+HOME_CARDS = ['nutrihq', 'angel', 'ventura', 'asepsis']
+WORK_CARDS = ['ajmera', 'nutrihq', 'angel', 'ventura', 'thence', 'asepsis']
+def cards(keys, pfx):
+    by = {p['key']: p for p in PROJECTS}
+    return ''.join(card(by[k], pfx, i == 0) for i, k in enumerate(keys))
+def proj(key):
+    return next(p for p in PROJECTS if p['key'] == key)
 
 def card(p, pfx, first=False):   # first: the page's first card, its cover loads straight away
     tag = 'a' if p['href'] else 'div'
@@ -343,8 +367,9 @@ home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years
 <section class="col-c">
 <p class="intro h-lead has-logos"><b>Product designer</b> with 7 years across fintech, enterprise, health and AI products. Often the only designer on the team, I own the work from first sketch to shipped UI, and now build it in code with AI agents.</p>
 {logos()}
-<div class="sec-head"><h2 class="lbl" style="margin:0">Selected work</h2><span class="lbl">({len(PROJECTS)})</span></div>
-{''.join(card(p, 'h', i == 0) for i, p in enumerate(PROJECTS))}
+<div class="sec-head"><h2 class="lbl" style="margin:0">Selected work</h2><span class="lbl">({len(HOME_CARDS)})</span></div>
+{cards(HOME_CARDS, 'h')}
+<div class="see-all"><a class="btn" href="{URL['work']}">See all work{svg(I['right'], 14)}</a></div>
 </section>
 <div class="col-f">{foot()}</div>
 <aside class="col-r">
@@ -382,36 +407,37 @@ LB = f'''<dialog class="lb" aria-label="Shot viewer">
 <div class="lb-foot lb-hint"><span class="lb-k"><kbd>&larr;</kbd><kbd>&rarr;</kbd> to browse</span><span class="lb-k"><kbd>Z</kbd> or click to zoom</span><span class="lb-sw">Swipe to browse · Tap to zoom</span></div>
 </dialog>'''
 
-SHOT_TYPES = list(dict.fromkeys(s[4] for s in SHOTS))   # filter order = first appearance in SHOTS
 def shot(i, k, ar, ph, t, m, y='Year', img=None, badge=None):   # y: year ('Year' = placeholder); img: file in assets/shots/; badge: e.g. 'Client project'
     w, h = (int(x) for x in ar.split('/'))
     wide = ' wide' if w > h else ''
-    box = (f'<div class="ph shot-ph has-img" style="aspect-ratio:{ar}" data-full="/assets/shots/{img}">{pic('/assets/shots/' + img, t, SZ_COL if wide else SZ_HALF, eager=not i)}<span>{t}</span></div>' if img
+    box = (f'<div class="ph shot-ph has-img" style="aspect-ratio:{ar}" data-full="/assets/shots/{img}">{pic('/assets/shots/' + img, t, SZ_COL if wide else SZ_HALF)}<span>{t}</span></div>' if img
            else f'<div class="ph shot-ph" style="aspect-ratio:{ar}"><span>{ph}</span></div>')      # landscape shots take the full row, square and portrait ones pair up
     return (f'<figure class="shot{wide}" data-type="{m}"><button class="shot-open" type="button" data-i="{i}" aria-label="Open {t} full size">'
             f'{box}'
             f'<span class="shot-x" aria-hidden="true">{svg(EXPAND)}</span></button>'
             f'<figcaption><span><span class="shot-i">{i + 1:02d}</span><span class="shot-t">{t}</span>{f'<span class="badge shot-b">{badge}</span>' if badge else ''}</span><span class="shot-m"><span>{m}</span><span class="shot-dot" aria-hidden="true">·</span><span class="shot-y">{y}</span></span></figcaption></figure>')
-def shot_filters():
-    rows = [('all', 'All', len(SHOTS))] + [(t, t, sum(1 for s in SHOTS if s[4] == t)) for t in SHOT_TYPES]
-    li = ''.join(f'<li><button type="button" data-f="{f}" aria-pressed="{"true" if f == "all" else "false"}"><span class="f-n">{n:02d}</span><span>{lab}</span><span class="f-k">{k:02d}</span></button></li>'
-                 for n, (f, lab, k) in enumerate(rows, 1))
-    return f'<div class="f-head"><span class="lbl">Filter</span><span class="lbl">Count</span></div><ul class="filters" aria-label="Filter shots">{li}</ul>'
-work = head('Work · Vasu Gondaliya', 'A running collection of design work by Vasu Gondaliya: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on Home.', URL['work'], lcp=('/assets/shots/' + SHOTS[0][6], SZ_COL if (lambda w, h: w > h)(*(int(x) for x in SHOTS[0][1].split('/'))) else SZ_HALF)) + '<body class="shots-pg">\n' + nav('Work') + f"""
+def jump_list():   # Work, left column: jump to a section; app.js scrolls there and follows the reading position
+    rows = [('case-studies', 'Case studies', len(WORK_CARDS)), ('shots', 'Shots', len(SHOTS))]
+    li = ''.join(f'<li><button type="button" data-jump="{a}" aria-pressed="{"true" if n == 1 else "false"}"><span class="f-n">{n:02d}</span><span>{lab}</span><span class="f-k">{k:02d}</span></button></li>'
+                 for n, (a, lab, k) in enumerate(rows, 1))
+    return f'<div class="f-head"><span class="lbl">Jump to</span><span class="lbl">Count</span></div><ul class="filters" aria-label="Jump to a section">{li}</ul>'
+work = head('Work · Vasu Gondaliya', 'Design work by Vasu Gondaliya: case studies of fintech, enterprise, health and AI products, then a collection of product screens, mobile flows and brand pieces.', URL['work'], lcp=(proj(WORK_CARDS[0])['img'],)) + '<body class="shots-pg">\n' + nav('Work') + f"""
 <main class="layout">
 <aside class="col-l">
-<h1 class="h-xl">Shots.</h1>
-<p class="shots-sub">Screens, systems and small things.</p>
+<h1 class="h-xl">Work.</h1>
+<p class="shots-sub">Case studies first, then screens and small things.</p>
 <div class="grow"></div>
-{shot_filters()}
+{jump_list()}
 </aside>
 <section class="col-c">
-<div class="sec-head"><h2 class="lbl" style="margin:0" data-shots-title>All shots</h2><span class="lbl" data-shots-count>({len(SHOTS)})</span></div>
+<div class="sec-head" id="case-studies"><h2 class="lbl" style="margin:0">Case studies</h2><span class="lbl">({len(WORK_CARDS)})</span></div>
+{cards(WORK_CARDS, 'w')}
+<div class="sec-head" id="shots"><h2 class="lbl" style="margin:0">Shots</h2><span class="lbl">({len(SHOTS)})</span></div>
 <div class="shots">{''.join(shot(i, *s) for i, s in enumerate(SHOTS))}</div>
 </section>
 <div class="col-f">{foot()}</div>
 <aside class="col-r">
-<p class="shots-intro">A running collection of design work without the case study: product screens, mobile flows, dashboards and brand pieces. Full project write-ups live on <a href="{URL['home']}">Home</a>.</p>
+<p class="shots-intro">Full case studies on top: the problem, my role, the decisions and what shipped. Below them, a running collection of screens, mobile flows and brand pieces.</p>
 <div class="grow"></div>
 {contact(COPYRIGHT)}
 </aside>

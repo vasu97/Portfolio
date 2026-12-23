@@ -10,7 +10,8 @@ A fast, static site with no framework and no build dependencies: one Python scri
 
 - Home, About, Work, Blog, Contact and case-study pages, all generated from one script
 - Dark and light themes that follow the visitor's system setting, with a toggle that remembers their choice
-- A shots gallery with filters and a full-screen viewer (keyboard, swipe and zoom)
+- A Work page with every case study, then a shots gallery with a full-screen viewer (keyboard, swipe and zoom)
+- Optional analytics: Microsoft Clarity and PostHog, each off until you paste its ID, loaded only once the page is idle
 - Responsive images: phones get smaller copies, the viewer opens the full-size original
 - Contact form that emails you through [Web3Forms](https://web3forms.com), with a mail-app fallback
 - Accessible by default: one heading per page, labelled controls, 44px tap targets on phones, reduced motion respected

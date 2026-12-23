@@ -394,6 +394,8 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .shots-intro{margin:0;font:400 14px/1.5 var(--fb);color:var(--fgl);max-width:320px}
 .shots-intro a{color:var(--fgl);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bds)}
 .shots-intro a:hover{color:var(--fg)}
+.see-all{display:flex;justify-content:center;padding:28px 0 40px}
+.sec-head[id]{scroll-margin-top:calc(var(--nav) + 8px)}
 .shots-sub{margin:16px 0 0;color:var(--fgx);font:400 14px/1.45 var(--fb)}
 /* shots: one editorial column; landscape shots take the row, square/portrait ones pair up */
 .shots{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:56px 8px;margin:8px var(--cx) 0;padding-bottom:96px}

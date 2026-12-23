@@ -156,9 +156,9 @@
   }));
   // filters (left column): show one type, update the heading and count
   const title = document.querySelector('[data-shots-title]'), count = document.querySelector('[data-shots-count]');
-  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters [data-f]').forEach(b => b.addEventListener('click', () => {
     const f = b.dataset.f;
-    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    document.querySelectorAll('.filters [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     all.forEach(s => { s.hidden = f !== 'all' && s.dataset.type !== f; });
     const n = all.filter(s => !s.hidden).length;
     if (title) title.textContent = f === 'all' ? 'All shots' : b.children[1].textContent;
@@ -523,6 +523,26 @@
   function soon(){ if(!raf) raf=requestAnimationFrame(fit); }
   fit(); window.addEventListener('resize', soon); window.addEventListener('load', soon);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(soon);
+})();
+
+/* Work: the "Jump to" list scrolls to a section, and marks the section being read */
+(function(){
+  var bs=[].slice.call(document.querySelectorAll('[data-jump]'));
+  if(!bs.length) return;
+  var secs=bs.map(function(b){ return document.getElementById(b.dataset.jump); });
+  bs.forEach(function(b,i){ b.addEventListener('click',function(){
+    var s=secs[i]; if(!s) return;
+    if(window.lenis) window.lenis.scrollTo(s,{offset:-parseFloat(getComputedStyle(s).scrollMarginTop||0)}); else s.scrollIntoView({behavior:'smooth'});
+  }); });
+  var tick=false;
+  function upd(){
+    tick=false;
+    var off=innerHeight*0.4, cur=0;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top - off <= 0) cur=i; });
+    bs.forEach(function(b,i){ b.setAttribute('aria-pressed', i===cur ? 'true' : 'false'); });
+  }
+  addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  upd();
 })();
 
 /* Blog: topic filters on the list; on a post, the "On this page" list follows the reading position, with a progress bar */
