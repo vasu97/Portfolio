@@ -26,7 +26,7 @@ CLARITY_ID = 'zx41qesg3m'
 # Paste the Project token (starts with phc_, public by design) from PostHog > Project settings. '' = PostHog off.
 # POSTHOG_HOST: 'https://us.i.posthog.com' for a US Cloud project, 'https://eu.i.posthog.com' for EU Cloud.
 # Like Clarity, it starts only after the page has loaded and the browser is idle.
-POSTHOG_KEY = 'phc_ydYXXtponnDXFZp7pX2NnGTnh8zhiyFMx5xrJnAyQ4h7'
+POSTHOG_KEY = 'phc_nyWy3wFP8PaeGh2W85PpRBG3jhC7jrUJUaz52FzGjED4'
 POSTHOG_HOST = 'https://us.i.posthog.com'
 # Who you are, for search engines (schema.org structured data in every page head). Facts only: they show in results.
 PERSON = dict(name='Vasu Gondaliya', job='Product Designer', photo='/assets/vasu-photo.jpg', city='Ahmedabad', country='IN',
