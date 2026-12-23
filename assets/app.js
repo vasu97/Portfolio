@@ -402,8 +402,11 @@ document.addEventListener('click', e => {
     if (moving) kick();
   }
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
-  // Clicking to show the stage photo also swaps the title under it: Product Designer -> Natural Bodybuilder.
+  // Hovering the photo, or clicking to pin the stage photo, swaps the title under it: Product Designer -> Natural Bodybuilder.
+  // The title stays swapped while either is true, so unpinning under the pointer keeps it until the pointer leaves.
   const col = root.closest('aside') || document.body;
+  let hovering = false;
+  const syncRole = () => role(hovering || pinned);
   function role(v) {
     col.classList.toggle('alt-role', v);
     const a = col.querySelector('.role-a'), b = col.querySelector('.role-b');
@@ -411,7 +414,7 @@ document.addEventListener('click', e => {
   }
   function setPinned(v, x, y) {
     pinned = v; root.setAttribute('aria-pressed', String(v)); root.classList.add('was-seen'); root.classList.toggle('pinned', v);
-    role(v);
+    syncRole();
     fx0 = x ?? W / 2; fy0 = y ?? H / 2; fullTo = v ? 1 : 0; kick();
   }
   root.addEventListener('pointerenter', e => {
@@ -419,18 +422,19 @@ document.addEventListener('click', e => {
     const [x, y] = local(e);
     if (show < .02) { p.x = p.tx = x; p.y = p.ty = y; p.vx = p.vy = 0; }
     p.tx = x; p.ty = y; showTo = 1; root.classList.add('was-seen'); kick();
+    hovering = true; syncRole();
   });
   root.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch' || editing()) return;
     const [x, y] = local(e); p.tx = x; p.ty = y; kick();
   });
-  root.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { showTo = 0; kick(); } });
+  root.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { showTo = 0; kick(); hovering = false; syncRole(); } });
   root.addEventListener('click', e => { if (editing()) return; const [x, y] = local(e); setPinned(!pinned, x, y); });
   root.addEventListener('keydown', e => {
     if (editing() || (e.key !== 'Enter' && e.key !== ' ')) return;
     e.preventDefault(); setPinned(!pinned);
   });
-  new MutationObserver(() => { if (editing()) { showTo = show = 0; fullTo = full = 0; pinned = false; root.setAttribute('aria-pressed', 'false'); role(false); kick(); } })
+  new MutationObserver(() => { if (editing()) { showTo = show = 0; fullTo = full = 0; pinned = false; hovering = false; root.setAttribute('aria-pressed', 'false'); role(false); kick(); } })
     .observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if (window.ResizeObserver) new ResizeObserver(() => { size(); kick(); }).observe(root);
   size(); kick();
