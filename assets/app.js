@@ -1,3 +1,14 @@
+/* Analytics: named events for PostHog (when the site has a PostHog token). Never send names, emails or message text. */
+window.track = (name, props) => { try { if (window.posthog && posthog.capture) posthog.capture(name, props); } catch (e) {} };
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  if (/\.pdf($|\?)/i.test(href)) track('resume_clicked', { from: location.pathname });
+  else if (href.startsWith('mailto:')) track('email_clicked', { from: location.pathname });
+  else if (a.classList.contains('card')) track('project_card_clicked', { project: (a.querySelector('.cap b') || {}).textContent, to: href, from: location.pathname });
+});
+
 (() => {
   const root = document.documentElement;
   const page = location.pathname.split('/').pop() || 'index.html';
@@ -101,9 +112,11 @@
         const r = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         const res = await r.json().catch(() => ({}));
         if (!r.ok || res.success === false) throw new Error(res.message || r.status);
+        track('contact_form_sent');
         done(`Thanks, ${name.split(' ')[0]}! Your message is on its way.`, `I’ll reply to <b>${safe(email)}</b>.`);
         form.reset();
       } catch {
+        track('contact_form_failed');
         formErr.textContent = `Couldn’t send just now. Please email me at ${form.dataset.to} instead.`;
       } finally {
         btn.disabled = false; btn.querySelector('span').textContent = 'Send message';
@@ -153,6 +166,7 @@
   all.forEach(s => s.querySelector('.shot-open').addEventListener('click', e => {
     shots = all.filter(x => !x.hidden);
     opener = e.currentTarget; show(shots.indexOf(s)); lb.showModal();
+    track('shot_opened', { shot: s.querySelector('.shot-t').textContent });
   }));
   // filters (left column): show one type, update the heading and count
   const title = document.querySelector('[data-shots-title]'), count = document.querySelector('[data-shots-count]');
