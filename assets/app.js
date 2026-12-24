@@ -65,18 +65,34 @@ document.addEventListener('click', e => {
     const formErr = form.querySelector('.form-err');
     if (!form.dataset.endpoint) form.querySelector('.send .note').textContent = 'Opens your mail app with the message filled in.';
     const rules = {
-      name: v => v.trim() ? '' : 'Please add your name.',
+      name: v => !v.trim() ? 'Please add your name.'
+        : /\p{L}/u.test(v) ? '' : 'Please use letters for your name.',
       email: v => !v.trim() ? 'Please add your email so I can reply.'
         : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'That email doesn’t look right.',
+      phone: v => {   // optional; if given: digits with + - ( ) and spaces, 7 to 15 digits (the international limit)
+        if (!v.trim()) return '';
+        if (!/^\+?[\d\s().-]+$/.test(v.trim())) return 'Use digits only, with + for the country code.';
+        const n = v.replace(/\D/g, '').length;
+        return n >= 7 && n <= 15 ? '' : 'That phone number doesn’t look right.';
+      },
       message: v => v.trim().length >= 10 ? '' : 'Please write a short message (at least 10 characters).',
     };
+    // Phone: drop letters and symbols as they are typed or pasted; a + is kept only at the start.
+    // Length is capped here, after cleaning, so pasting "Phone: +91 …" keeps every digit.
+    const tel = form.querySelector('[name=phone]');
+    if (tel) tel.addEventListener('input', () => {
+      const v = tel.value, clean = v.replace(/[^\d\s()+.-]/g, '').replace(/^\s+/, '').replace(/(?!^)\+/g, '').slice(0, 20);
+      if (clean !== v) { const p = Math.max(0, Math.min(clean.length, tel.selectionStart - (v.length - clean.length))); tel.value = clean; tel.setSelectionRange(p, p); }
+    });
     const check = el => {
       const rule = rules[el.name]; if (!rule) return true;
       const msg = rule(el.value);
       el.setAttribute('aria-invalid', msg ? 'true' : 'false');
       const err = document.getElementById('e-' + el.name);
       err.textContent = msg;
-      if (msg) el.setAttribute('aria-describedby', err.id); else el.removeAttribute('aria-describedby');
+      const help = document.getElementById('h-' + el.name);
+      const ids = [help && help.id, msg && err.id].filter(Boolean).join(' ');
+      if (ids) el.setAttribute('aria-describedby', ids); else el.removeAttribute('aria-describedby');
       return !msg;
     };
     form.querySelectorAll('.inp').forEach(el => {

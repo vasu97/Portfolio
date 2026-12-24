@@ -912,15 +912,19 @@ def post_page(p):
 
 
 # ---------------- CONTACT ----------------
-def field(name, label, kind='input', req=True, ph='', typ='text', auto=''):
+def field(name, label, kind='input', req=True, ph='', typ='text', auto='', mx=0, im='', hint_text=''):
     need = ' required' if req else ''
+    if mx: need += f' maxlength="{mx}"'
+    if im: need += f' inputmode="{im}"'
     if kind == 'ta':
         tag = f'<textarea class="inp ta" id="f-{name}" name="{name}" rows="6" placeholder="{ph}"{need}></textarea>'
     else:
         tag = f'<input class="inp" id="f-{name}" name="{name}" type="{typ}" placeholder="{ph}" autocomplete="{auto}"{need}>'
     # Supabase pattern: required fields are unmarked; only optional ones say so. Red appears only on error.
     hint = '' if req else ' <i>Optional</i>'
-    return f'<div class="fld"><label for="f-{name}">{label}{hint}</label>{tag}<p class="err" id="e-{name}" aria-live="polite"></p></div>'
+    help_p = f'<p class="help" id="h-{name}">{hint_text}</p>' if hint_text else ''
+    if hint_text: tag = tag.replace(f'id="f-{name}"', f'id="f-{name}" aria-describedby="h-{name}"', 1)
+    return f'<div class="fld"><label for="f-{name}">{label}{hint}</label>{tag}{help_p}<p class="err" id="e-{name}" aria-live="polite"></p></div>'
 
 contact_pg = head('Contact · Vasu Gondaliya', 'Hiring for a product design role, or want to talk about a project? Send Vasu Gondaliya a note by email, LinkedIn or the form, and he will get back to you.', URL['contact']) + '<body class="contact-pg">\n' + nav('Contact') + f'''
 <main class="layout">
@@ -933,10 +937,10 @@ contact_pg = head('Contact · Vasu Gondaliya', 'Hiring for a product design role
 <div class="row"><span class="lbl">LinkedIn</span><a href="{LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/vasu97</a><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">{brand('linkedin')}<span>Open</span></a></div>
 </div>
 <form class="form" data-form data-endpoint="{FORM_ENDPOINT}" data-to="{EMAIL}" novalidate>
-{field('name', 'Name', ph='Your name', auto='name')}
-{field('email', 'Email', ph='you@company.com', typ='email', auto='email')}
-{field('phone', 'Phone', req=False, ph='+91 00000 00000', typ='tel', auto='tel')}
-{field('message', 'Message', kind='ta', ph='Tell me about the role or project…')}
+{field('name', 'Name', ph='Your name', auto='name', mx=80)}
+{field('email', 'Email', ph='you@company.com', typ='email', auto='email', mx=254)}
+{field('phone', 'Phone', req=False, ph='+91 98765 43210', typ='tel', auto='tel', im='tel', hint_text='Include your country code.')}
+{field('message', 'Message', kind='ta', ph='Tell me about the role or project…', mx=5000)}
 {f'<input type="hidden" name="access_key" value="{WEB3FORMS_KEY}"><input type="hidden" name="from_name" value="{DOMAIN} contact form">' if WEB3FORMS_KEY else ''}
 <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="err form-err" aria-live="polite"></p>

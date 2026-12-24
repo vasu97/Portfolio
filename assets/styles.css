@@ -334,6 +334,8 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .inp[aria-invalid=true]:hover,.inp[aria-invalid=true]:focus{border-color:var(--erh);box-shadow:none}
 .fld:has(.inp[aria-invalid=true]) label{color:var(--er)}
 .err{margin:0;font-size:12px;color:var(--er);min-height:0}
+.help{margin:0;font-size:12px;color:var(--fgx)}
+.fld:has(.err:not(:empty)) .help{display:none}
 .err:empty{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .send{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
