@@ -24,6 +24,38 @@ document.addEventListener('click', e => {
     if (!saved) root.dataset.theme = e.matches ? 'light' : 'dark';
   });
 
+  /* ---------- Christmas lights: December only. On by default; the choice is remembered.
+     The lights themselves (assets/festive.js) load only while they are on. ---------- */
+  const fest = document.querySelector('[data-festive]');
+  if (fest && new Date().getMonth() === 11) {
+    let on = true; try { on = localStorage.getItem('vg-festive') !== 'off'; } catch (_) {}
+    let loading = null;
+    const load = () => loading || (loading = new Promise(res => {
+      if (window.vgFestive) return res();
+      const s = document.createElement('script'); s.src = document.querySelector('[data-festive-src]').dataset.festiveSrc;
+      s.onload = res; document.head.appendChild(s);
+    }));
+    // The string drops in and flickers on when the visitor lands on Home (first visit, reload, or a link from
+    // another site) and the first time they reach Home in a visit; moving between pages here, it is already up.
+    // On a landing the hat drops with the lights, after the page's intro, so it stays hidden until then.
+    let seen = false; try { seen = sessionStorage.getItem('vg-fest-drop') === '1'; } catch (_) {}
+    let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (_) {}
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const landing = !nav || nav.type === 'reload' || (nav.type === 'navigate' && !same);
+    const dropOnLoad = !!document.querySelector('.hat-u') && (landing || !seen);
+    const set = (v, user) => {
+      on = v; fest.setAttribute('aria-pressed', String(v));
+      try { localStorage.setItem('vg-festive', v ? 'on' : 'off'); } catch (_) {}
+      // html.fest-on shows the hat at once (before first paint), so it is in the page-change snapshot with the text.
+      if (v) { if (user || !dropOnLoad) root.classList.add('fest-on'); load().then(() => on && window.vgFestive.on(user, user || dropOnLoad)); }
+      else if (window.vgFestive) window.vgFestive.off(); else root.classList.remove('fest-on');
+      if (user) track('festive_toggled', { on: v, from: location.pathname });
+    };
+    fest.hidden = false;
+    fest.addEventListener('click', () => set(!on, true));
+    if (on) set(true, false);
+  }
+
   /* ---------- clock (Ahmedabad time) ---------- */
   const clock = document.getElementById('clock');
   const tick = () => {

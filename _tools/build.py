@@ -3,6 +3,8 @@ Lives in _tools/ so GitHub Pages (Jekyll) never publishes it; writes the pages t
 import os, re, hashlib, json, subprocess, datetime
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repo root, whatever the cwd
 VER = hashlib.sha1(b''.join(open(os.path.join(OUT, 'assets', f), 'rb').read() for f in ('styles.css', 'app.js'))).hexdigest()[:8]
+# Christmas lights (assets/festive.js): loaded by app.js only in December, and only when the lights are on.
+FVER = hashlib.sha1(open(os.path.join(OUT, 'assets', 'festive.js'), 'rb').read()).hexdigest()[:8]
 # Page transitions (separate file). Cache-busted the same way once it exists; plain link until then.
 _T = os.path.join(OUT, 'assets', 'transitions.css')
 TRANS = '/assets/transitions.css' + (f'?v={hashlib.sha1(open(_T, "rb").read()).hexdigest()[:8]}' if os.path.exists(_T) else '')
@@ -113,6 +115,7 @@ BRAND = {
 def brand(k, s=14):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{BRAND[k]}"/></svg>'
 I = {
+ 'tree': '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z"/><path d="M12 22v-3"/>',
  'arrow-left': '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
  'arrow-up-right': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
  'dribbble': '<circle cx="12" cy="12" r="10"/><path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"/><path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"/><path d="M8.56 2.75c4.37 6 6 9.42 8 17.72"/>',
@@ -237,6 +240,33 @@ addEventListener('pageshow',function(){{document.documentElement.classList.remov
 {schema(title, desc, path) if index else ''}{clarity()}{posthog()}</head>
 '''
 
+# Christmas button: the site's own icon button (btn ib t) with a ring of 16 pin lights on its edge, inside its 26px box.
+# Hidden by default; app.js shows it in December and turns the lights on and off (assets/festive.js).
+def _ring():
+    import math
+    x0, y0, x1, y1, r, n = 1, 1, 25, 25, 5, 16
+    w, h, arc = x1 - x0 - 2 * r, y1 - y0 - 2 * r, math.pi * r / 2
+    segs = [(w, lambda u: (x0 + r + u, y0)), (arc, lambda u: (x1 - r + r * math.sin(u / r), y0 + r - r * math.cos(u / r))),
+            (h, lambda u: (x1, y0 + r + u)), (arc, lambda u: (x1 - r + r * math.cos(u / r), y1 - r + r * math.sin(u / r))),
+            (w, lambda u: (x1 - r - u, y1)), (arc, lambda u: (x0 + r - r * math.sin(u / r), y1 - r + r * math.cos(u / r))),
+            (h, lambda u: (x0, y1 - r - u)), (arc, lambda u: (x0 + r - r * math.cos(u / r), y0 + r - r * math.sin(u / r)))]
+    per = sum(a for a, _ in segs); dots = ''
+    for k in range(n):
+        s_ = (k + .5) / n * per
+        for ln, f in segs:
+            if s_ <= ln: x, y = f(s_); break
+            s_ -= ln
+        dots += f'<circle class="fl l{k % 4}" cx="{x:.1f}" cy="{y:.1f}" r=".7" style="--d:{k * .025:.3f}s"/>'
+    return (f'<svg class="fring" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect class="fw" x="1" y="1" width="24" height="24" rx="5"/>{dots}</svg>')
+# Santa hat on the u of "I'm Vasu." (Home). Hidden until html.fest-on; part of the page so it moves with the text.
+HAT = '<svg class="xhat" viewBox="0 0 30 24" aria-hidden="true"><defs><filter id="xfur" x="-25%" y="-40%" width="150%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="xvel" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.32 0" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in" result="dm"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dm"/></feMerge></filter><linearGradient id="xbd" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#7d0d12"/><stop offset=".45" stop-color="#d3262d"/><stop offset="1" stop-color="#9b1219"/></linearGradient><linearGradient id="xfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f0ea"/><stop offset="1" stop-color="#dcd6cc"/></linearGradient><radialGradient id="xpg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f1ede6"/><stop offset="1" stop-color="#dcd6cc"/></radialGradient></defs><g filter="url(#xvel)"><path d="M4 18 C 6 8, 15 1, 25 4 C 22 7, 21 10, 23 16 Z" fill="url(#xbd)"/><path d="M21.5 5.5 C 19.5 8, 19.2 11.5, 20.6 16" stroke="#000" stroke-opacity=".28" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M7 15 C 8.5 9.5, 12.5 5.2, 18 4.2" stroke="#fff" stroke-opacity=".22" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><rect x="2.6" y="17.0" width="23.5" height="6.6" rx="3.3" fill="#000" opacity=".28" filter="url(#xfur)"/><rect x="2" y="15.6" width="23.5" height="6.6" rx="3.3" fill="url(#xfg)" filter="url(#xfur)"/><rect x="4" y="16.5" width="18.5" height="1.3" rx=".65" fill="#fff" opacity=".7" filter="url(#xfur)"/><circle cx="25.7" cy="4.7" r="3.1" fill="#000" opacity=".25" filter="url(#xfur)"/><circle cx="25.3" cy="4" r="3.1" fill="url(#xpg)" filter="url(#xfur)"/></svg>'
+# ---------- Christmas decoration: the ONE switch ----------
+# True: the lights button in the header, the Santa hat on Home, lights (Home) and snow (all pages).
+# False: none of it is on the pages; the code stays here and in assets/festive.js for next year.
+# Even when True it only shows in December (assets/app.js checks the month), so it can never show in July.
+FESTIVE = True
+FEST_BTN = f'<button class="btn ib t fest" data-festive hidden aria-label="Christmas lights" aria-pressed="false">{_ring()}{svg(I["tree"])}</button>' if FESTIVE else ''
+
 # Let's Talk goes to the Contact page; one component for the nav and the mobile menu.
 def lets_talk(size):
     return f'<a class="btn {size}" href="{URL["contact"]}">{svg(I["msg"])}Let\'s Talk</a>'
@@ -249,6 +279,7 @@ def nav(cur):
 <a class="logo" href="{URL['home']}"><img class="mark" src="/assets/vasu-face-48.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
 <nav class="links" aria-label="Main">{links}</nav>
 <div class="nav-r"><span id="clock"></span><div class="tools">
+{FEST_BTN}
 <button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun">{svg(I['sun'])}</span><span class="ico-moon">{svg(I['moon'])}</span></button>
 {lets_talk('lt')}
 <a class="btn p lt" href="{RESUME}" download>{svg(I['dl'])}Resume</a>
@@ -345,7 +376,7 @@ def card(p, pfx, first=False):   # first: the page's first card, its cover loads
 </{tag}>'''
 
 TAIL = f'''<script src="/assets/vendor/lenis.min.js"></script>
-<script src="/assets/app.js?v={VER}"></script>
+<script src="/assets/app.js?v={VER}" {f'data-festive-src="/assets/festive.js?v={FVER}"' if FESTIVE else ""}></script>
 </body></html>'''
 # Home and Info share one photo component: soft-lens reveal, click swaps the title under it.
 PHOTO = '''<div class="ph photo has-img lens" data-src="/assets/vasu-photo.webp" data-reveal="/assets/vasu-stage.jpg?v=face" style="background-image:url(/assets/vasu-photo.webp)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''
@@ -357,7 +388,7 @@ STATUS = '<span class="status"><span class="dot"></span><span>Open to work</span
 home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years across fintech, enterprise, health and AI products. Selected work: NutriHQ, Angel One NXT 2.0 and Ventura Securities.', URL['home'], lcp=(PROJECTS[0]['img'],)) + '<body>\n' + nav('Home') + f'''
 <main class="layout">
 <aside class="col-l">
-<h1 class="h-xl">Hello!<br>I'm Vasu.</h1>
+<h1 class="h-xl">Hello!<br>I'm Vas<span class="hat-u">u{HAT if FESTIVE else ''}</span>.</h1>
 <span class="status m-only"><span class="dot"></span>Open to work</span>
 <div class="grow"></div>
 {socials()}

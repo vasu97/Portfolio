@@ -547,6 +547,26 @@ a.tl:focus-visible,.tl-b:focus-visible{outline:2px solid var(--pr);outline-offse
 .btn.t svg{color:var(--fgl)}
 .btn.t:hover svg{color:var(--fg)}
 .btn.t:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
+/* Christmas button (December only): the plain icon button with 16 pin lights on its edge. On, only the lights glow. */
+.fest{position:relative}
+.fring{position:absolute;inset:-1px;pointer-events:none;overflow:visible}
+.fring .fw{fill:none;stroke:var(--fgx);stroke-width:.8;opacity:.3}
+.fring .fl{fill:var(--fgx);opacity:.55;transition:fill .3s,opacity .3s,filter .3s;transition-delay:var(--d)}
+.fest[aria-pressed=true] .fl{opacity:1}
+.fest[aria-pressed=true] .l0{fill:#ff4d4d;filter:drop-shadow(0 0 1.4px #ff4d4d)}
+.fest[aria-pressed=true] .l1{fill:#ffc43d;filter:drop-shadow(0 0 1.4px #ffc43d)}
+.fest[aria-pressed=true] .l2{fill:#3ddc84;filter:drop-shadow(0 0 1.4px #3ddc84)}
+.fest[aria-pressed=true] .l3{fill:#4d9dff;filter:drop-shadow(0 0 1.4px #4d9dff)}
+.hat-u{position:relative;display:inline-block}
+.xhat{display:none;position:absolute;pointer-events:none;overflow:visible;left:-.16em;top:-.29em;width:.976em;height:.794em;transform:rotate(16deg);transform-origin:50% 100%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+html.fest-on .xhat{display:block}
+.xhat.drop{animation:hatin .5s cubic-bezier(.3,1.6,.6,1) both}
+.xhat.out{animation:hatout .45s cubic-bezier(.5,0,.75,0) both}
+@keyframes hatin{from{transform:translateY(-14px) rotate(-18deg);opacity:0}}
+@keyframes hatout{to{transform:translateY(-12px) rotate(46deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.xhat.drop{animation:none}.xhat.out{animation:hatfade .2s linear both}.fring .fl{transition:none}}
+@keyframes hatfade{to{opacity:0}}
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:49}
 /* Theme toggle shows the theme it switches to: sun in dark, moon in light */
 [data-theme-toggle] span{display:contents}
 [data-theme=light] [data-theme-toggle] .ico-sun,:root:not([data-theme=light]) [data-theme-toggle] .ico-moon{display:none}
