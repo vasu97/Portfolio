@@ -541,13 +541,18 @@ document.addEventListener('click', e => {
   document.querySelectorAll('dialog').forEach(function(d){ d.setAttribute('data-lenis-prevent', ''); });
 })();
 
-/* About: recommendation. Without JS the full text shows; with JS it is clamped behind "Show more". */
+/* About: recommendations. Without JS the full text shows; with JS a long one is clamped behind "Show more".
+   A short one (fits inside the clamp height) is left whole, with no button. */
 (function(){
-  var t=document.getElementById('rec-t'), b=document.querySelector('.rec-more'); if(!t||!b) return;
-  t.classList.add('clamped'); b.hidden=false;
-  b.addEventListener('click',function(){
-    var open=b.getAttribute('aria-expanded')!=='true';
-    b.setAttribute('aria-expanded',String(open)); t.classList.toggle('clamped',!open);
+  document.querySelectorAll('.rec').forEach(function(card){
+    var t=card.querySelector('.rec-t'), b=card.querySelector('.rec-more'); if(!t||!b) return;
+    t.classList.add('clamped');
+    if(t.scrollHeight<=t.clientHeight+4){ t.classList.remove('clamped'); return; }
+    b.hidden=false;
+    b.addEventListener('click',function(){
+      var open=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded',String(open)); t.classList.toggle('clamped',!open);
+    });
   });
 })();
 

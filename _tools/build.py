@@ -10,7 +10,7 @@ _T = os.path.join(OUT, 'assets', 'transitions.css')
 TRANS = '/assets/transitions.css' + (f'?v={hashlib.sha1(open(_T, "rb").read()).hexdigest()[:8]}' if os.path.exists(_T) else '')
 # ============================================================================================================
 # MAKE IT YOURS: the site-wide settings. Change these first, then the content lists further down
-# (PROJECTS, SHOTS, SERV, TOOLS, EXP, AW, REC, CASES) and the images in assets/.
+# (PROJECTS, SHOTS, SERV, TOOLS, EXP, AW, RECS, CASES) and the images in assets/.
 # ============================================================================================================
 SITE = 'https://vasu97.site'                     # your live address, no trailing slash (also put the bare domain in CNAME)
 DOMAIN = SITE.split('://', 1)[1]
@@ -484,17 +484,27 @@ SERV = [('Product Design', 'End-to-end flows and screens for web and mobile, fro
 TOOLS = [('Figma', 'Variables, auto layout, prototyping', ['figma']), ('Claude Code', 'Building designed UI in code', ['claude']), ('Claude Design', 'Design exploration with AI', ['claude']),
          ('Figma MCP', 'Design-to-code handoff for AI agents', ['figma']), ('Webflow', 'No-code websites', ['webflow']), ('Framer', 'No-code websites', ['framer']),
          ('FigJam', 'Workshops and flows', ['figma']), ('Jira', 'Delivery with engineering', ['jira']), ('Illustrator / Photoshop', 'Graphics and imagery', ['adobeillustrator']), ('After Effects / Spline', 'Motion and 3D', ['adobeaftereffects'])]
-# LinkedIn recommendation, word for word (12 Dec 2023). Writer shown by role only for now (no name or photo).
-REC = [('', "I highly recommend Vasu as a skilled and versatile designer with a strong focus on ownership, Figma expertise, design systems, and mentoring other designers"),
-       ('Design Systems', 'Really skilled and understanding existing products, gaps in systems, defining and documenting guidelines, grooming designers and auditing systems have been followed by the designer and also upgraded periodically based on needs.'),
-       ('Mentoring', 'Very patient and motivated to mentor and groom designers, particularly with figma basics. Explaining concepts in depth. He also makes certain that his learning is not curtailed by keeping up with industry standards.'),
-       ('', 'Overall a good collaborator, who is self driven when it needs to.He is a valuable asset to any team and I would not hesitate to recommend them to anyone.')]
+# LinkedIn recommendations, word for word, newest first. Writers shown by role only for now (no name or photo).
+# Each: (role, company, logo file, logo width, logo height, date, [(sub-heading or '', paragraph), ...])
+RECS = [
+    ('Senior Tech Lead at Ajmera Infotech', 'Ajmera Infotech', 'ajmera-mark.svg', 12, 15, '25 Dec 2026', [
+        ('', 'I had the chance of working closely with Vasu and can surely recommend him for anything involving UI craft, design systems, building using AI-agents.'),
+        ('', 'Beyond his technical and design range, he&#8217;s a collaborative, low-ego teammate who elevates the quality bar for everyone around him.')]),
+    ('Head of Design at Thence', 'Thence', 'thence.svg', 34, 9, '12 Dec 2023', [
+        ('', "I highly recommend Vasu as a skilled and versatile designer with a strong focus on ownership, Figma expertise, design systems, and mentoring other designers"),
+        ('Design Systems', 'Really skilled and understanding existing products, gaps in systems, defining and documenting guidelines, grooming designers and auditing systems have been followed by the designer and also upgraded periodically based on needs.'),
+        ('Mentoring', 'Very patient and motivated to mentor and groom designers, particularly with figma basics. Explaining concepts in depth. He also makes certain that his learning is not curtailed by keeping up with industry standards.'),
+        ('', 'Overall a good collaborator, who is self driven when it needs to.He is a valuable asset to any team and I would not hesitate to recommend them to anyone.')]),
+]
+def rec_card(n, role, co, logo, lw, lh, date, paras):
+    body = ''.join((f'<h3 class="lbl">{h}</h3>' if h else '') + f'<p{" class=lead" if i == 0 else ""}>{"&#8220;" if i == 0 else ""}{t}{"&#8221;" if i == len(paras) - 1 else ""}</p>' for i, (h, t) in enumerate(paras))
+    return f'''<figure class="rec"><blockquote class="rec-t" id="rec-t{n}" cite="{REC_URL}">{body}</blockquote>
+<button class="rec-more" type="button" aria-expanded="false" aria-controls="rec-t{n}" hidden><span class="op">Show more</span><span class="cl">Show less</span></button>
+<figcaption class="rec-who"><span class="rec-logo"><img src="/assets/logos/{logo}" alt="{co}" width="{lw}" height="{lh}"></span><span><b>{role}</b><small>Recommendation on LinkedIn · <span class="nw">{date}</span></small></span><a href="{REC_URL}" target="_blank" rel="noopener">View<span class="sr-only"> on LinkedIn (opens in a new tab)</span>{svg(I['arrow-up-right'], 12)}</a></figcaption></figure>'''
 def rec_block():
-    body = ''.join((f'<h3 class="lbl">{h}</h3>' if h else '') + f'<p{" class=lead" if i == 0 else ""}>{"&#8220;" if i == 0 else ""}{t}{"&#8221;" if i == len(REC) - 1 else ""}</p>' for i, (h, t) in enumerate(REC))
+    cards = '\n'.join(rec_card(n, *r) for n, r in enumerate(RECS, 1))
     return f'''<div class="block"><h2 class="h-sec">Kind words</h2><p class="rec-sub">From people I've worked with.</p>
-<figure class="rec"><blockquote class="rec-t" id="rec-t" cite="{REC_URL}">{body}</blockquote>
-<button class="rec-more" type="button" aria-expanded="false" aria-controls="rec-t" hidden><span class="op">Show more</span><span class="cl">Show less</span></button>
-<figcaption class="rec-who"><span class="rec-logo"><img src="/assets/logos/thence.svg" alt="Thence" width="34" height="9"></span><span><b>Head of Design at Thence</b><small>Recommendation on LinkedIn · <span class="nw">12 Dec 2023</span></small></span><a href="{REC_URL}" target="_blank" rel="noopener">View<span class="sr-only"> on LinkedIn (opens in a new tab)</span>{svg(I['arrow-up-right'], 12)}</a></figcaption></figure></div>'''
+<div class="recs">{cards}</div></div>'''
 
 EXP = [('Senior Product Designer', 'Ajmera Infotech Private Limited', 'Dec 2023 – Dec 2026', "Sole designer who shipped Ajmera's in-house AI-powered platform on web and mobile, then built the designs in code with AI agents, alongside 2 PMs and 20 engineers."),
        ('UI &amp; Webflow Designer', 'Thence: A Product Success Company', 'Mar 2022 – Dec 2023', 'Designed Angel One NXT 2.0, the whole Ventura Securities product and Avataar Capture; built thence.co in Webflow; mentored 3 junior designers.'),
