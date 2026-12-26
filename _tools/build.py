@@ -138,11 +138,26 @@ I = {
  'reset': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
 }
 
+# Keeps your own visits out of the numbers. No tracking on localhost / file:// (the dev preview), or on any device
+# where you once opened the site with ?notrack=1 (remembered in that browser; ?notrack=0 turns tracking back on).
+NO_TRACK = ('<script>(function(){var on=false,t="";try{var s=localStorage,q=location.search;'
+            'if(/[?&]notrack=1\\b/.test(q)){s.setItem("vg-notrack","1");t="Tracking off on this device"}'
+            'if(/[?&]notrack=0\\b/.test(q)){s.removeItem("vg-notrack");t="Tracking back on for this device"}'
+            'on=s.getItem("vg-notrack")=="1";'
+            'if(t){history.replaceState(null,"",location.pathname+location.hash);addEventListener("DOMContentLoaded",function(){'
+            'var d=document.createElement("div");d.textContent=t;d.setAttribute("role","status");'
+            'd.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:8px;background:#111;color:#fff;font:14px/1.4 system-ui,sans-serif";'
+            'document.body.appendChild(d);setTimeout(function(){d.remove()},3000)})}}catch(e){}'
+            'window.vgNoTrack=on||location.protocol=="file:"||/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.localhost$/.test(location.hostname)})();</script>\n')
+
+def analytics():
+    return (NO_TRACK + clarity() + posthog()) if (CLARITY_ID or POSTHOG_KEY) else ''
+
 def clarity():   # the Clarity tag, started once the page is loaded and the browser is idle
     if not CLARITY_ID:
         return ''
     return ('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
-            'function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}'
+            'function go(){if(window.vgNoTrack)return;t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}'
             'addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(go,{timeout:3000})})'
             f'}})(window,document,"clarity","script","{CLARITY_ID}");</script>\n')
 
@@ -154,7 +169,7 @@ def posthog():
         return ''
     init = f"posthog.init('{POSTHOG_KEY}',{{api_host:'{POSTHOG_HOST}',defaults:'2026-08-30',person_profiles:'identified_only'}})"
     return ('<script>' + PH_STUB + 'addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(function(){'
-            + init + '},{timeout:3000})});</script>\n')
+            + 'if(window.vgNoTrack)return;' + init + '},{timeout:3000})});</script>\n')
 
 # Structured data (JSON-LD): who the site is about, what each page is, and where it sits. One graph per page;
 # the Person and the WebSite carry fixed @ids so every page points at the same two things.
@@ -237,7 +252,7 @@ addEventListener('pageshow',function(){{document.documentElement.classList.remov
 {preload_pic(*lcp) if lcp else ""}<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
-{schema(title, desc, path) if index else ''}{clarity()}{posthog()}</head>
+{schema(title, desc, path) if index else ''}{analytics()}</head>
 '''
 
 # Christmas button: the site's own icon button (btn ib t) with a ring of 16 pin lights on its edge, inside its 26px box.
