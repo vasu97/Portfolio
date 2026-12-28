@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>/* Landing intro: any load that is not a page change on this site (first visit, reload, typed or shared link)
+   plays the page-change column cascade (transitions.css, html.vt-land). Decided in pagereveal, just before the
+   first frame, so it never runs out before a slow page appears; page changes have a view transition and skip it. */
+(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function end(){d.classList.remove('vt-land')}
+function go(){d.classList.add('vt-land');setTimeout(end,1500)}
+if('onpagereveal' in window)addEventListener('pagereveal',function(e){if(!e.viewTransition)go()});else go();
+addEventListener('animationend',function(e){if(e.animationName==='vt-col-in-t'&&e.target.matches('.col-r,main.layout'))end()})})();
+/* Page change: the leaving page's columns take their own names (transitions.css, html.vt-out) just before they are
+   captured, so each fades out where it was on screen instead of being pinned to the new page's column (a scrolled
+   page would otherwise flash its top). Cleared again if this page comes back from the back/forward cache. */
+addEventListener('pageswap',function(e){if(e.viewTransition)document.documentElement.classList.add('vt-out')});
+addEventListener('pageshow',function(){document.documentElement.classList.remove('vt-out')});</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What I hand to AI agents, and what I never do · Vasu Gondaliya</title>
+<meta name="description" content="AI took the easy half of my job and left me the hard half. Where I draw the line, a simple test for drawing yours, and the rules that hold it.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vasu Gondaliya">
+<meta property="og:title" content="What I hand to AI agents, and what I never do · Vasu Gondaliya">
+<meta property="og:description" content="AI took the easy half of my job and left me the hard half. Where I draw the line, a simple test for drawing yours, and the rules that hold it.">
+<meta property="og:url" content="https://vasu97.site/blog/ai-agents-what-i-hand-over">
+<meta property="og:image" content="https://vasu97.site/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vasu Gondaliya, Product Designer. vasu97.site">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('vg-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://vasu97.site/blog/ai-agents-what-i-hand-over">
+<link rel="stylesheet" href="/assets/vendor/lenis.css">
+<link rel="stylesheet" href="/assets/styles.css?v=0ef1ca07">
+<link rel="stylesheet" href="/assets/transitions.css?v=f75490fc">
+<link rel="preload" as="image" href="/assets/shots/blog/nutrihq-cover.webp" imagesrcset="/assets/shots/blog/nutrihq-cover-720.webp 720w, /assets/shots/blog/nutrihq-cover-1080.webp 1080w, /assets/shots/blog/nutrihq-cover.webp 1440w" imagesizes="(max-width:767px) calc(100vw - 26px), 45vw" fetchpriority="high">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://vasu97.site/#website", "url": "https://vasu97.site/", "name": "Vasu Gondaliya", "inLanguage": "en", "publisher": {"@id": "https://vasu97.site/#person"}}, {"@type": "Person", "@id": "https://vasu97.site/#person", "name": "Vasu Gondaliya", "jobTitle": "Product Designer", "url": "https://vasu97.site/", "image": "https://vasu97.site/assets/vasu-photo.jpg", "sameAs": ["https://linkedin.com/in/vasu97", "https://github.com/vasu97"], "knowsAbout": ["Product Design", "Design Systems", "UX Design", "UI Design", "User Research", "Prototyping", "Figma", "Design in Code with AI"], "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN"}}, {"@id": "https://vasu97.site/blog/ai-agents-what-i-hand-over#webpage", "url": "https://vasu97.site/blog/ai-agents-what-i-hand-over", "name": "What I hand to AI agents, and what I never do · Vasu Gondaliya", "description": "AI took the easy half of my job and left me the hard half. Where I draw the line, a simple test for drawing yours, and the rules that hold it.", "inLanguage": "en", "isPartOf": {"@id": "https://vasu97.site/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://vasu97.site/assets/og-cover.png"}, "@type": "WebPage", "breadcrumb": {"@id": "https://vasu97.site/blog/ai-agents-what-i-hand-over#breadcrumb"}}, {"@type": "BlogPosting", "@id": "https://vasu97.site/blog/ai-agents-what-i-hand-over#post", "headline": "What I hand to AI agents, and what I never do", "description": "AI took the easy half of my job and left me the hard half. Where I draw the line, a simple test for drawing yours, and the rules that hold it.", "url": "https://vasu97.site/blog/ai-agents-what-i-hand-over", "inLanguage": "en", "datePublished": "2026-12-28", "author": {"@id": "https://vasu97.site/#person"}, "publisher": {"@id": "https://vasu97.site/#person"}, "image": "https://vasu97.site/assets/shots/blog/nutrihq-cover.webp", "isPartOf": {"@id": "https://vasu97.site/#website"}, "mainEntityOfPage": {"@id": "https://vasu97.site/blog/ai-agents-what-i-hand-over#webpage"}}, {"@type": "BreadcrumbList", "@id": "https://vasu97.site/blog/ai-agents-what-i-hand-over#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://vasu97.site/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://vasu97.site/blog/"}, {"@type": "ListItem", "position": 3, "name": "What I hand to AI agents, and what I never do", "item": "https://vasu97.site/blog/ai-agents-what-i-hand-over"}]}]}</script>
+<script>(function(){var on=false,t="";try{var s=localStorage,q=location.search;if(/[?&]notrack=1\b/.test(q)){s.setItem("vg-notrack","1");t="Tracking off on this device"}if(/[?&]notrack=0\b/.test(q)){s.removeItem("vg-notrack");t="Tracking back on for this device"}on=s.getItem("vg-notrack")=="1";if(t){history.replaceState(null,"",location.pathname+location.hash);addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.textContent=t;d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:8px;background:#111;color:#fff;font:14px/1.4 system-ui,sans-serif";document.body.appendChild(d);setTimeout(function(){d.remove()},3000)})}}catch(e){}window.vgNoTrack=on||location.protocol=="file:"||/^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$/.test(location.hostname)})();</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};function go(){if(window.vgNoTrack)return;t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)}addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(go,{timeout:3000})})})(window,document,"clarity","script","zx41qesg3m");</script>
+<script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);addEventListener("load",function(){(window.requestIdleCallback||setTimeout)(function(){if(window.vgNoTrack)return;posthog.init('phc_nyWy3wFP8PaeGh2W85PpRBG3jhC7jrUJUaz52FzGjED4',{api_host:'https://us.i.posthog.com',defaults:'2026-08-30',person_profiles:'identified_only'})},{timeout:3000})});</script>
+</head>
+<body class="case blog-pg">
+<header class="nav">
+<a class="logo" href="/"><img class="mark" src="/assets/vasu-face-48.jpg" width="24" height="24" alt="">Vasu Gondaliya.</a>
+<nav class="links" aria-label="Main"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/about">About</a><span class="sep" aria-hidden="true">/</span><a href="/work">Work</a><span class="sep" aria-hidden="true">/</span><a href="/blog/" aria-current=page>Blog</a><span class="sep" aria-hidden="true">/</span><a href="/contact">Contact</a></nav>
+<div class="nav-r"><span id="clock"></span><div class="tools">
+<button class="btn ib t fest" data-festive hidden aria-label="Christmas lights" aria-pressed="false"><svg class="fring" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect class="fw" x="1" y="1" width="24" height="24" rx="5"/><circle class="fl l0" cx="8.7" cy="1.0" r=".7" style="--d:0.000s"/><circle class="fl l1" cx="14.2" cy="1.0" r=".7" style="--d:0.025s"/><circle class="fl l2" cx="19.7" cy="1.0" r=".7" style="--d:0.050s"/><circle class="fl l3" cx="24.3" cy="3.4" r=".7" style="--d:0.075s"/><circle class="fl l0" cx="25.0" cy="8.7" r=".7" style="--d:0.100s"/><circle class="fl l1" cx="25.0" cy="14.2" r=".7" style="--d:0.125s"/><circle class="fl l2" cx="25.0" cy="19.7" r=".7" style="--d:0.150s"/><circle class="fl l3" cx="22.6" cy="24.3" r=".7" style="--d:0.175s"/><circle class="fl l0" cx="17.3" cy="25.0" r=".7" style="--d:0.200s"/><circle class="fl l1" cx="11.8" cy="25.0" r=".7" style="--d:0.225s"/><circle class="fl l2" cx="6.3" cy="25.0" r=".7" style="--d:0.250s"/><circle class="fl l3" cx="1.7" cy="22.6" r=".7" style="--d:0.275s"/><circle class="fl l0" cx="1.0" cy="17.3" r=".7" style="--d:0.300s"/><circle class="fl l1" cx="1.0" cy="11.8" r=".7" style="--d:0.325s"/><circle class="fl l2" cx="1.0" cy="6.3" r=".7" style="--d:0.350s"/><circle class="fl l3" cx="3.4" cy="1.7" r=".7" style="--d:0.375s"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z"/><path d="M12 22v-3"/></svg></button>
+<button class="btn ib t" data-theme-toggle aria-label="Switch light or dark theme"><span class="ico-sun"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="ico-moon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span></button>
+<a class="btn lt" href="/contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a>
+<a class="btn p lt" href="/assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a>
+<button class="btn ib menu-btn" aria-label="Menu" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+</div></div>
+</header>
+<div class="sheet" data-lenis-prevent><a href="/">Home</a><a href="/about">About</a><a href="/work">Work</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><div class="sheet-cta"><a class="btn sm" href="/contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Let's Talk</a><a class="btn p sm" href="/assets/Vasu-Gondaliya-Resume.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Resume</a></div></div>
+
+<main class="layout">
+<aside class="col-l case-l">
+<a class="tl back" href="/blog/" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All posts</a>
+<h1 class="bl-title">What I hand to AI agents, and what I never do</h1>
+<div class="grow"></div>
+<p class="short bl-short">AI took the easy half of my job and left me the hard half. Where I draw the line, a simple test for drawing yours, and the rules that hold it.</p>
+<div class="meta-list">
+<div><span class="mut">Published</span><span><time datetime="2026-12-28">28 December 2026</time></span></div>
+<div><span class="mut">Read</span><span>6 min</span></div>
+<div><span class="mut">Topic</span><span>AI and design</span></div>
+<div><span class="mut">Built with</span><span>Claude Code, Figma MCP</span></div>
+</div>
+</aside>
+<section class="col-c">
+<div class="bl-cover"><img class="ph-img" src="/assets/shots/blog/nutrihq-cover.webp" srcset="/assets/shots/blog/nutrihq-cover-720.webp 720w, /assets/shots/blog/nutrihq-cover-1080.webp 1080w, /assets/shots/blog/nutrihq-cover.webp 1440w" sizes="(max-width:767px) calc(100vw - 26px), 45vw" alt="The NutriHQ landing page: the headline "Run your nutrition or coaching practice in one app" above the coach dashboard" width="1440" height="900" fetchpriority="high" decoding="async"></div>
+<article class="bl-art"><p class="lead">My rule is simple: the agent builds, it doesn't decide. It writes nearly all the code I ship now. It doesn't choose what gets built, what good looks like, or when something is finished. Here is exactly where that line sits, the rules that hold it, and how to draw your own.</p><div class="bl-sum"><div><b>I hand over</b><ul><li>Variations and options</li><li>Building an approved design</li><li>Working prototypes</li><li>Audits and chores</li></ul></div><div><b>We do together</b><ul><li>Research</li><li>First drafts of copy</li><li>Finding what broke</li></ul></div><div class="on"><b>I never hand over</b><ul><li>The problem</li><li>The plan</li><li>The pick</li><li>The whole product</li><li>The real fix</li><li>The sign-off</li></ul></div></div>
+
+<h2 id="what-i-hand-over">What I hand over</h2>
+<p>Most of the making. I designed and shipped NutriHQ on my own in about two months, and built this portfolio in about 30 hours, both with AI agents writing nearly all the code. Here's what goes to the agent without a second thought:</p>
+<ul>
+<li><b>Variations.</b> Five versions of a layout used to cost me an afternoon. Now they cost minutes, so I can look at all of them instead of guessing which one to try.</li>
+<li><b>Turning an approved design into working code,</b> inside the real product, not a throwaway prototype.</li>
+<li><b>Prototypes people can actually use.</b> A clickable, real version of an idea says more in a review than any mockup and spec.</li>
+<li><b>Audits and chores.</b> Accessibility checks, image sizes, page speed, updating every screen when a shared component changes.</li>
+</ul>
+<p>That list used to be most of my week. It isn't anymore, and I don't miss it.</p>
+
+<h2 id="what-we-do-together">What we do together</h2>
+<p>Not everything is a clean hand-off. Some work goes best as a back-and-forth, where the agent does the heavy lifting and I steer every step:</p>
+<ul>
+<li><b>Research.</b> The agent can read and sort far more than I can. I decide what the findings mean and which ones change the plan.</li>
+<li><b>First drafts of copy.</b> A draft gets me past the blank page. Every sentence that ships is checked against what's true, and most get rewritten.</li>
+<li><b>Finding what broke.</b> Instead of saying "fix this", I describe what I expected, what happened and what I think caused it. The fix gets better when the agent has the context, not just the symptom.</li>
+</ul>
+
+<h2 id="what-i-never-hand-over">What I never hand over</h2>
+<p>AI removed the easy work and left me the hard work. These six stay with me every time.</p>
+<h3>1. The problem</h3>
+<p>Before anything gets built, I decide what we're solving and whether it's worth solving at all. An agent will happily build whatever you describe. It will never tell you that you're describing the wrong thing. Before this portfolio had a single page, I went through 20 product designer portfolios to see what the people hiring would look for first. That decided the first screen. The agent built it; it didn't choose it.</p>
+<h3>2. The plan, before the build</h3>
+<p>I don't let an agent start building until the direction is written down and I've agreed with it: what we're building, what we're deliberately leaving out, and what must not change. I read that plan, correct it and cut it, sometimes over several rounds. For this site, every page structure was settled on a canvas before any code existed. What comes out of an agent is only as good as what goes in, so a vague request gets a confident, average answer. Fixing a plan takes minutes. Fixing something already built on a wrong assumption takes days.</p>
+<h3>3. The pick</h3>
+<p>An agent's first idea is the average of everything it has seen, so it looks like everyone else's. I ask for options, never one answer, and then I choose. "It looks better" doesn't count as a reason. The reason has to point at the person using it: it's faster to scan, it puts the work first, it's clearer on a phone. My Home page went through three rounds of options before it looked like mine. Generating options is now free. Choosing well between them is the job.</p>
+<h3>4. The whole</h3>
+<p>Agents are good at the piece in front of them and bad at the product around it. Each screen can look right on its own while the whole thing slowly drifts: a slightly different button here, a new spacing value there. At Ajmera Infotech I was the only designer next to 2 PMs and 20 engineers on an AI-powered platform, with agents writing a lot of the code. So I wrote agent skills and design rules that told the agents how our design system works and what they must never change. The system lived in a file, not just in my head.</p>
+<h3>5. The real fix</h3>
+<p>When something breaks, an agent's instinct is to add something: another condition, another override, another exception. The bug goes away and the product gets a little worse. I push back every time and ask what actually caused it. Simpler is almost always the right fix, and an agent rarely gets there on its own.</p>
+<h3>6. The sign-off</h3>
+<p>Nothing goes out under my name until I've looked at it myself: on a real phone, on a real screen, checked against what's actually true. An agent can tell you a task is done. Only you can say it's right, and only your name is on it. You can hand over the work, but not the responsibility. It's also why every page on this site scores 99 to 100 on PageSpeed on phones: someone checked.</p>
+
+<h2 id="a-simple-test">A simple test</h2>
+<p>When I'm not sure whether something should go to the agent, I ask three questions:</p>
+<ul>
+<li><b>Can I check the result in a minute?</b> If yes, hand it over. If checking it would take as long as doing it, keep it or do it together.</li>
+<li><b>Is it easy to undo?</b> A layout variation is. Something a user or a client will see and remember isn't.</li>
+<li><b>Would I have to defend it?</b> If someone could ask me "why is it like this?", the answer has to be mine, not the agent's.</li>
+</ul>
+<p>And the part people talk about less: taking work back. When an agent goes in circles on the same problem, another prompt rarely helps. That's my cue to stop, think it through myself, and come back with a clearer plan, or make the call without it.</p>
+
+<h2 id="rules-not-prompts">Rules, not prompts</h2>
+<p>The most useful thing I've learned is this: a prompt fixes one task, a written rule fixes every task after it. Whenever I catch myself correcting an agent the same way twice, the correction becomes a rule, saved where the agent reads it at the start of every session. A few of mine:</p>
+<ul>
+<li><b>Options come as a set.</b> Never one answer. If it's worth a choice, it's worth two or three side by side.</li>
+<li><b>Anything used in two or more places is one shared part.</b> Before changing it, find every copy, so a fix can't land in one place and miss the rest.</li>
+<li><b>Nothing goes live without my go-ahead.</b> Every change is built on its own, and I decide when it ships.</li>
+<li><b>Never invent a number.</b> Every figure has to come from something I can point to.</li>
+</ul>
+<p>Rules are how your judgement scales. You can't review every line an agent writes, but you can decide in advance what it must never do.</p>
+
+<h2 id="what-it-costs">What it costs</h2>
+<p>The building got faster. The reviewing didn't. When a whole feature arrives in minutes, the review is suddenly the slow part, and it's tempting to skim. That's exactly when mistakes get through.</p>
+<p>It's also more tiring than people expect. When the making is quick, almost every hour becomes a decision, and decisions wear you out in a way that pushing pixels never did. I've had to learn to pace myself.</p>
+<p>And I worry a little about what it does to imagination. When the next version is always one prompt away, it's easy to keep nudging what's on the screen instead of stepping back and asking whether there's a completely different answer. So sometimes I close the tools and think on paper first.</p>
+
+<h2 id="what-i-d-tell-another-designer">What I'd tell another designer</h2>
+<ul>
+<li><b>Write the plan before the prompt.</b> Three lines: what you're building, what you're leaving out, what must not change. Hand that to the agent instead of a one-line request.</li>
+<li><b>Ask for three, not one.</b> Next time you need a layout, a flow or a piece of copy, ask for three versions and write one sentence on why you picked the winner.</li>
+<li><b>Turn one repeated correction into a rule.</b> Find the thing you keep telling the agent, write it down once, and put it where the agent reads it every session.</li>
+</ul>
+<blockquote><p>The agent decides how. You decide what, why, and whether it's good enough. That line is the job now.</p></blockquote>
+</article>
+<div style="height:48px"></div>
+</section>
+<div class="col-f"><footer class="foot"><a href="/contact" aria-label="Contact Vasu"><div class="marq" aria-hidden="true"><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span><span>Say Hello<i></i></span></div></a>
+<div class="fl"><span>Crafted by <b>Vasu</b> using <b>Claude Code</b>, <span style="white-space:nowrap">pixel by pixel</span></span><span>Thanks for visiting · Happy <b data-day>Friday</b>!</span></div></footer></div>
+<aside class="col-r bl-side">
+<h2 class="lbl" style="margin:0 0 10px">On this page</h2>
+<ol class="toc"><li><a href="#what-i-hand-over"><span>01</span><span>What I hand over</span></a></li><li><a href="#what-we-do-together"><span>02</span><span>What we do together</span></a></li><li><a href="#what-i-never-hand-over"><span>03</span><span>What I never hand over</span></a></li><li><a href="#a-simple-test"><span>04</span><span>A simple test</span></a></li><li><a href="#rules-not-prompts"><span>05</span><span>Rules, not prompts</span></a></li><li><a href="#what-it-costs"><span>06</span><span>What it costs</span></a></li><li><a href="#what-i-d-tell-another-designer"><span>07</span><span>What I'd tell another designer</span></a></li></ol>
+<div class="prog" aria-hidden="true"><i></i></div>
+<h2 class="lbl" style="margin:32px 0 10px">Share</h2>
+<div class="share"><button class="btn sm" type="button" data-share-copy="https://vasu97.site/blog/ai-agents-what-i-hand-over"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy link</span></button><a class="btn sm" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fvasu97.site%2Fblog%2Fai-agents-what-i-hand-over" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></div>
+<div class="grow"></div>
+<nav class="pn pn-side" aria-label="More posts"><span></span><a class="tl-b end" href="/blog/portfolio-in-30-hours"><span class="tl">Next post<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><small>How I built my portfolio in 30 hours with AI agents</small></a></nav>
+</aside>
+</main>
+<script src="/assets/vendor/lenis.min.js"></script>
+<script src="/assets/app.js?v=0ef1ca07" data-festive-src="/assets/festive.js?v=0aace95f"></script>
+</body></html>

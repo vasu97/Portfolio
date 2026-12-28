@@ -835,6 +835,69 @@ STATS_30H = f'''<div class="bs-b1">
 
 POSTS = [
  dict(
+    slug='ai-agents-what-i-hand-over', file='blog/ai-agents-what-i-hand-over.html', url='/blog/ai-agents-what-i-hand-over',
+    title='What I hand to AI agents, and what I never do',
+    desc='AI took the easy half of my job and left me the hard half. Where I draw the line, a simple test for drawing yours, and the rules that hold it.',
+    date='2026-12-28', topic='AI and design', built='Claude Code, Figma MCP',
+    cover=('/assets/shots/blog/nutrihq-cover.webp', 'The NutriHQ landing page: the headline "Run your nutrition or coaching practice in one app" above the coach dashboard'),
+    lead="My rule is simple: the agent builds, it doesn't decide. It writes nearly all the code I ship now. It doesn't choose what gets built, what good looks like, or when something is finished. Here is exactly where that line sits, the rules that hold it, and how to draw your own.",
+    intro='<div class="bl-sum"><div><b>I hand over</b><ul><li>Variations and options</li><li>Building an approved design</li><li>Working prototypes</li><li>Audits and chores</li></ul></div><div><b>We do together</b><ul><li>Research</li><li>First drafts of copy</li><li>Finding what broke</li></ul></div><div class="on"><b>I never hand over</b><ul><li>The problem</li><li>The plan</li><li>The pick</li><li>The whole product</li><li>The real fix</li><li>The sign-off</li></ul></div></div>',
+    body=[
+     ('What I hand over', None, """<p>Most of the making. I designed and shipped NutriHQ on my own in about two months, and built this portfolio in about 30 hours, both with AI agents writing nearly all the code. Here's what goes to the agent without a second thought:</p>
+<ul>
+<li><b>Variations.</b> Five versions of a layout used to cost me an afternoon. Now they cost minutes, so I can look at all of them instead of guessing which one to try.</li>
+<li><b>Turning an approved design into working code,</b> inside the real product, not a throwaway prototype.</li>
+<li><b>Prototypes people can actually use.</b> A clickable, real version of an idea says more in a review than any mockup and spec.</li>
+<li><b>Audits and chores.</b> Accessibility checks, image sizes, page speed, updating every screen when a shared component changes.</li>
+</ul>
+<p>That list used to be most of my week. It isn't anymore, and I don't miss it.</p>"""),
+     ('What we do together', None, """<p>Not everything is a clean hand-off. Some work goes best as a back-and-forth, where the agent does the heavy lifting and I steer every step:</p>
+<ul>
+<li><b>Research.</b> The agent can read and sort far more than I can. I decide what the findings mean and which ones change the plan.</li>
+<li><b>First drafts of copy.</b> A draft gets me past the blank page. Every sentence that ships is checked against what's true, and most get rewritten.</li>
+<li><b>Finding what broke.</b> Instead of saying "fix this", I describe what I expected, what happened and what I think caused it. The fix gets better when the agent has the context, not just the symptom.</li>
+</ul>"""),
+     ('What I never hand over', None, """<p>AI removed the easy work and left me the hard work. These six stay with me every time.</p>
+<h3>1. The problem</h3>
+<p>Before anything gets built, I decide what we're solving and whether it's worth solving at all. An agent will happily build whatever you describe. It will never tell you that you're describing the wrong thing. Before this portfolio had a single page, I went through 20 product designer portfolios to see what the people hiring would look for first. That decided the first screen. The agent built it; it didn't choose it.</p>
+<h3>2. The plan, before the build</h3>
+<p>I don't let an agent start building until the direction is written down and I've agreed with it: what we're building, what we're deliberately leaving out, and what must not change. I read that plan, correct it and cut it, sometimes over several rounds. For this site, every page structure was settled on a canvas before any code existed. What comes out of an agent is only as good as what goes in, so a vague request gets a confident, average answer. Fixing a plan takes minutes. Fixing something already built on a wrong assumption takes days.</p>
+<h3>3. The pick</h3>
+<p>An agent's first idea is the average of everything it has seen, so it looks like everyone else's. I ask for options, never one answer, and then I choose. "It looks better" doesn't count as a reason. The reason has to point at the person using it: it's faster to scan, it puts the work first, it's clearer on a phone. My Home page went through three rounds of options before it looked like mine. Generating options is now free. Choosing well between them is the job.</p>
+<h3>4. The whole</h3>
+<p>Agents are good at the piece in front of them and bad at the product around it. Each screen can look right on its own while the whole thing slowly drifts: a slightly different button here, a new spacing value there. At Ajmera Infotech I was the only designer next to 2 PMs and 20 engineers on an AI-powered platform, with agents writing a lot of the code. So I wrote agent skills and design rules that told the agents how our design system works and what they must never change. The system lived in a file, not just in my head.</p>
+<h3>5. The real fix</h3>
+<p>When something breaks, an agent's instinct is to add something: another condition, another override, another exception. The bug goes away and the product gets a little worse. I push back every time and ask what actually caused it. Simpler is almost always the right fix, and an agent rarely gets there on its own.</p>
+<h3>6. The sign-off</h3>
+<p>Nothing goes out under my name until I've looked at it myself: on a real phone, on a real screen, checked against what's actually true. An agent can tell you a task is done. Only you can say it's right, and only your name is on it. You can hand over the work, but not the responsibility. It's also why every page on this site scores 99 to 100 on PageSpeed on phones: someone checked.</p>"""),
+     ('A simple test', None, """<p>When I'm not sure whether something should go to the agent, I ask three questions:</p>
+<ul>
+<li><b>Can I check the result in a minute?</b> If yes, hand it over. If checking it would take as long as doing it, keep it or do it together.</li>
+<li><b>Is it easy to undo?</b> A layout variation is. Something a user or a client will see and remember isn't.</li>
+<li><b>Would I have to defend it?</b> If someone could ask me "why is it like this?", the answer has to be mine, not the agent's.</li>
+</ul>
+<p>And the part people talk about less: taking work back. When an agent goes in circles on the same problem, another prompt rarely helps. That's my cue to stop, think it through myself, and come back with a clearer plan, or make the call without it.</p>"""),
+     ('Rules, not prompts', None, """<p>The most useful thing I've learned is this: a prompt fixes one task, a written rule fixes every task after it. Whenever I catch myself correcting an agent the same way twice, the correction becomes a rule, saved where the agent reads it at the start of every session. A few of mine:</p>
+<ul>
+<li><b>Options come as a set.</b> Never one answer. If it's worth a choice, it's worth two or three side by side.</li>
+<li><b>Anything used in two or more places is one shared part.</b> Before changing it, find every copy, so a fix can't land in one place and miss the rest.</li>
+<li><b>Nothing goes live without my go-ahead.</b> Every change is built on its own, and I decide when it ships.</li>
+<li><b>Never invent a number.</b> Every figure has to come from something I can point to.</li>
+</ul>
+<p>Rules are how your judgement scales. You can't review every line an agent writes, but you can decide in advance what it must never do.</p>"""),
+     ('What it costs', None, """<p>The building got faster. The reviewing didn't. When a whole feature arrives in minutes, the review is suddenly the slow part, and it's tempting to skim. That's exactly when mistakes get through.</p>
+<p>It's also more tiring than people expect. When the making is quick, almost every hour becomes a decision, and decisions wear you out in a way that pushing pixels never did. I've had to learn to pace myself.</p>
+<p>And I worry a little about what it does to imagination. When the next version is always one prompt away, it's easy to keep nudging what's on the screen instead of stepping back and asking whether there's a completely different answer. So sometimes I close the tools and think on paper first.</p>"""),
+     ("What I'd tell another designer", None, """<ul>
+<li><b>Write the plan before the prompt.</b> Three lines: what you're building, what you're leaving out, what must not change. Hand that to the agent instead of a one-line request.</li>
+<li><b>Ask for three, not one.</b> Next time you need a layout, a flow or a piece of copy, ask for three versions and write one sentence on why you picked the winner.</li>
+<li><b>Turn one repeated correction into a rule.</b> Find the thing you keep telling the agent, write it down once, and put it where the agent reads it every session.</li>
+</ul>
+""" + quote("The agent decides how. You decide what, why, and whether it's good enough. That line is the job now.")),
+    ],
+    figs={},
+ ),
+ dict(
     slug='portfolio-in-30-hours', file='blog/portfolio-in-30-hours.html', url='/blog/portfolio-in-30-hours',
     title='How I built my portfolio in 30 hours with AI agents',
     desc='From fixing my resume on a Thursday night to a live site at 3 AM on Saturday. What I did, what the agents did, and where it got stuck.',
@@ -947,7 +1010,7 @@ def post_page(p):
 </aside>
 <section class="col-c">
 <div class="bl-cover">{pic(p['cover'][0], p['cover'][1], eager=True)}</div>
-<article class="bl-art"><p class="lead">{p['lead']}</p>
+<article class="bl-art"><p class="lead">{p['lead']}</p>{p.get('intro', '')}
 
 {body}
 </article>
