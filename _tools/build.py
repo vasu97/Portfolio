@@ -902,7 +902,7 @@ POSTS = [
     title='How I built my portfolio in 30 hours with AI agents',
     desc='From fixing my resume on a Thursday night to a live site at 3 AM on Saturday. What I did, what the agents did, and where it got stuck.',
     date='2026-12-23', topic='Process', built='Claude Code, Figma',
-    cover=('/assets/shots/blog/home.webp', 'The Home page of vasu97.site: intro, client logos, selected work and the photo column'),
+    cover=('/assets/shots/blog/home-cover.webp', 'The Home page of vasu97.site in dark mode: the intro, client logos, selected work and photo column'),
     lead="This site started as a side task. On Thursday evening, 10 December, I was fixing my resume with Claude Code. A little after 3 AM on Saturday, vasu97.site was live. That's about 30 hours on the clock. It wasn't 30 hours of work, and the agents didn't do it on their own. This is what actually happened.",
     body=[
      ('It started with my resume', None, """<p>I spent Thursday evening going through my resume line by line with Claude: job titles, company names, and which numbers I could actually stand behind. Once that was close, the next question was obvious. Where does the resume send people? The answer should have been a portfolio website, but I didn't have one. All I had was a Figma file, and it had done the job for years. But with AI agents, building a website is no longer a big project if you know what you want. As a designer who works with AI every day, I had no good excuse to keep sending people a Figma link. So I started on the portfolio the same night.</p>"""),
