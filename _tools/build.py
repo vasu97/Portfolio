@@ -839,7 +839,7 @@ POSTS = [
     title='What I hand to AI agents, and what I never do',
     desc='AI took the easy half of my job and left me the hard half. Where I draw the line, a simple test for drawing yours, and the rules that hold it.',
     date='2026-12-28', topic='AI and design', built='Claude Code, Figma MCP',
-    cover=('/assets/shots/blog/nutrihq-cover.webp', 'The NutriHQ landing page: the headline "Run your nutrition or coaching practice in one app" above the coach dashboard'),
+    cover=('/assets/shots/blog/post2-cover.webp', 'Torn paper layers labelled build, options and prototype, with a green go-ahead at the centre'),
     lead="My rule is simple: the agent builds, it doesn't decide. It writes nearly all the code I ship now. It doesn't choose what gets built, what good looks like, or when something is finished. Here is exactly where that line sits, the rules that hold it, and how to draw your own.",
     intro='<div class="bl-sum"><div><b>I hand over</b><ul><li>Variations and options</li><li>Building an approved design</li><li>Working prototypes</li><li>Audits and chores</li></ul></div><div><b>We do together</b><ul><li>Research</li><li>First drafts of copy</li><li>Finding what broke</li></ul></div><div class="on"><b>I never hand over</b><ul><li>The problem</li><li>The plan</li><li>The pick</li><li>The whole product</li><li>The real fix</li><li>The sign-off</li></ul></div></div>',
     body=[
