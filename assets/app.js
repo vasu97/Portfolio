@@ -325,10 +325,8 @@ document.addEventListener('click', e => {
   lb.addEventListener('close', () => { set(false); shown = null; });
 })();
 
-/* Home photo: true magnifier (canvas option E). Over the photo the cursor is hidden and a loupe follows it
-   on a spring; inside the glass the second photo (data-reveal) is shown 1.35x larger, centred on the glass,
-   with a darker rim. Ring and handle sit on an overlay canvas beside the photo, so the handle can reach past
-   the card. Click / tap / Enter pins the full, unmagnified reveal and brings the normal pointer back.
+/* Home photo: click / tap / Enter crossfades to the second photo (data-reveal) and swaps the title under it.
+   The hover magnifier was removed; its drawing code stays dormant (show never rises above 0).
    Frame-rate independent; draws only while moving; instant under reduced motion. */
 (() => {
   const root = document.querySelector('.photo.lens');
@@ -465,18 +463,7 @@ document.addEventListener('click', e => {
     syncRole();
     fx0 = x ?? W / 2; fy0 = y ?? H / 2; fullTo = v ? 1 : 0; kick();
   }
-  root.addEventListener('pointerenter', e => {
-    if (e.pointerType === 'touch' || editing()) return;
-    const [x, y] = local(e);
-    if (show < .02) { p.x = p.tx = x; p.y = p.ty = y; p.vx = p.vy = 0; }
-    p.tx = x; p.ty = y; showTo = 1; root.classList.add('was-seen'); kick();
-    hovering = true; syncRole();
-  });
-  root.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || editing()) return;
-    const [x, y] = local(e); p.tx = x; p.ty = y; kick();
-  });
-  root.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { showTo = 0; kick(); hovering = false; syncRole(); } });
+  // No hover reveal (removed 2026-12-29): the photo only changes on click / tap / Enter. The pointer cursor says it's clickable.
   root.addEventListener('click', e => { if (editing()) return; const [x, y] = local(e); setPinned(!pinned, x, y); });
   root.addEventListener('keydown', e => {
     if (editing() || (e.key !== 'Enter' && e.key !== ' ')) return;

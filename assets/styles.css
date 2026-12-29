@@ -469,7 +469,7 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .lbl.cr{display:inline-flex;align-items:center;gap:5px}
 .lbl.cr svg{flex:none}
 
-/* ---------- home photo: soft-lens reveal (hover shows the stage photo) ---------- */
+/* ---------- home photo: click swaps to the stage photo (pointer cursor; no hover reveal) ---------- */
 /* Square layers, rounded once with clip-path on the composited result: no seam of the main photo at the corners */
 .photo.lens{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:0;overflow:visible;clip-path:inset(0 round 8px)}   /* overflow:hidden clipped the reveal layer inside the 1px border, leaving a ring of the main photo */
 .photo.lens>canvas{visibility:visible;position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);display:block;pointer-events:none;border-radius:0}
@@ -477,8 +477,6 @@ a.card:hover .ph.ext>:not(.live),a.card:focus-visible .ph.ext>:not(.live){filter
 .photo.lens:focus-visible::after{content:"";position:absolute;inset:0;border:2px solid var(--pr);border-radius:8px;pointer-events:none}
 .photo.lens>.lens-hint{visibility:visible;position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:rgba(18,18,18,.72);border:1px solid rgba(255,255,255,.14);color:#e8ece9;transition:opacity .4s ease,scale .4s ease;pointer-events:none}
 .photo.lens.was-seen>.lens-hint{opacity:0;scale:.8}
-/* True magnifier: the loupe is the pointer over the photo; pinned, the normal pointer comes back */
-@media (hover:hover) and (pointer:fine){.photo.lens{cursor:none}.photo.lens.pinned{cursor:pointer}}
 .lens-glass{position:absolute;pointer-events:none;z-index:2}
 .layout{overflow-x:clip}   /* the glass handle may reach past the window edge; clip, not hidden, so the sticky columns still stick */
 
