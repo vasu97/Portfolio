@@ -5,6 +5,8 @@ OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # repo root,
 VER = hashlib.sha1(b''.join(open(os.path.join(OUT, 'assets', f), 'rb').read() for f in ('styles.css', 'app.js'))).hexdigest()[:8]
 # Christmas lights (assets/festive.js): loaded by app.js only in December, and only when the lights are on.
 FVER = hashlib.sha1(open(os.path.join(OUT, 'assets', 'festive.js'), 'rb').read()).hexdigest()[:8]
+# New Year fireworks (assets/newyear.js): loaded by app.js on Home, 1 to 7 January only.
+NVER = hashlib.sha1(open(os.path.join(OUT, 'assets', 'newyear.js'), 'rb').read()).hexdigest()[:8]
 # Page transitions (separate file). Cache-busted the same way once it exists; plain link until then.
 _T = os.path.join(OUT, 'assets', 'transitions.css')
 TRANS = '/assets/transitions.css' + (f'?v={hashlib.sha1(open(_T, "rb").read()).hexdigest()[:8]}' if os.path.exists(_T) else '')
@@ -279,6 +281,7 @@ HAT = '<svg class="xhat" viewBox="0 0 30 24" aria-hidden="true"><defs><filter id
 # True: the lights button in the header, the Santa hat on Home, lights (Home) and snow (all pages).
 # False: none of it is on the pages; the code stays here and in assets/festive.js for next year.
 # Even when True it only shows in December (assets/app.js checks the month), so it can never show in July.
+# The same switch covers the New Year fireworks on Home, 1 to 7 January (assets/newyear.js).
 FESTIVE = True
 FEST_BTN = f'<button class="btn ib t fest" data-festive hidden aria-label="Christmas lights" aria-pressed="false">{_ring()}{svg(I["tree"])}</button>' if FESTIVE else ''
 
@@ -391,7 +394,7 @@ def card(p, pfx, first=False):   # first: the page's first card, its cover loads
 </{tag}>'''
 
 TAIL = f'''<script src="/assets/vendor/lenis.min.js"></script>
-<script src="/assets/app.js?v={VER}" {f'data-festive-src="/assets/festive.js?v={FVER}"' if FESTIVE else ""}></script>
+<script src="/assets/app.js?v={VER}" {f'data-festive-src="/assets/festive.js?v={FVER}" data-newyear-src="/assets/newyear.js?v={NVER}"' if FESTIVE else ""}></script>
 </body></html>'''
 # Home and Info share one photo component: soft-lens reveal, click swaps the title under it.
 PHOTO = '''<div class="ph photo has-img lens" data-src="/assets/vasu-photo.webp" data-reveal="/assets/vasu-stage.jpg?v=face" style="background-image:url(/assets/vasu-photo.webp)" role="button" tabindex="0" aria-pressed="false" aria-label="Photo of Vasu Gondaliya. Press to show Vasu on stage at a natural bodybuilding show."><span>Your photo</span><canvas aria-hidden="true"></canvas><i class="lens-hint" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z"/><path d="m2.5 21.5 1.4-1.4"/><path d="m20.1 3.9 1.4-1.4"/><path d="M5.343 21.485a2 2 0 1 0 2.829-2.829l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z"/><path d="m9.6 14.4 4.8-4.8"/></svg></i></div>'''

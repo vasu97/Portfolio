@@ -24,10 +24,38 @@ document.addEventListener('click', e => {
     if (!saved) root.dataset.theme = e.matches ? 'light' : 'dark';
   });
 
-  /* ---------- Christmas lights: December only. On by default; the choice is remembered.
-     The lights themselves (assets/festive.js) load only while they are on. ---------- */
+  /* ---------- Seasons, by the visitor's own date, every year with nothing to change:
+     December = Christmas (lights button, Santa hat, lights on Home, snow on every page; assets/festive.js).
+     1 to 7 January = New Year fireworks on Home only (assets/newyear.js), desktop only, off for reduced motion.
+     At midnight on 31 December an open page switches from Christmas to New Year by itself.
+     To preview a season: localStorage 'vg-season' = 'xmas' | 'newyear' | 'none' (remove it afterwards). ---------- */
+  const seasonOf = d => {
+    let force = null; try { force = localStorage.getItem('vg-season'); } catch (_) {}
+    if (force === 'xmas' || force === 'newyear' || force === 'none') return force;
+    return d.getMonth() === 11 ? 'xmas' : d.getMonth() === 0 && d.getDate() <= 7 ? 'newyear' : 'none';
+  };
+  const season = seasonOf(new Date());
+  const nySrc = (document.querySelector('[data-newyear-src]') || { dataset: {} }).dataset.newyearSrc;
+  const newYear = () => {
+    if (!nySrc || !document.querySelector('.hat-u')) return;   // Home only
+    const mm = q => window.matchMedia && matchMedia(q).matches;
+    if (mm('(prefers-reduced-motion: reduce)') || !mm('(hover: hover) and (pointer: fine)') || innerWidth < 1100) return;
+    const s = document.createElement('script'); s.src = nySrc; s.onload = () => window.vgNewYear && window.vgNewYear.on(); document.head.appendChild(s);
+  };
+  if (season === 'newyear') newYear();
   const fest = document.querySelector('[data-festive]');
-  if (fest && new Date().getMonth() === 11) {
+  if (fest && season === 'xmas') {
+    // Page left open into 1 January: Christmas goes away at midnight and the New Year starts.
+    const now = new Date();
+    if (now.getMonth() === 11 && now.getDate() === 31) {
+      const ms = new Date(now.getFullYear() + 1, 0, 1) - now;
+      setTimeout(() => {
+        if (seasonOf(new Date()) !== 'newyear') return;
+        fest.hidden = true;
+        if (window.vgFestive) window.vgFestive.off(); else root.classList.remove('fest-on');
+        newYear();
+      }, ms + 500);
+    }
     let on = true; try { on = localStorage.getItem('vg-festive') !== 'off'; } catch (_) {}
     let loading = null;
     const load = () => loading || (loading = new Promise(res => {
