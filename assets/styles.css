@@ -40,7 +40,7 @@ svg{flex:none}
 /* Mono labels: three shared styles (Source Code Pro). Every small mono label uses one of these. */
 .lbl,#clock,.fl,.ph,.pv figcaption,.aw-n,.lb-n{font-family:var(--fm);font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
 .cap .y,.shot-m,.cs-fig figcaption .m,.aw .yr,.exp .meta span{font-family:var(--fm);font-size:12px;font-weight:400;letter-spacing:.02em;text-transform:none}
-.disc li span:first-child,.shot-i,.filters .f-n,.filters .f-k,.lb kbd{font-family:var(--fm);font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:none}
+.shot-i,.filters .f-n,.filters .f-k,.lb kbd{font-family:var(--fm);font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:none}
 .lbl{line-height:16px;color:var(--fgx)}
 .h-xl{font:600 clamp(44px,4.2vw,64px)/1 var(--fh);letter-spacing:-0.035em;margin:0}
 .h-lead{font:600 clamp(21px,1.85vw,26px)/1.12 var(--fh);letter-spacing:-0.025em;margin:0}
@@ -103,8 +103,10 @@ svg{flex:none}
 .soc-h{flex-direction:row;gap:6px;margin:0}
 .contact:has(.soc-h){align-items:center}
 .disc{border-top:1px solid var(--bd);font-size:14px;color:var(--fgl);margin:0;padding:0;list-style:none}
-.disc li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd)}
-.disc li span:first-child{line-height:20px;color:var(--fgx)}
+/* Expertise list (Home): a heading, green dots and row lines; no numbers, so it does not read as a menu */
+.disc-h{margin:0 0 10px}
+.disc li{display:flex;align-items:center;gap:10px;padding:6px 0;line-height:20px;border-bottom:1px solid var(--bd);cursor:default}
+.disc-dot{width:5px;height:5px;border-radius:50%;background:var(--brand);flex:none}
 .r-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .photo{width:min(169px,45%);aspect-ratio:169/212}
 .ident{text-align:right;line-height:1.45;margin-top:40px}

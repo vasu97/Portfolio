@@ -408,7 +408,7 @@ home = head('Vasu Gondaliya · Product Designer', 'Product designer with 7 years
 <div class="grow"></div>
 {socials()}
 <div class="grow"></div>
-<ul class="disc"><li><span>01</span><span>Product Design</span></li><li><span>02</span><span>Design Systems</span></li><li><span>03</span><span>Research &amp; Testing</span></li><li><span>04</span><span>Design in Code with AI</span></li></ul>
+<p class="lbl disc-h" id="expertise">Expertise</p><ul class="disc" aria-labelledby="expertise"><li><i class="disc-dot" aria-hidden="true"></i><span>Product Design</span></li><li><i class="disc-dot" aria-hidden="true"></i><span>Design Systems</span></li><li><i class="disc-dot" aria-hidden="true"></i><span>Research &amp; Testing</span></li><li><i class="disc-dot" aria-hidden="true"></i><span>Design in Code with AI</span></li></ul>
 </aside>
 <section class="col-c">
 <p class="intro h-lead has-logos"><b>Product designer</b> with 7 years across fintech, enterprise, health and AI products. Often the only designer on the team, I own the work from first sketch to shipped UI, and now build it in code with AI agents.</p>
