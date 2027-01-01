@@ -549,6 +549,7 @@ a.tl:focus-visible,.tl-b:focus-visible{outline:2px solid var(--pr);outline-offse
 .btn.t:focus-visible{outline:2px solid var(--pr);outline-offset:1px}
 /* Christmas button (December only): the plain icon button with 16 pin lights on its edge. On, only the lights glow. */
 .fest{position:relative}
+.fest[hidden]{display:none}   /* outside December the Christmas button stays hidden (.btn would otherwise show it) */
 .fring{position:absolute;inset:-1px;pointer-events:none;overflow:visible}
 .fring .fw{fill:none;stroke:var(--fgx);stroke-width:.8;opacity:.3}
 .fring .fl{fill:var(--fgx);opacity:.55;transition:fill .3s,opacity .3s,filter .3s;transition-delay:var(--d)}
