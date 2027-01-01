@@ -40,7 +40,13 @@ document.addEventListener('click', e => {
     if (!nySrc || !document.querySelector('.hat-u')) return;   // Home only
     const mm = q => window.matchMedia && matchMedia(q).matches;
     if (mm('(prefers-reduced-motion: reduce)') || !mm('(hover: hover) and (pointer: fine)') || innerWidth < 1100) return;
-    const s = document.createElement('script'); s.src = nySrc; s.onload = () => window.vgNewYear && window.vgNewYear.on(); document.head.appendChild(s);
+    // Landed on Home (first visit, reload, or a link from another site), or first Home visit this session:
+    // the first rocket bursts into "Happy New Year". Moving around the site and back to Home, it does not.
+    let seen = false; try { seen = sessionStorage.getItem('vg-ny-land') === '1'; sessionStorage.setItem('vg-ny-land', '1'); } catch (_) {}
+    let same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (_) {}
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const greet = !seen || !nav || nav.type === 'reload' || (nav.type === 'navigate' && !same);
+    const s = document.createElement('script'); s.src = nySrc; s.onload = () => window.vgNewYear && window.vgNewYear.on(greet); document.head.appendChild(s);
   };
   if (season === 'newyear') newYear();
   const fest = document.querySelector('[data-festive]');

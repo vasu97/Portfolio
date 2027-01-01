@@ -3,6 +3,7 @@
    - A sparkler follows the visitor's own cursor anywhere on the page.
    - A click on empty space writes "Happy New Year" there; a new click replaces it. It holds about a second, then falls.
    - A cursor left still writes it too: first after 5 s, then after every 10 s without moving.
+   - When the visitor lands on Home (first visit, reload, or a link from another site), the first rocket bursts into the greeting.
    The layer never takes a click (pointer-events:none) and never changes the click: links and buttons work as before.
    Desktop only (fine pointer, wide screen) and off for prefers-reduced-motion; app.js checks that before loading. */
 (() => {
@@ -11,7 +12,7 @@
   const HOLD = 1400, IDLE_FIRST = 5000, IDLE_NEXT = 10000;
   const WILLOW = { n: 64, sp: [90, 140], life: [2.3, 3.0], g: 46, d: 2.1, size: 1.9, tr: 12 };
   let cv = null, raf = 0, last = 0, on = false, W = 0, H = 0, dpr = 1;
-  let P = [], R = [], F = [], next = 1, side = 0, ptr = null, word = null, lastAct = 0, idleN = 0, Z = [], zT = 0, mask = null, pts = null;
+  let greetFirst = false, P = [], R = [], F = [], next = 1, side = 0, ptr = null, word = null, lastAct = 0, idleN = 0, Z = [], zT = 0, mask = null, pts = null;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const light = () => root.dataset.theme === 'light';
   const pal = () => light() ? { y: '#cf8a12', w: '#6a6258' } : { y: '#f7c65a', w: '#ffffff' };
@@ -52,9 +53,11 @@
       P.push({ z: 1, x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, age: 0, a0: 0, life: rnd(o.life[0], o.life[1]), k: 'y', size: o.size, g: o.g, d: o.d, tr: o.tr, tw: 1, h: [] }); }
     F.push({ z: 1, x, y, age: 0 });
   }
-  function launch(z) {
-    const x = rnd(z.x0 + 60, z.x1 - 60), y = rnd(z.y0 + 50, z.y0 + (z.y1 - z.y0) * .35);
-    R.push({ x0: x + rnd(-14, 14), y0: z.y1 + 6, x1: x, y1: y, t: 0, dur: rnd(1.0, 1.3), h: [] });
+  function launch(z, greet) {
+    // The greeting rocket goes up the middle of the space and bursts high enough for the words to fit there.
+    const x = greet ? (z.x0 + z.x1) / 2 : rnd(z.x0 + 60, z.x1 - 60);
+    const y = greet ? Math.min(z.y0 + 110, (z.y0 + z.y1) / 2) : rnd(z.y0 + 50, z.y0 + (z.y1 - z.y0) * .35);
+    R.push({ x0: x + rnd(-14, 14), y0: z.y1 + 6, x1: x, y1: y, t: 0, dur: greet ? 1.2 : rnd(1.0, 1.3), h: [], greet });
   }
   function release() {
     for (const p of P) if (p.seek) { p.seek = 0; p.vx = rnd(-16, 16); p.vy = rnd(-14, 4); p.g = 60; p.d = 1; p.a0 = p.age; p.life = p.age + rnd(.9, 1.5); }
@@ -75,14 +78,14 @@
     const now = performance.now();
     if (now - zT > 1000) { zT = now; const before = JSON.stringify(Z); zones(); if (JSON.stringify(Z) !== before) mask = null; }
     next -= dt;
-    if (next <= 0 && Z.length) { side = (side + 1) % Z.length; launch(Z[side]); next = rnd(3, 5); }
+    if (next <= 0 && Z.length) { side = greetFirst ? 0 : (side + 1) % Z.length; launch(Z[side], greetFirst); greetFirst = false; next = rnd(3, 5); }
     if (word && now - word.t0 > HOLD) release();
     if (ptr && lastAct && now - lastAct > (idleN ? IDLE_NEXT : IDLE_FIRST)) { spell(ptr.x, ptr.y); idleN++; lastAct = now; }
     if (ptr) sparks(ptr.x, ptr.y, Math.round(dt * (word ? 90 : 240)));
     for (const r of R) { r.t += dt; const u = Math.min(1, r.t / r.dur), e = 1 - Math.pow(1 - u, 3);
       r.x = r.x0 + (r.x1 - r.x0) * e; r.y = r.y0 + (r.y1 - r.y0) * e; r.h.push([r.x, r.y]); if (r.h.length > 7) r.h.shift();
       if (Math.random() < .6) P.push({ z: 1, x: r.x, y: r.y, vx: rnd(-12, 12), vy: rnd(10, 40), age: 0, a0: 0, life: rnd(.2, .45), k: 'y', size: .9, g: 60, d: 1, tr: 0, h: [] });
-      if (u >= 1) { r.done = 1; burst(r.x, r.y); } }
+      if (u >= 1) { r.done = 1; if (r.greet) { spell(r.x, r.y); lastAct = performance.now(); } else burst(r.x, r.y); } }
     R = R.filter(r => !r.done);
     for (const p of P) {
       p.age += dt;
@@ -150,8 +153,9 @@
   const onResize = () => size();
 
   window.vgNewYear = {
-    on() {
-      if (on) return; on = true;
+    // greet: true when the visitor has just landed on Home; the first rocket then spells the greeting.
+    on(greet) {
+      if (on) return; on = true; greetFirst = !!greet;
       if (!cv) {
         const mk = () => { const el = document.createElement('canvas'); el.className = 'fx ny'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el); return el; };
         side2 = mk(); cv = mk();
